@@ -1,0 +1,513 @@
+<!doctype html><html lang="pl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"></head><body>
+<title>Kurs angielskiego Darka</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,500;6..72,650&family=Source+Sans+3:wght@400;600;700&family=JetBrains+Mono:wght@500&display=swap">
+<style>
+/* Layout: zeszyt lekcyjny — wąska kolumna, pasek lekcji u góry, sekcje jedna pod drugą, test na końcu */
+:root{
+  --paper:#f4f6f9; --card:#ffffff; --ink:#17202e; --muted:#5a6475; --rule:#d8dde6;
+  --accent:#1f4fd1; --accent-ink:#ffffff; --mark:#fff0a8; --mark-line:#e2c437;
+  --ok:#1b7a49; --ok-bg:#e3f4ea; --bad:#b3312e; --bad-bg:#fbe7e6;
+  --f-display:"Newsreader", Georgia, "Times New Roman", serif;
+  --f-body:"Source Sans 3", "Segoe UI", system-ui, sans-serif;
+  --f-mono:"JetBrains Mono", Consolas, monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --paper:#0f131a; --card:#171c25; --ink:#e7eaf0; --muted:#9aa3b3; --rule:#2b3240;
+  --accent:#86a6ff; --accent-ink:#0f131a; --mark:rgba(255,214,90,.18); --mark-line:#c9a92a;
+  --ok:#62c891; --ok-bg:rgba(98,200,145,.13); --bad:#f2817a; --bad-bg:rgba(242,129,122,.13); color-scheme:dark}}
+:root[data-theme="dark"]{
+  --paper:#0f131a; --card:#171c25; --ink:#e7eaf0; --muted:#9aa3b3; --rule:#2b3240;
+  --accent:#86a6ff; --accent-ink:#0f131a; --mark:rgba(255,214,90,.18); --mark-line:#c9a92a;
+  --ok:#62c891; --ok-bg:rgba(98,200,145,.13); --bad:#f2817a; --bad-bg:rgba(242,129,122,.13); color-scheme:dark}
+body{background:var(--paper);color:var(--ink);font-family:var(--f-body);font-size:17px;line-height:1.55}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--paper)}
+header.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--paper);border-bottom:1px solid var(--rule);padding-block:10px}
+.top-in,.wrap{max-width:780px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.top-in{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.top-in .brand{font-family:var(--f-display);font-weight:650;font-size:18px;margin-right:auto}
+.ltab{font:inherit;font-size:14px;padding:5px 10px;border-radius:5px;border:1px solid var(--rule);background:transparent;color:var(--ink);cursor:pointer}
+.ltab.cur{border-color:var(--ink);font-weight:700}
+.ltab:disabled{color:var(--muted);cursor:not-allowed}
+.toc{display:flex;gap:6px;flex-wrap:wrap;font-size:13px;margin-top:8px}
+.toc a{color:var(--muted);text-decoration:none;border-bottom:1px dotted var(--muted)}
+.toc a:hover{color:var(--ink)}
+.wrap{padding-block:24px 90px}
+h1,h2,h3{font-family:var(--f-display);font-weight:650;line-height:1.2;text-wrap:balance;margin:0}
+h1{font-size:clamp(30px,6vw,42px)}
+h2{font-size:27px;padding-top:8px}
+h3{font-size:20px}
+.lede{color:var(--muted);font-size:18px;max-width:62ch;margin:0}
+.eyebrow{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);font-weight:600}
+.stack{display:flex;flex-direction:column;gap:16px}
+section.sec{display:flex;flex-direction:column;gap:14px;padding-block:22px;border-top:1px solid var(--rule);scroll-margin-top:80px}
+section.sec p{margin:0;max-width:66ch}
+.tblwrap{overflow-x:auto}
+table.t{width:100%;border-collapse:collapse;font-size:16px;background:var(--card);border:1px solid var(--rule);border-radius:8px}
+table.t th,table.t td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--rule);vertical-align:top}
+table.t th{font-size:13px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+table.t tr:last-child td{border-bottom:0}
+.en{font-weight:600}
+.ex{display:flex;flex-direction:column;gap:6px;background:var(--card);border:1px solid var(--rule);border-radius:8px;padding:12px 14px}
+.exl{display:flex;gap:10px;align-items:baseline;flex-wrap:wrap}
+.exl .pl{color:var(--muted)}
+.say{font:inherit;font-size:13px;padding:2px 8px;border-radius:4px;border:1px solid var(--rule);background:transparent;color:var(--accent);cursor:pointer;flex:none}
+.say:focus-visible{outline:2px solid var(--accent)}
+.rule{border-left:3px solid var(--accent);padding:6px 14px;background:var(--card);border-radius:0 6px 6px 0}
+.why{border:1px dashed var(--mark-line);background:var(--mark);border-radius:8px;padding:12px 16px}
+.why b.h{display:block;font-family:var(--f-display);font-size:18px;margin-bottom:4px}
+.bad{color:var(--bad)} .good{color:var(--ok);font-weight:600}
+.from-test{background:var(--card);border:1px solid var(--rule);border-radius:8px;padding:12px 16px;display:flex;flex-direction:column;gap:8px}
+.from-test div{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
+@media (max-width:520px){.from-test div{grid-template-columns:1fr}}
+fieldset.q{border:1px solid var(--rule);background:var(--card);border-radius:8px;padding:14px 16px 12px;margin:0;min-width:0}
+fieldset.q.missing{border-color:var(--bad);box-shadow:0 0 0 2px var(--bad-bg)}
+fieldset.q legend{padding:0;float:left;width:100%;margin-bottom:10px;font-size:18px}
+.qn{font-family:var(--f-mono);font-size:13px;color:var(--muted);margin-right:8px}
+.blank{display:inline-block;min-width:4em;border-bottom:2px solid var(--ink);margin:0 2px;height:1em;vertical-align:baseline}
+.opts{clear:both;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+@media (max-width:520px){.opts{grid-template-columns:1fr}}
+.opt{position:relative;display:flex;align-items:center;gap:10px;padding:8px 12px;border:1px solid var(--rule);border-radius:6px;cursor:pointer;min-width:0}
+.opt input{position:absolute;opacity:0;pointer-events:none}
+.opt .dot{flex:none;width:16px;height:16px;border:2px solid var(--muted);border-radius:50%}
+.opt:hover{border-color:var(--ink)}
+.opt:has(input:checked){background:var(--mark);border-color:var(--mark-line)}
+.opt:has(input:checked) .dot{border-color:var(--ink);background:radial-gradient(var(--ink) 40%,transparent 45%)}
+.opt:has(input:focus-visible){outline:2px solid var(--accent);outline-offset:2px}
+.opt.idk{grid-column:1/-1;color:var(--muted);font-size:15px;border-style:dashed}
+.opt.right{background:var(--ok-bg)!important;border-color:var(--ok)!important}
+.opt.wrong{background:var(--bad-bg)!important;border-color:var(--bad)!important}
+.fb{clear:both;margin-top:8px;font-size:15px}
+.fb.okk{color:var(--ok)} .fb.no{color:var(--bad)}
+.fb small{color:var(--muted);display:block}
+textarea{width:100%;box-sizing:border-box;min-height:180px;font:inherit;font-size:17px;padding:12px;border:1px solid var(--rule);border-radius:8px;background:var(--card);color:var(--ink);resize:vertical}
+textarea:focus{outline:2px solid var(--accent);outline-offset:1px}
+.wc,.saved{font-family:var(--f-mono);font-size:13px;color:var(--muted)}
+.btns{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+button.b{font:inherit;cursor:pointer;border-radius:6px;padding:10px 18px;border:1px solid var(--ink);background:transparent;color:var(--ink);font-weight:600}
+button.b.primary{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+button.b:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.err{color:var(--bad);font-weight:600;margin:0}
+.score{display:flex;gap:18px;align-items:center;flex-wrap:wrap;padding:18px;border:2px solid var(--ink);border-radius:10px;background:var(--card)}
+.score .big{font-family:var(--f-display);font-size:56px;line-height:1;font-weight:650;font-variant-numeric:tabular-nums}
+.chip{display:inline-block;font-size:13px;padding:2px 8px;border-radius:12px;background:var(--bad-bg);color:var(--bad);margin:2px 4px 2px 0}
+.rev{border:1px solid var(--rule);border-radius:8px;padding:10px 14px;background:var(--card);font-size:16px}
+.rev small{color:var(--muted)}
+.vocab{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+@media (max-width:560px){.vocab{grid-template-columns:1fr}}
+.vcard{background:var(--card);border:1px solid var(--rule);border-radius:8px;padding:12px 14px;display:flex;flex-direction:column;gap:4px;min-width:0}
+.vcard .w{font-family:var(--f-display);font-size:20px;font-weight:650}
+.vcard .pr{font-family:var(--f-mono);font-size:12px;color:var(--muted)}
+.next{background:var(--card);border:1px solid var(--rule);border-radius:8px;padding:14px 16px}
+@media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
+.hint{border-bottom:1px dotted var(--accent);cursor:help}.hint.open::after{content:" (" attr(data-pl) ")";color:var(--muted);font-size:.85em;font-style:italic}
+</style>
+
+<header class="top"><div class="top-in">
+  <span class="brand">Kurs angielskiego</span>
+  <span id="tabs"></span>
+</div></header>
+<main class="wrap" id="app"></main>
+
+<script>
+/* =========================================================
+   KURS — każda lekcja: powtórka (od L2) → teoria → ćwiczenia → pisanie → test.
+   Wynik testu zapisuje się w bazie; Claude buduje z niego początek kolejnej lekcji.
+   ========================================================= */
+const LESSONS=[
+{
+ id:"L1", title:"Tu i tam, „jestem” a „robię”, its / it's",
+ lede:"Pierwsza lekcja poprawia błędy, które najczęściej pojawiły się w Twoim teście poziomującym: mieszanie „am/is/are” z czasownikiem, brak podmiotu, its/it's i to/too. Do tego here/there, pięć kolokacji z testu, zwrot „I'm not going to make it”, rozmówka w pubie (stawianie kolejki) i prompt do rozmowy głosowej z AI.",
+ time:"około 30–40 minut",
+ fromTest:[
+  ["I am watch TV every evening.","I watch TV every evening."],
+  ["…now everything it's ok…","…now everything is OK…"],
+  ["I hope this time will work…","I hope this time it will work…"],
+  ["I had to much work…","I had too much work…"],
+  ["its ok it dosent mater…","it's OK, it doesn't matter…"],
+  ["Maybe next mouth?","Maybe next month?"]
+ ],
+ sections:[
+ {id:"s-here", title:"1. here / there, over here / over there", html:`
+  <p>Angielski dzieli przestrzeń na dwie strefy: <b>blisko mnie</b> i <b>dalej ode mnie</b>.</p>
+  <div class="tblwrap"><table class="t"><thead><tr><th>Słowo</th><th>Znaczenie</th><th>Kiedy</th></tr></thead><tbody>
+   <tr><td class="en">here</td><td>tu, tutaj</td><td>blisko mówiącego</td></tr>
+   <tr><td class="en">there</td><td>tam</td><td>dalej od mówiącego</td></tr>
+   <tr><td class="en">over here</td><td>tutaj, do mnie</td><td>wołasz kogoś, machasz ręką, „chodź tu”</td></tr>
+   <tr><td class="en">over there</td><td>tam, o tam</td><td>wskazujesz coś dalej, często palcem</td></tr>
+   <tr><td class="en">right here / right there</td><td>dokładnie tu / dokładnie tam</td><td>gdy precyzujesz miejsce</td></tr>
+  </tbody></table></div>
+  <p class="rule"><b>„over” nie znaczy tu „nad”.</b> Dodaje poczucie odległości i kierunku, jak gest ręką. Bez „over” zdanie znaczy prawie to samo, tylko brzmi spokojniej.</p>
+  <div class="ex">
+   ${ex("Over here!","Tutaj! (machasz, żeby ktoś cię zauważył)")}
+   ${ex("Come over here, I want to show you something.","Chodź tutaj, chcę ci coś pokazać.")}
+   ${ex("The toilets are over there, by the stairs.","Toalety są tam, przy schodach.")}
+   ${ex("Put your bag right here.","Połóż torbę dokładnie tutaj.")}
+   ${ex("Over here in Poland, we eat dinner earlier.","U nas w Polsce jemy obiad wcześniej.")}
+   ${ex("How's the weather over there?","Jaka jest u was pogoda?")}
+  </div>
+  <h3>Podawanie czegoś</h3>
+  <div class="ex">
+   ${ex("Here you are.","Proszę (podajesz coś). Neutralnie.")}
+   ${ex("There you go.","Proszę bardzo (luźniej, często w sklepie).")}
+   ${ex("Here we go!","No to zaczynamy! / Jedziemy!")}
+  </div>
+  <p class="rule"><b>Uwaga:</b> <span class="en">There is / There are</span> to zupełnie inne „there”. Nie wskazuje miejsca, tylko mówi, że coś <b>istnieje</b>: <span class="en">There is a problem.</span> – Jest problem. <span class="en">There are two banks in my street.</span> – Na mojej ulicy są dwa banki.</p>`},
+ {id:"s-be", title:"2. „am / is / are” albo czasownik — nigdy razem", html:`
+  <p>To najważniejszy punkt lekcji. W Twoim teście pojawił się błąd <span class="bad">I am watch TV</span>. Polacy robią go bardzo często.</p>
+  <p class="rule"><b>Zasada:</b> w prostym zdaniu angielskim jest <b>jeden główny czasownik</b>. „am / is / are” <b>też jest czasownikiem</b> (to be = być). Więc albo używasz „to be”, albo innego czasownika. Nie obu naraz.</p>
+  <div class="tblwrap"><table class="t"><thead><tr><th>Wzór</th><th>Przykład</th><th>Po polsku</th></tr></thead><tbody>
+   <tr><td>am/is/are + przymiotnik</td><td class="en">I am tired.</td><td>Jestem zmęczony.</td></tr>
+   <tr><td>am/is/are + rzeczownik</td><td class="en">I am a trader.</td><td>Jestem traderem.</td></tr>
+   <tr><td>am/is/are + miejsce</td><td class="en">I am at home.</td><td>Jestem w domu.</td></tr>
+   <tr><td>am/is/are + czasownik z -ing</td><td class="en">I am watching TV.</td><td>Oglądam telewizję (teraz, w tej chwili).</td></tr>
+   <tr><td>sam czasownik</td><td class="en">I watch TV every evening.</td><td>Oglądam telewizję co wieczór (zwyczaj).</td></tr>
+  </tbody></table></div>
+  <div class="from-test">
+   <div><span class="bad">❌ I am watch TV.</span><span class="good">✅ I watch TV.</span></div>
+   <div><span class="bad">❌ I am work in Warsaw.</span><span class="good">✅ I work in Warsaw.</span></div>
+   <div><span class="bad">❌ She is like coffee.</span><span class="good">✅ She likes coffee.</span></div>
+   <div><span class="bad">❌ He is lives in London.</span><span class="good">✅ He lives in London.</span></div>
+  </div>
+  <h3>Pytania i przeczenia też się nie mieszają</h3>
+  <div class="tblwrap"><table class="t"><thead><tr><th></th><th>z „to be”</th><th>z innym czasownikiem</th></tr></thead><tbody>
+   <tr><td>Pytanie</td><td class="en">Are you tired?</td><td class="en">Do you like coffee?</td></tr>
+   <tr><td>Przeczenie</td><td class="en">I'm not tired.</td><td class="en">I don't like coffee.</td></tr>
+   <tr><td>he / she / it</td><td class="en">Is she at work? / She isn't at work.</td><td class="en">Does she work here? / She doesn't work here.</td></tr>
+  </tbody></table></div>
+  <p class="rule"><b>Pamiętaj o -s:</b> przy he / she / it czasownik dostaje końcówkę -s: <span class="en">I work → he work<b>s</b></span>, <span class="en">I like → she like<b>s</b></span>, <span class="en">I watch → he watch<b>es</b></span>.</p>
+  <div class="ex">
+   ${ex("I trade gold and the dollar.","Handluję złotem i dolarem (regularnie).")}
+   ${ex("I am trading gold right now.","Właśnie teraz gram na złocie.")}
+   ${ex("My daughter goes to school by bus.","Moja córka jeździ do szkoły autobusem.")}
+   ${ex("Are you busy? — No, I'm not.","Jesteś zajęty? — Nie.")}
+  </div>`},
+ {id:"s-subj", title:"3. Każde zdanie musi mieć podmiot — i tylko jeden", html:`
+  <p>Po polsku często pomijamy podmiot („Pada.”, „Jest późno.”, „Mam nadzieję, że się uda.”). <b>Po angielsku nie wolno.</b> Gdy nie ma kto, wstawiamy „pusty” podmiot <span class="en">it</span>.</p>
+  <div class="ex">
+   ${ex("It's raining.","Pada.")}
+   ${ex("It's late.","Jest późno.")}
+   ${ex("It's cold today.","Dziś jest zimno.")}
+   ${ex("I hope it will work this time.","Mam nadzieję, że tym razem się uda.")}
+  </div>
+  <p>Odwrotny błąd: <b>dwa podmioty</b> w jednym zdaniu. Tak było w Twoim e-mailu.</p>
+  <div class="from-test">
+   <div><span class="bad">❌ Everything it's OK.</span><span class="good">✅ Everything is OK.</span></div>
+   <div><span class="bad">❌ My brother he lives in London.</span><span class="good">✅ My brother lives in London.</span></div>
+   <div><span class="bad">❌ I hope this time will work.</span><span class="good">✅ I hope this time it will work.</span></div>
+  </div>
+  <div class="why"><b class="h">Dlaczego tak się mówi? „It's raining”</b>Angielski ma sztywny szyk: <b>podmiot – czasownik – reszta</b>. Polski pokazuje osobę końcówką czasownika (pad<b>a</b>, idzi<b>esz</b>), więc podmiot może zniknąć. Angielskie czasowniki prawie nie mają końcówek, więc bez podmiotu zdanie się rozpada. Dlatego angielski wstawia „pusty” <i>it</i>, który nic nie znaczy, tylko trzyma miejsce podmiotu. Językoznawcy nazywają go <i>dummy it</i> (pusty, „atrapa”).</div>`},
+ {id:"s-its", title:"4. its / it's, to / too / two", html:`
+  <div class="tblwrap"><table class="t"><thead><tr><th>Słowo</th><th>Znaczy</th><th>Przykład</th></tr></thead><tbody>
+   <tr><td class="en">it's</td><td>it is / it has</td><td class="en">It's OK. It's been a long day.</td></tr>
+   <tr><td class="en">its</td><td>jego / jej (o rzeczy, zwierzęciu, firmie)</td><td class="en">The company changed its logo.</td></tr>
+   <tr><td class="en">to</td><td>do; żeby; przed czasownikiem</td><td class="en">I go to work. I want to sleep.</td></tr>
+   <tr><td class="en">too</td><td>zbyt, za; też</td><td class="en">too much work; Me too.</td></tr>
+   <tr><td class="en">two</td><td>dwa</td><td class="en">two daughters</td></tr>
+  </tbody></table></div>
+  <p class="rule"><b>Trik na its / it's:</b> spróbuj wstawić „it is”. Pasuje? Pisz <b>it's</b>. Nie pasuje? Pisz <b>its</b>. <span class="en">It is OK</span> → <b>it's OK</b>. <span class="en">The dog wagged it is tail</span> → bez sensu → <b>its tail</b>.</p>
+  <p class="rule"><b>Trik na too:</b> „too” ma dwa „o”, bo jest go „za dużo”. <span class="en">too much, too late, too expensive</span>.</p>
+  <h3>Słowa z Twojego testu, które łatwo pomylić</h3>
+  <div class="tblwrap"><table class="t"><thead><tr><th>Napisałeś</th><th>To znaczy</th><th>Chodziło o</th></tr></thead><tbody>
+   <tr><td class="bad">mouth</td><td>usta</td><td class="good">month — miesiąc</td></tr>
+   <tr><td class="bad">joy</td><td>radość</td><td class="good">join — dołączyć</td></tr>
+   <tr><td class="bad">delivery</td><td>dostawa (rzeczownik)</td><td class="good">deliver — dostarczyć (czasownik)</td></tr>
+   <tr><td class="bad">doughter</td><td>— (nie ma takiego słowa)</td><td class="good">daughter — córka</td></tr>
+  </tbody></table></div>
+  <div class="ex">
+   ${ex("Let's meet next month.","Spotkajmy się w przyszłym miesiącu.")}
+   ${ex("Can I join you?","Mogę się przyłączyć?")}
+   ${ex("My daughter is fourteen.","Moja córka ma czternaście lat.")}
+  </div>`},
+ {id:"s-vocab", title:"5. Pięć zwrotów z testu", html:`
+  <p>W teście te kolokacje (słowa, które zawsze występują razem) sprawiły Ci kłopot. Ucz się ich w całości, jak jednego słowa.</p>
+  <div class="vocab">
+   ${vc("do someone a favour","du ə ˈfeɪvə","wyświadczyć komuś przysługę","Can you do me a favour?","Nie: make a favour.")}
+   ${vc("look after","luk ˈaːftə","opiekować się","Who looks after your dog?","Nie: watch after.")}
+   ${vc("run out of","ran ˈaut əv","skończyć się (o zapasach)","We've run out of coffee.","Dosłownie: „wybiec z”.")}
+   ${vc("sense of humour","sens əv ˈhjuːmə","poczucie humoru","She has a great sense of humour.","Nie: taste of humour.")}
+   ${vc("take into account","teɪk ˈɪntu əˈkaunt","brać pod uwagę","Take the spread into account.","Spread = różnica między ceną kupna i sprzedaży.")}
+  </div>`},
+ {id:"s-make", title:"6. Zwrot: I'm not going to make it", html:`
+  <p>Bardzo częsty zwrot w mowie, filmach i SMS-ach. Składa się z dwóch części:</p>
+  <div class="tblwrap"><table class="t"><thead><tr><th>Część</th><th>Znaczy</th></tr></thead><tbody>
+   <tr><td class="en">I'm not going to</td><td>„nie będzie tak, że…”: przewidywanie oparte na tym, co już widzę (korek, zegarek, sytuacja)</td></tr>
+   <tr><td class="en">make it</td><td><b>zdążyć, dotrzeć, dać radę</b>. „it” to cel: spotkanie, pociąg, sukces</td></tr>
+  </tbody></table></div>
+  <h3>Znaczenie zależy od sytuacji</h3>
+  <div class="ex">
+   ${ex("I'm stuck in traffic. I'm not going to make it to the meeting.","Stoję w korku. Nie zdążę na spotkanie.")}
+   ${ex("Sorry, I'm not going to make it tonight.","Niestety, nie dam rady dziś przyjść.")}
+   ${ex("I don't think I'm going to make it as a professional trader.","Chyba nie uda mi się jako zawodowy trader.")}
+   ${ex("He's badly hurt. He's not going to make it.","Jest ciężko ranny. Nie przeżyje. (filmy, wiadomości)")}
+  </div>
+  <h3>Wersja pozytywna i pytania</h3>
+  <div class="ex">
+   ${ex("We made it!","Udało się! / Zdążyliśmy!")}
+   ${ex("We just made it.","Zdążyliśmy na styk.")}
+   ${ex("Can you make it on Friday?","Dasz radę (przyjść) w piątek?")}
+   ${ex("I'll make it, don't worry.","Zdążę, nie martw się.")}
+  </div>
+  <p class="rule"><b>W mowie:</b> <span class="en">going to</span> często brzmi jak <span class="en">gonna</span>: <span class="en">I'm not gonna make it.</span> Tak się mówi, ale pisze się tak tylko w luźnych SMS-ach.</p>
+  <p class="rule"><b>Dlaczego „going to”, a nie „will”?</b> Bo widzisz już dowód (korek, godzinę). W teście poziomującym napisałeś <span class="bad">I will visit</span> przy planie z kupionymi biletami. Tam też pasowało <span class="good">I'm going to</span>: plan albo przewidywanie oparte na faktach. Szerzej o tym w lekcji 3.</p>
+  <div class="why"><b class="h">Dlaczego tak się mówi? „make it”</b>„make” = zrobić, osiągnąć. „it” to znowu „pusty” wyraz, jak w <i>It's raining</i>, tylko tym razem stoi po czasowniku: nie nazywa niczego konkretnego, tylko oznacza „to, co trzeba osiągnąć” (dotrzeć na czas, przetrwać, odnieść sukces). Stąd <i>I made it</i> = „osiągnąłem to”, czyli „udało się”. Polskie „dać radę” działa podobnie: też nie mówi, czemu dajemy radę.</div>`}
+ ],
+ practice:[
+  ["s-here","Wołasz kolegę przez salę restauracji: „___!”",["Over here","Over there","Here you are","There is"],"Wołasz do siebie → Over here!"],
+  ["s-here","Pokazujesz palcem budynek po drugiej stronie ulicy: „The bank is ___.”",["over there","over here","here","there are"],"Daleko ode mnie, wskazuję → over there."],
+  ["s-here","Kelner podaje ci talerz i mówi: „___.”",["Here you are","Over here","There is","Here is it"],"Podając coś → Here you are."],
+  ["s-here","„___ two banks in my street.”",["There are","They are","Over there","There is"],"Istnienie, liczba mnoga → There are."],
+  ["s-be","„I ___ a trader.”",["am","do","have","—"],"Rzeczownik po „jestem” → am."],
+  ["s-be","„I ___ on my computer every day.”",["work","am work","am works","working"],"Zwyczaj → sam czasownik: I work."],
+  ["s-be","„He ___ coffee.”",["likes","is like","is likes","like"],"he → like + s, bez „is”."],
+  ["s-be","„___ you tired?”",["Are","Do","Does","Have"],"tired to przymiotnik → pytanie z to be: Are you tired?"],
+  ["s-be","„I ___ TV right now.”",["am watching","watch","am watch","watching"],"Teraz, w tej chwili → am + -ing."],
+  ["s-be","„She ___ in Warsaw.”",["lives","is live","is lives","live"],"she → lives, bez „is”."],
+  ["s-subj","„Pada deszcz.” po angielsku to:",["It's raining.","Is raining.","Raining.","It raining."],"Potrzebny pusty podmiot it + is."],
+  ["s-subj","„My brother ___ in London.”",["lives","he lives","he live","is live"],"Jeden podmiot: my brother. Bez dodatkowego „he”."],
+  ["s-subj","„Jest późno.” po angielsku to:",["It's late.","Is late.","Late is.","There is late."],"Pusty podmiot: It's late."],
+  ["s-its","„___ cold today.”",["It's","Its","It","Is"],"It is cold → It's."],
+  ["s-its","„The dog wagged ___ tail.” (merdał ogonem)",["its","it's","it is","is"],"„it is tail” nie ma sensu → its."],
+  ["s-its","„This coffee is ___ hot.”",["too","to","two","tow"],"za gorąca → too."],
+  ["s-its","„I have ___ daughters.”",["two","to","too","tow"],"dwie → two."],
+  ["s-vocab","„Can you ___ me a favour?”",["do","make","give","take"],"do someone a favour."],
+  ["s-vocab","„Who will ___ after the kids tonight?”",["look","watch","take","care"],"look after = opiekować się."],
+  ["s-vocab","„We've run ___ of milk.”",["out","off","away","over"],"run out of."],
+  ["s-vocab","„He has no sense of ___.”",["humour","funny","laugh","joke"],"sense of humour."],
+  ["s-vocab","„You must take the costs ___ account.”",["into","in","on","to"],"take into account."],
+  ["s-make","Stoisz w korku, spotkanie za 5 minut. Piszesz SMS: „Sorry, I'm not going to ___ it.”",["make","do","take","have"],"make it = zdążyć."],
+  ["s-make","Kolega pyta: „Can you make it on Friday?” To znaczy:",["Dasz radę przyjść w piątek?","Zrobisz to w piątek?","Umiesz to zrobić w piątek?","Zarobisz to w piątek?"],"make it = dać radę przyjść, dotrzeć."],
+  ["s-make","Złapałeś pociąg w ostatniej sekundzie. Mówisz: „Phew, I ___ it!”",["made","did","make","got"],"Przeszłość od make it → made it = zdążyłem."],
+  ["s-talk","Chcesz powiedzieć „Następną kolejkę stawiam ja”:",["I've got the next round.","I got next round.","I have next round.","I make the next round."],"I've got THE next round — z „the”."],
+  ["s-talk","W pubie ktoś pyta „Whose round is it?”. To znaczy:",["Czyja kolejka?","Która runda meczu?","Czyj to stolik?","Ile kosztuje kolejka?"],"round = kolejka drinków."]
+ ],
+ talk:{
+  title:"7. Rozmówka: w pubie",
+  html:`
+  <p>Scenka łączy wszystko z tej lekcji: wołanie (<span class="en">over here</span>), spóźnienie (<span class="en">make it</span>), rozmowę o pracy (Present Simple) i stawianie kolejki.</p>
+  <h3>Stawianie kolejki w barze</h3>
+  <div class="tblwrap"><table class="t"><thead><tr><th>Zwrot</th><th>Znaczy</th><th>Gdzie</th></tr></thead><tbody>
+   <tr><td class="en">I've got the next round.</td><td>Następną kolejkę stawiam ja.</td><td>UK, wszędzie</td></tr>
+   <tr><td class="en">I got the next round.</td><td>To samo, luźniej</td><td>USA, mowa potoczna</td></tr>
+   <tr><td class="en">I'll get the next round.</td><td>Następną kolejkę wezmę ja.</td><td>wszędzie</td></tr>
+   <tr><td class="en">The next round's on me.</td><td>Następna kolejka na mój koszt.</td><td>wszędzie</td></tr>
+   <tr><td class="en">It's my round.</td><td>Teraz moja kolejka (ja stawiam).</td><td>UK, pub</td></tr>
+   <tr><td class="en">Whose round is it?</td><td>Czyja kolejka?</td><td>UK, pub</td></tr>
+   <tr><td class="en">This one's on me. / I got this.</td><td>Ja płacę (za ten raz).</td><td>wszędzie / USA</td></tr>
+  </tbody></table></div>
+  <p class="rule"><b>Uwaga na „I got next round”:</b> bez <b>the</b> brzmi to niepoprawnie. Mów <span class="good">I got <b>the</b> next round</span> albo <span class="good">I've got <b>the</b> next round</span>. Samo <span class="en">I got next!</span> w USA znaczy coś innego: „jestem następny” (np. w kolejce do gry w kosza).</p>
+  <div class="why"><b class="h">Dlaczego tak się mówi? „round”</b>„Round” to runda, jak w boksie. W brytyjskim pubie znajomi stawiają po kolei drinki dla całej grupy. Każde takie zamówienie to jedna „runda”, a kolejność jest święta: kto nie postawi swojej rundy, robi poważną gafę. Polskie „kolejka” to dokładnie ten sam pomysł.</div>
+  <div class="ex">
+   ${ex("Don't worry, I've got the next round.","Spokojnie, następną kolejkę stawiam ja.")}
+   ${ex("Whose round is it? — It's mine!","Czyja kolejka? — Moja!")}
+   ${ex("Put your wallet away. This one's on me.","Schowaj portfel. Ja płacę.")}
+  </div>`,
+  dialog:[
+   ["Tom","Hey, Darek! Over here!","Hej, Darek! Tutaj!"],
+   ["Ty","Hi, Tom! Sorry I'm late. I almost didn't make it — the traffic was terrible.","Cześć! Sorry za spóźnienie. Prawie nie zdążyłem, korek był straszny."],
+   ["Tom","No worries, you made it. What are you drinking?","Spoko, dotarłeś. Co pijesz?"],
+   ["Ty","A beer, please. And I've got the next round.","Piwo poproszę. I następną kolejkę stawiam ja."],
+   ["Tom","Deal! So, what do you do these days?","Umowa! To czym się teraz zajmujesz?"],
+   ["Ty","I'm a trader. I trade gold and the dollar, and I work on my own trading bot.","Jestem traderem. Handluję złotem i dolarem i pracuję nad własnym botem."],
+   ["Tom","Sounds interesting. Is it stressful?","Brzmi ciekawie. Stresujące?"],
+   ["Ty","Sometimes it's too stressful. But I like it. You need a good sense of humour!","Czasem za bardzo. Ale lubię to. Trzeba mieć dobre poczucie humoru!"],
+   ["Tom","Can you do me a favour? Look after my bag for a minute.","Zrobisz mi przysługę? Popilnuj mojej torby przez chwilę."],
+   ["Ty","Sure. The toilets are over there, by the stairs.","Jasne. Toalety są tam, przy schodach."],
+   ["Tom","Thanks. Oh no, it's late. I'm not going to make it to the last train!","Dzięki. O nie, późno już. Nie zdążę na ostatni pociąg!"],
+   ["Ty","Go, go! Next time the first round's on me.","Leć! Następnym razem pierwsza kolejka na mój koszt."]
+  ],
+  prompt:`Jesteś moim nauczycielem angielskiego i partnerem do rozmowy głosowej. Mam na imię Darek, jestem Polakiem, mój poziom to B1 w skali CEFR (średnio zaawansowany). Jestem traderem (złoto, dolar), mam dwie córki. Mam blokadę w mówieniu, więc bądź cierpliwy i życzliwy.
+
+SCENARIUSZ (Lekcja 1): jesteśmy w pubie w Londynie. Ty grasz mojego znajomego Toma. Ja się trochę spóźniłem. Zamawiamy drinki, rozmawiamy o pracy, rodzinie i weekendzie, a na koniec ktoś musi wyjść na ostatni pociąg.
+
+ZASADY ROZMOWY:
+1. Podczas scenki mów wyłącznie po angielsku. Mów wolno i wyraźnie, krótkimi zdaniami: najwyżej 2 zdania na jedną Twoją wypowiedź. Każdą wypowiedź zakończ pytaniem do mnie.
+2. Nie przerywaj mi poprawkami po każdym zdaniu. Gdy zrobię błąd z listy „Moje typowe błędy”, powtórz moje zdanie poprawnie w naturalny sposób (np. „Oh, you watch TV every evening?”) i rozmawiaj dalej.
+3. Celowo stwarzaj sytuacje, w których muszę użyć tych zwrotów:
+   - over here / over there / right here (wołanie, wskazywanie)
+   - I'm not going to make it / I made it / Can you make it on Friday?
+   - I've got the next round / It's my round / The next round's on me / Whose round is it?
+   - Present Simple o mojej pracy i zwyczajach (I trade, I work, I watch), bez „I am” przed czasownikiem
+   - do me a favour, look after, run out of, sense of humour, take into account
+   - It's late / It's cold (podmiot „it”)
+4. Moje typowe błędy, które masz wyłapywać:
+   - „to be” + czasownik: „I am watch”, „She is like”
+   - brak podmiotu: „Is late” zamiast „It's late”
+   - podwójny podmiot: „Everything it's OK”, „My brother he lives”
+   - „will” zamiast „going to” przy planach
+   - „interested at” zamiast „interested in”
+   - mylenie słów: month/mouth, join/joy
+5. Jeśli zamilknę albo powiem „help” lub „po polsku”, podpowiedz mi początek zdania po angielsku albo podaj 2 możliwe odpowiedzi do wyboru.
+6. Rozmowa trwa około 10 minut, w 3 etapach: (1) przywitanie i zamawianie drinków, (2) praca, rodzina, plany na weekend, (3) wyjście i umawianie się na następny raz.
+7. Moje słowa docierają do Ciebie przez rozpoznawanie mowy. Jeśli coś brzmi dziwnie, zapytaj „Did you mean…?” zamiast zgadywać. Zapisz takie słowa: mogę je źle wymawiać.
+
+KONIEC ROZMOWY: gdy powiem „koniec” albo „finish”, przejdź na polski i napisz RAPORT dokładnie w tym formacie:
+
+RAPORT — Lekcja 1 — [data]
+1. BŁĘDY (tabela): co powiedziałem | poprawnie | dlaczego (krótko, po polsku)
+2. ZWROTY Z LISTY: których użyłem poprawnie | których użyłem źle | których nie użyłem wcale
+3. SŁOWA, których szukałem albo powiedziałem po polsku (z tłumaczeniem)
+4. SŁOWA, które mogłem źle wymówić (z punktu 7 zasad)
+5. PŁYNNOŚĆ: ocena 1–5 i jedna konkretna rada na następną rozmowę
+
+Zacznij scenkę od zawołania mnie: „Hey, Darek! Over here!”`
+ },
+ writing:{title:"8. Krótkie pisanie (5–6 zdań)", task:"Opisz swoje miejsce do tradingu albo pokój. Co jest tutaj, a co tam (here / there / over there)? Co robisz tam każdego dnia (Present Simple, bez „am” przed czasownikiem)? Użyj przynajmniej jednego zwrotu z sekcji 5.", ph:"My desk is right here, by the window. Over there, …"},
+ test:[
+  ["here/there","Stoisz przy drzwiach i wołasz córkę: „Come ___! I'm by the door.”",["over here","over there","there is","here is"],"Wołasz do siebie → over here."],
+  ["here/there","„Where are my keys?” — „They're ___, on the table by the window.” (stół jest daleko)",["over there","over here","here you are","there are"],"Daleko od mówiącego, wskazujesz → over there."],
+  ["here/there","Podajesz komuś kawę: „___ — your coffee.”",["Here you are","Over there","There is","Here is it"],"Podając coś → Here you are."],
+  ["there is/are","„___ a problem with the platform.”",["There is","It is","Here is","Over there is"],"Coś istnieje → There is."],
+  ["to be / czasownik","„She ___ in a bank.”",["works","is work","is works","work"],"Zwyczaj, she → works."],
+  ["to be / czasownik","„I ___ tired today.”",["am","do","have","—"],"Przymiotnik → am."],
+  ["to be / czasownik","„They ___ coffee in the morning.”",["drink","are drink","drinks","is drinking"],"Zwyczaj, they → drink."],
+  ["to be / czasownik","„___ you like Italian food?”",["Do","Are","Is","Does"],"like to czasownik → Do you like…?"],
+  ["to be / czasownik","„Look! He ___ a new car.”",["is driving","drives","is drive","drive"],"Teraz, w tej chwili → is + -ing."],
+  ["to be / czasownik","„We ___ at home now.”",["are","do","is","have"],"Miejsce → are."],
+  ["to be / czasownik","„My sister ___ coffee.”",["doesn't like","isn't like","don't like","not like"],"Przeczenie z czasownikiem, she → doesn't like."],
+  ["podmiot","„___ late. Let's go home.”",["It's","Is","Its","There's"],"Pusty podmiot → It's late."],
+  ["podmiot","Które zdanie jest poprawne?",["Everything is OK now.","Everything it's OK now.","Everything it is OK now.","Is everything OK now."],"Jeden podmiot (everything) + is. Ostatnie to pytanie, a nie zdanie twierdzące."],
+  ["podmiot","„I hope ___ will work this time.”",["it","—","is","its"],"Potrzebny podmiot → it."],
+  ["its/it's","„The company changed ___ logo.”",["its","it's","it is","is"],"jej (firmy) → its."],
+  ["its/it's","„___ a nice place.”",["It's","Its","It","Is"],"It is a nice place → It's."],
+  ["to/too/two","„I had ___ much work last week.”",["too","to","two","tow"],"za dużo → too much."],
+  ["to/too/two","„I want ___ go home.”",["to","too","two","for"],"want + to + czasownik."],
+  ["kolokacje","„Can you do me a ___?”",["favour","favourite","help","service"],"do someone a favour."],
+  ["kolokacje","„Who will ___ after your dog when you're away?”",["look","watch","take","care"],"look after."],
+  ["kolokacje","„We've run ___ of coffee.”",["out","off","away","over"],"run out of."],
+  ["kolokacje","„She has a great sense of ___.”",["humour","funny","laugh","joke"],"sense of humour."],
+  ["kolokacje","„We must take the risks into ___.”",["account","count","mind","note"],"take into account."],
+  ["słowa mylone","„Let's meet next ___ — maybe on the 5th of December.”",["month","mouth","mount","moth"],"month = miesiąc (mouth = usta)."],
+  ["słowa mylone","„Can I ___ you for dinner?”",["join","joy","joint","enjoy"],"join = dołączyć."],
+  ["make it","„We ran to the station and just ___ it.” (zdążyliśmy na styk)",["made","did","took","got"],"make it → made it = zdążyć."],
+  ["make it","„Sorry, I'm not going to make it tonight.” znaczy:",["Niestety, nie dam rady dziś przyjść.","Niestety, nie zrobię tego dziś.","Niestety, nie zamierzam tego dziś produkować.","Niestety, nie zarobię dziś."],"make it = dotrzeć, dać radę przyjść."],
+  ["w pubie","Stawiasz następną kolejkę. Mówisz: „Put your money away, the next round's ___ me.”",["on","for","by","at"],"The next round's on me = następna na mój koszt."],
+  ["w pubie","Które zdanie jest poprawne?",["I've got the next round.","I got next round.","I've got next the round.","I've the next round got."],"I've got + the next round."]
+ ],
+ nextNote:"Po teście napisz w czacie „zrobiłem lekcję 1”. Lekcja 2 zacznie się od powtórki i ćwiczeń na Twoje błędy z tego testu, a potem przejdzie do Present Perfect i since / for (błąd z testu poziomującego: I am living here since 2015)."
+}
+];
+
+/* ===== helpers do treści ===== */
+function esc(s){return String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]))}
+function ex(en,pl){return `<div class="exl"><button class="say" type="button" data-say="${esc(en)}" data-rate="0.6" aria-label="Odsłuchaj normalnie">▶ normalnie</button><button class="say" type="button" data-say="${esc(en)}" data-rate="0.36" aria-label="Odsłuchaj wolno">▶ wolno</button><span class="en">${esc(en)}</span><span class="pl">${esc(pl)}</span></div>`}
+function vc(w,pr,pl,exs,note){return `<div class="vcard"><span class="w">${esc(w)}</span><span class="pr">wymowa: ${esc(pr)}</span><span>${esc(pl)}</span><div class="exl"><button class="say" type="button" data-say="${esc(exs)}">▶ słuchaj</button><span class="en">${esc(exs)}</span></div><small style="color:var(--muted)">${esc(note)}</small></div>`}
+
+/* ===== stan ===== */
+const KEY="kurs_ang_v1";
+let ST={};try{ST=JSON.parse(localStorage.getItem(KEY)||"{}")}catch(e){ST={}}
+function saveLocal(){try{localStorage.setItem(KEY,JSON.stringify(ST))}catch(e){}}
+let curLesson=ST.cur&&LESSONS.find(l=>l.id===ST.cur)?ST.cur:LESSONS[LESSONS.length-1].id;
+function LS_(id){ST[id]=ST[id]||{attempt:"a"+Date.now().toString(36),practice:{},test:{},writing:"",submitted:false,startedAt:new Date().toISOString()};return ST[id]}
+
+/* ===== baza ===== */
+let db=null,dbQ=Promise.resolve(),dbMsg="Łączenie z zapisem…";
+(async()=>{try{if(window.claude&&window.claude.use)db=await window.claude.use("db")}catch(e){db=null}
+ dbMsg=db?"Wyniki zapisują się automatycznie — Claude je odczyta przed kolejną lekcją.":"Wyniki zapisują się w tej przeglądarce. Po teście skopiuj wynik (pole „Wynik do skopiowania”) i wklej go Claude w czacie.";
+ document.querySelectorAll(".dbmsg").forEach(e=>e.textContent=dbMsg)})();
+function payload(L){const s=LS_(L.id);
+ const mk=(arr,ans,pref)=>{const o={};arr.forEach((q,i)=>{const id=pref+(i+1);if(ans[id]!==undefined)o[id]={topic:q[0],q:q[1],chosen:ans[id],correct:q[2][0],ok:ans[id]===q[2][0]}});return o};
+ return {lesson:L.id,attempt:s.attempt,startedAt:s.startedAt,updatedAt:new Date().toISOString(),submitted:s.submitted,practice:mk(L.practice,s.practice,"p"),test:mk(L.test,s.test,"t"),writing:s.writing,result:s.submitted?score(L):null}}
+function pushDb(L){if(!db)return;const p=payload(L);const s=LS_(L.id);
+ dbQ=dbQ.then(()=>db.doc("results/"+L.id+"_"+s.attempt).set(p)).then(()=>status("Zapisano "+new Date().toLocaleTimeString("pl-PL",{hour:"2-digit",minute:"2-digit"}))).catch(()=>status("Nie udało się zapisać — postęp jest w przeglądarce"))}
+let pushT;function pushSoon(L){clearTimeout(pushT);pushT=setTimeout(()=>pushDb(L),3000)}
+function status(t){document.querySelectorAll(".savest").forEach(e=>e.textContent=t)}
+
+/* ===== mowa ===== */
+let voice=null;
+function pickVoice(){if(!("speechSynthesis" in window))return null;const vs=speechSynthesis.getVoices();
+ return vs.find(v=>/en-GB/i.test(v.lang)&&/natural|online|neural/i.test(v.name))||vs.find(v=>/en-GB/i.test(v.lang))||vs.find(v=>/^en/i.test(v.lang))||null}
+if("speechSynthesis" in window){try{speechSynthesis.onvoiceschanged=()=>{voice=pickVoice()};voice=pickVoice()}catch(e){}}
+function say(t,r){if(!("speechSynthesis" in window))return;speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);voice=voice||pickVoice();if(voice){u.voice=voice;u.lang=voice.lang}else u.lang="en-GB";u.rate=r||0.6;speechSynthesis.speak(u)}
+
+/* ===== mieszanie odpowiedzi ===== */
+function hash(s){let h=2166136261;for(const c of s){h^=c.charCodeAt(0);h=Math.imul(h,16777619)}return h>>>0}
+function rng(a){return()=>{a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+function shuf(opts,key){const r=rng(hash(key));const a=opts.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(r()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+const fmtQ=q=>esc(q).replace("___",'<span class="blank" aria-label="luka"></span>');
+
+function qBlock(id,n,q,opts,cur,key,idk){
+ let h=`<fieldset class="q" id="f-${id}"><legend><span class="qn">${n}</span>${fmtQ(q)}</legend><div class="opts">`;
+ shuf(opts,key).forEach((o,i)=>{const oid=`o-${id}-${i}`;h+=`<label class="opt" for="${oid}" data-v="${esc(o)}"><input type="radio" id="${oid}" name="${id}" value="${esc(o)}" ${cur===o?"checked":""}><span class="dot"></span><span>${esc(o)}</span></label>`});
+ if(idk){const oid=`o-${id}-x`;h+=`<label class="opt idk" for="${oid}" data-v="?"><input type="radio" id="${oid}" name="${id}" value="?" ${cur==="?"?"checked":""}><span class="dot"></span><span>Nie wiem</span></label>`}
+ return h+`</div><div class="fb" id="fb-${id}" aria-live="polite"></div></fieldset>`}
+
+function markPractice(id,q){const s=LS_(curLesson);const v=s.practice[id];const f=document.getElementById("f-"+id);const fb=document.getElementById("fb-"+id);if(!f||v===undefined)return;
+ f.querySelectorAll(".opt").forEach(l=>{l.classList.remove("right","wrong");if(l.dataset.v===q[2][0])l.classList.add("right");else if(l.dataset.v===v)l.classList.add("wrong")});
+ const ok=v===q[2][0];fb.className="fb "+(ok?"okk":"no");fb.innerHTML=(ok?"✓ Dobrze. ":"✗ Poprawnie: <b>"+esc(q[2][0])+"</b>. ")+`<small>${esc(q[3])}</small>`}
+
+function score(L){const s=LS_(L.id);let ok=0;const wrong={};L.test.forEach((q,i)=>{const v=s.test["t"+(i+1)];if(v===q[2][0])ok++;else wrong[q[0]]=(wrong[q[0]]||0)+1});return {ok,total:L.test.length,pct:Math.round(ok/L.test.length*100),wrongTopics:wrong}}
+
+const HINTS={"accounts": "konta", "achievements": "osiągnięcia", "actual": "rzeczywisty", "admit": "przyznać się", "analysis": "analiza", "announcement": "ogłoszenie, komunikat", "announcements": "komunikaty", "argument": "argument", "army": "wojsko", "arrogance": "arogancja", "assembled": "złożyliśmy (zmontowaliśmy)", "asset": "aktywo (składnik majątku)", "assets": "aktywa (majątek)", "attitude": "podejście, nastawienie", "aversion": "niechęć", "award": "nagroda", "belatedly": "z opóźnieniem", "bond": "obligacja", "bonus": "premia", "bonuses": "premie", "brand": "marka", "breakthrough": "przełom", "bullish": "wzrostowy (nastawiony na wzrosty)", "cheeks": "policzki", "chord": "akord", "combined": "połączyliśmy", "comforted": "pocieszyły", "comparison": "porównanie", "conflict": "konflikt", "cons": "wady (pros and cons = za i przeciw)", "consequences": "konsekwencje", "contract": "umowa, kontrakt", "costs": "koszty", "crab": "krab", "crash": "krach", "crisis": "kryzys", "decision": "decyzja", "decisions": "decyzje", "denied": "zaprzeczył", "desk": "biurko", "deterrent": "czynnik odstraszający", "disincentive": "coś, co zniechęca", "disobeyed": "nie posłuchał", "disregarded": "pominął, zlekceważył", "drugs": "narkotyki", "economy": "gospodarka", "edged": "lekko (się przesunęło), edged up = lekko wzrosło", "engine": "silnik", "enhanced": "wzmocniła, poprawiła", "equally": "po równo", "escalated": "zaostrzył się", "evaporated": "wyparował", "expectations": "oczekiwania", "exposure": "kontakt (z czymś), ekspozycja", "expression": "wyraz (twarzy)", "fined": "ukarany mandatem", "fines": "kary (grzywny)", "fled": "uciekli", "franc": "frank (waluta)", "gain": "zysk", "gains": "zyski, wzrosty", "government": "rząd", "growth": "wzrost", "guilty": "winny", "health": "zdrowie", "hike": "podwyżka", "hinders": "utrudnia", "ignore": "zignorować", "ignored": "zignorował", "impact": "wpływ", "impulse": "impuls", "impulsive": "impulsywny", "inform": "poinformować", "infrastructure": "infrastruktura", "intact": "nienaruszony", "intangible": "niematerialny", "intermediate": "średniozaawansowany", "invest": "inwestować", "investors": "inwestorzy", "issue": "sprawa, problem", "leader": "lider, przywódca", "leverage": "dźwignia finansowa", "lifted": "podniósł, umocnił", "link": "związek, powiązanie", "loss": "strata", "losses": "straty", "lowered": "obniżyli", "negligible": "znikomy", "neglect": "zaniedbywać", "offered": "zaoferowano", "opportunity": "okazja", "outlook": "perspektywy", "partly": "częściowo", "perfectly": "zupełnie, idealnie", "pleaded": "przyznał się / nie przyznał się (plead guilty / not guilty); błagał", "plunge": "załamanie, gwałtowny spadek", "positions": "pozycje (w tradingu)", "prisoners": "więźniowie", "production": "produkcja", "profit": "zysk", "profits": "zyski", "profitable": "zyskowny", "rates": "stopy (procentowe)", "reached": "dotarli", "regulations": "przepisy", "release": "puścić, uwolnić", "remarks": "uwagi", "rent": "czynsz", "repealed": "uchylona (o ustawie)", "reply": "odpowiedź", "reputation": "reputacja", "responsibilities": "obowiązki", "results": "wyniki, efekty", "returns": "zyski, korzyści (zwroty)", "risk": "ryzyko", "risks": "ryzyka", "risky": "ryzykowny", "rope": "lina", "rosy": "rumiany", "rude": "niegrzeczny", "sales": "sprzedaż", "scandal": "skandal", "settlement": "rozliczenie", "sharp": "gwałtowny, ostry", "sharply": "gwałtownie", "shirt": "koszula", "socialite": "bywalec salonów", "solid": "solidny, mocny", "spared": "oszczędzeni (darowano im)", "sparkling": "gazowana (woda)", "stability": "stabilność", "stakeholders": "interesariusze", "stocked": "zrobiliśmy zapas (stock up)", "stocks": "akcje", "superficial": "powierzchowny", "surprise": "zaskoczenie", "taxes": "podatki", "tenant": "najemca", "tension": "napięcie", "tone": "ton (głosu)", "traditional": "tradycyjny", "unconvincing": "nieprzekonujący", "unfriendly": "nieprzyjazny, oschły", "unwilling": "niechętny", "value": "wartość", "weakened": "osłabił", "wildlife": "dzikie zwierzęta", "withheld": "zataili", "workshop": "warsztat (szkolenie)", "yields": "rentowności (obligacji)", "trade": "transakcja", "trader": "trader (inwestor krótkoterminowy)", "trades": "transakcje", "traders": "traderzy", "trading": "trading (handel na rynku)", "volatility": "zmienność (cen)", "dollar": "dolar", "gold": "złoto", "island": "wyspa", "lake": "jezioro", "mountains": "góry", "ship": "statek", "plane": "samolot", "noise": "hałas", "tickets": "bilety", "speed": "prędkość", "joke": "żart", "comment": "komentarz", "file": "plik", "power": "władza", "police": "policja", "influence": "wpływ", "convincing": "przekonujący", "shrink": "kurczyć się", "pros": "zalety (pros and cons = za i przeciw)", "career": "kariera", "floor": "podłoga", "door": "drzwi", "badly": "źle; bardzo (I want it badly)", "busy": "zajęty", "care": "troska; take care = uważaj na siebie", "deal": "umowa; a big deal = wielka sprawa", "earlier": "wcześniej", "enjoy": "lubić, cieszyć się (czymś)", "expensive": "drogi", "favourite": "ulubiony", "funny": "zabawny", "gonna": "= going to (potocznie)", "hope": "mieć nadzieję", "interested": "zainteresowany", "interesting": "ciekawy", "keys": "klucze", "laugh": "śmiać się", "meeting": "spotkanie", "phew": "uff!", "practice": "praktyka, ćwiczenie", "professional": "zawodowy, profesjonalny", "raining": "pada deszcz", "rule": "zasada", "service": "obsługa", "since": "od (jakiegoś czasu)", "stairs": "schody", "station": "stacja", "stressful": "stresujący", "stuck": "utknął (stuck in traffic = w korku)", "tail": "ogon", "taste": "smak", "toilets": "toalety", "traffic": "ruch uliczny", "wagged": "zamerdał (ogonem)", "wallet": "portfel", "weather": "pogoda", "worries": "zmartwienia; no worries = nie ma sprawy", "worry": "martwić się", "tired": "zmęczony", "evening": "wieczór", "tonight": "dziś wieczorem", "visit": "odwiedzić", "dinner": "obiad, kolacja", "spread": "spread (różnica między ceną kupna a sprzedaży)", "weekend": "weekend"};
+function hintify(root){const keys=Object.keys(HINTS).sort((a,b)=>b.length-a.length);if(!keys.length)return;const re=new RegExp('\\b('+keys.join('|')+')\\b','gi');const skip=n=>n.closest('textarea,button,script,.opts,.pl,.hint,.saved,label.eyebrow')||(n.closest('#s-test')&&!document.querySelector('.score'));const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT);const nodes=[];while(w.nextNode()){const n=w.currentNode;if(n.parentElement&&!skip(n.parentElement)&&re.test(n.nodeValue))nodes.push(n);re.lastIndex=0;}nodes.forEach(n=>{const f=document.createDocumentFragment();let last=0;n.nodeValue.replace(re,(m,_,i)=>{f.append(n.nodeValue.slice(last,i));const s=document.createElement('span');s.className='hint';s.textContent=m;const pl=HINTS[m.toLowerCase()];s.dataset.pl=pl;s.title=pl;f.append(s);last=i+m.length;});f.append(n.nodeValue.slice(last));n.replaceWith(f);});}
+document.addEventListener('click',e=>{const h=e.target.closest('.hint');if(h){e.preventDefault();h.classList.toggle('open');}});
+/* ===== render ===== */
+function render(){
+ const L=LESSONS.find(l=>l.id===curLesson);const s=LS_(L.id);
+ document.getElementById("tabs").innerHTML=LESSONS.map(l=>`<button class="ltab ${l.id===curLesson?"cur":""}" data-l="${l.id}">${l.id.replace("L","Lekcja ")}</button>`).join(" ")+` <button class="ltab" disabled>Lekcja ${LESSONS.length+1} — po teście</button>`;
+ document.querySelectorAll(".ltab[data-l]").forEach(b=>b.onclick=()=>{curLesson=b.dataset.l;ST.cur=curLesson;saveLocal();render();window.scrollTo(0,0)});
+ const byS={};L.practice.forEach((q,i)=>{(byS[q[0]]=byS[q[0]]||[]).push([q,i])});
+ const toc=[...(L.review?[["s-review","Powtórka"]]:[]),...L.sections.map(x=>[x.id,x.title.replace(/^\d+\.\s*/,"")]),...(L.talk?[["s-talk","Rozmowa"]]:[]),["s-write","Pisanie"],["s-test","Test"]];
+ let h=`<div class="stack"><div class="eyebrow">${L.id.replace("L","Lekcja ")} · ${esc(L.time)}</div><h1>${esc(L.title)}</h1><p class="lede">${esc(L.lede)}</p>
+  <nav class="toc" aria-label="Spis treści">${toc.map(([id,t])=>`<a href="#${id}">${esc(t)}</a>`).join(" · ")}</nav>`;
+ if(L.fromTest){h+=`<h3>Twoje zdania z testu, które poprawimy w tej lekcji</h3><div class="from-test">${L.fromTest.map(([a,b])=>`<div><span class="bad">❌ ${esc(a)}</span><span class="good">✅ ${esc(b)}</span></div>`).join("")}</div>`}
+ h+=`</div>`;
+ if(L.review)h+=`<section class="sec" id="s-review"><h2>Powtórka z poprzedniej lekcji</h2>${L.review}</section>`;
+ L.sections.forEach(sec=>{h+=`<section class="sec" id="${sec.id}"><h2>${esc(sec.title)}</h2>${sec.html}`;
+  if(byS[sec.id]){h+=`<h3>Ćwiczenie — sprawdza się od razu</h3>`+byS[sec.id].map(([q,i])=>qBlock("p"+(i+1),i+1,q[1],q[2],s.practice["p"+(i+1)],s.attempt+"p"+i,false)).join("")}
+  h+=`</section>`});
+ if(L.talk){const T=L.talk;
+  h+=`<section class="sec" id="s-talk"><h2>${esc(T.title)}</h2>${T.html}<h3>Dialog — posłuchaj i przeczytaj na głos rolę „Ty”</h3><div class="ex">${T.dialog.map(d=>`<div class="exl"><button class="say" type="button" data-say="${esc(d[1])}" data-rate="0.6">▶ normalnie</button><button class="say" type="button" data-say="${esc(d[1])}" data-rate="0.36">▶ wolno</button><b>${esc(d[0])}:</b><span class="en">${esc(d[1])}</span><span class="pl">${esc(d[2])}</span></div>`).join("")}</div>`;
+  if(byS["s-talk"])h+=`<h3>Ćwiczenie — sprawdza się od razu</h3>`+byS["s-talk"].map(([q,i])=>qBlock("p"+(i+1),i+1,q[1],q[2],s.practice["p"+(i+1)],s.attempt+"p"+i,false)).join("");
+  h+=`<h3>Rozmowa głosowa z AI (ChatGPT lub Gemini)</h3>
+   <ol style="margin:0;padding-left:1.3em;display:flex;flex-direction:column;gap:4px">
+    <li>Skopiuj prompt poniżej (przycisk „Kopiuj prompt”).</li>
+    <li>Otwórz <b>nową</b> rozmowę w ChatGPT lub Gemini, wklej prompt jako zwykłą wiadomość i wyślij.</li>
+    <li>W <b>tej samej</b> rozmowie włącz tryb głosowy (ikona mikrofonu lub fal dźwiękowych) i rozmawiaj około 10 minut.</li>
+    <li>Powiedz „koniec”. AI napisze raport z Twoimi błędami.</li>
+    <li>Skopiuj raport i wklej go Claude w czacie kursu. Trafi na początek następnej lekcji.</li>
+   </ol>
+   <p class="saved">Jeśli tryb głosowy „nie pamięta” promptu, poproś go: „Read my first message and start the scene”.</p>
+   <label for="prompt" class="eyebrow">Prompt do skopiowania</label>
+   <textarea id="prompt" readonly style="min-height:260px;font-size:14px">${esc(T.prompt)}</textarea>
+   <div class="btns"><button class="b primary" id="cpp" type="button">Kopiuj prompt</button><span class="saved" id="cpst"></span></div></section>`}
+ h+=`<section class="sec" id="s-write"><h2>${esc(L.writing.title)}</h2><p>${esc(L.writing.task)}</p><p class="saved">Pisz sam, bez tłumacza. Poprawię ten tekst na początku następnej lekcji.</p>
+  <label for="wr" class="eyebrow">Twój tekst</label><textarea id="wr" spellcheck="false" placeholder="${esc(L.writing.ph)}">${esc(s.writing)}</textarea><span class="wc" id="wc"></span></section>`;
+ h+=`<section class="sec" id="s-test"><h2>Test końcowy</h2>`;
+ if(!s.submitted){h+=`<p>${L.test.length} pytań z całej lekcji. Wynik zobaczysz dopiero po kliknięciu „Sprawdź test”. Nie zgaduj — zaznacz „Nie wiem”, jeśli nie jesteś pewien. Błędy z testu będą początkiem następnej lekcji.</p>`+
+   L.test.map((q,i)=>qBlock("t"+(i+1),i+1,q[1],q[2],s.test["t"+(i+1)],s.attempt+"t"+i,true)).join("")+
+   `<p class="err" id="terr" role="alert"></p><div class="btns"><button class="b primary" id="tsubmit">Sprawdź test</button></div>`}
+ else{const R=score(L);const wrongQs=L.test.map((q,i)=>[q,i]).filter(([q,i])=>s.test["t"+(i+1)]!==q[2][0]);
+   h+=`<div class="score"><div class="big">${R.ok}/${R.total}</div><div><b>${R.pct}% poprawnych</b><br>${R.pct>=90?"Bardzo dobrze — temat opanowany.":R.pct>=70?"Dobrze. Błędy poniżej powtórzymy na starcie lekcji 2.":"Te tematy potrzebują jeszcze pracy — lekcja 2 zacznie się od nich."}</div></div>
+   ${Object.keys(R.wrongTopics).length?`<div>${Object.entries(R.wrongTopics).map(([t,n])=>`<span class="chip">${esc(t)} · ${n}</span>`).join("")}</div>`:""}
+   ${wrongQs.length?`<h3>Twoje błędy</h3><div class="stack" style="gap:8px">${wrongQs.map(([q,i])=>{const v=s.test["t"+(i+1)];return `<div class="rev"><small>${esc(q[0])}</small><br>${fmtQ(q[1])}<br>Twoja odpowiedź: <span class="bad">${v==="?"?"Nie wiem":esc(v)}</span> · Poprawna: <span class="good">${esc(q[2][0])}</span><br><small>${esc(q[3])}</small></div>`}).join("")}</div>`:"<p>Bez błędów!</p>"}
+   <div class="next"><b>Co dalej</b><p>${esc(L.nextNote)}</p></div>
+   <details><summary>Wynik do skopiowania (gdyby zapis automatyczny nie działał)</summary><textarea readonly style="min-height:120px;font-family:var(--f-mono);font-size:12px" id="cbox">${esc(JSON.stringify(payload(L)))}</textarea></details>`}
+ h+=`<p class="saved"><span class="dbmsg">${esc(dbMsg)}</span> <span class="savest"></span></p></section>`;
+ document.getElementById("app").innerHTML=h;
+ hintify(document.getElementById("app"));
+ bind(L);
+}
+
+function bind(L){
+ const s=LS_(L.id);
+ document.querySelectorAll("[data-say]").forEach(b=>b.onclick=()=>say(b.dataset.say,+b.dataset.rate||0.6));
+ L.practice.forEach((q,i)=>{const id="p"+(i+1);document.querySelectorAll(`input[name="${id}"]`).forEach(r=>r.addEventListener("change",()=>{s.practice[id]=r.value;saveLocal();markPractice(id,q);pushSoon(L)}));markPractice(id,q)});
+ const cpp=document.getElementById("cpp");
+ if(cpp)cpp.onclick=()=>{const ta=document.getElementById("prompt");const done=t=>document.getElementById("cpst").textContent=t;
+  try{navigator.clipboard.writeText(ta.value).then(()=>done("Skopiowano — wklej w ChatGPT lub Gemini.")).catch(()=>{ta.focus();ta.select();done("Tekst zaznaczony — naciśnij Ctrl+C.")})}catch(e){ta.focus();ta.select();done("Tekst zaznaczony — naciśnij Ctrl+C.")}};
+ const wr=document.getElementById("wr");const wc=document.getElementById("wc");
+ const upd=()=>{wc.textContent=((s.writing.trim().match(/\S+/g)||[]).length)+" słów"};upd();
+ wr.addEventListener("input",()=>{s.writing=wr.value;saveLocal();upd();pushSoon(L)});
+ if(!s.submitted){
+  L.test.forEach((q,i)=>{const id="t"+(i+1);document.querySelectorAll(`input[name="${id}"]`).forEach(r=>r.addEventListener("change",()=>{s.test[id]=r.value;const f=document.getElementById("f-"+id);if(f)f.classList.remove("missing");saveLocal()}))});
+  document.getElementById("tsubmit").onclick=()=>{const miss=L.test.map((_,i)=>"t"+(i+1)).filter(id=>s.test[id]===undefined);
+   if(miss.length){miss.forEach(id=>document.getElementById("f-"+id).classList.add("missing"));document.getElementById("terr").textContent=`Brakuje odpowiedzi: ${miss.length}. Jeśli nie wiesz, zaznacz „Nie wiem”.`;document.getElementById("f-"+miss[0]).scrollIntoView({behavior:"smooth",block:"center"});return}
+   s.submitted=true;s.finishedAt=new Date().toISOString();saveLocal();pushDb(L);render();document.getElementById("s-test").scrollIntoView()};
+ }
+}
+render();
+</script>
+
+</body></html>
