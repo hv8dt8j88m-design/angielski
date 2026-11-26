@@ -1,0 +1,131 @@
+<!doctype html><html lang="pl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Czasowniki angielskie</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700&family=Atkinson+Hyperlegible:wght@400;700&display=swap">
+<style>
+/* Layout: one reading column; sticky table of contents; rule sections then a searchable irregular-verb table */
+:root{--bg:#f5f7f8;--surface:#fff;--fg:#14232b;--muted:#5b6d76;--line:#dbe3e7;--accent:#0f6b78;--soft:#e1f0f2;--warn:#b5651d;--good:#2f7d4a;--bad:#b23b3b;
+--display:"Bricolage Grotesque",system-ui,sans-serif;--body:"Atkinson Hyperlegible",system-ui,sans-serif}
+@media (prefers-color-scheme:dark){:root{--bg:#0f171b;--surface:#16222a;--fg:#e4edf0;--muted:#94a8b1;--line:#26363f;--accent:#5cc3d0;--soft:#163940;--warn:#e3a35f;--good:#6fcf8f;--bad:#f08a8a;color-scheme:dark}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:17px/1.55 var(--body)}
+.wrap{max-width:860px;margin:0 auto;padding:24px max(16px,env(safe-area-inset-left,0px)) 80px}
+h1{font:700 2rem/1.15 var(--display);margin:0 0 6px}
+h2{font:700 1.35rem/1.2 var(--display);margin:36px 0 10px;color:var(--accent)}
+h3{font:700 1.05rem var(--display);margin:20px 0 6px}
+.lede{color:var(--muted);margin:0 0 14px}
+a{color:var(--accent)}
+nav.toc{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 0}
+nav.toc a{font-size:.85rem;border:1px solid var(--line);border-radius:999px;padding:3px 10px;text-decoration:none;background:var(--surface)}
+.box{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:14px 16px;margin:12px 0}
+.tip{border-left:4px solid var(--accent);background:var(--soft);border-radius:8px;padding:10px 14px;margin:12px 0}
+.warn{border-left:4px solid var(--warn);background:var(--surface);border-radius:8px;padding:10px 14px;margin:12px 0}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:.95rem}
+th,td{text-align:left;padding:7px 9px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font:700 .8rem var(--display);color:var(--muted);text-transform:uppercase;letter-spacing:.04em}
+td b{color:var(--accent)}
+.ok{color:var(--good);font-weight:700}.no{color:var(--bad);font-weight:700}
+.say{font:inherit;font-size:.75rem;border:1px solid var(--line);background:transparent;color:var(--accent);border-radius:6px;padding:1px 7px;cursor:pointer;white-space:nowrap}
+.bar{position:sticky;top:0;background:var(--bg);padding:10px 0;z-index:3;display:flex;flex-direction:column;gap:8px;border-bottom:1px solid var(--line)}
+#q{width:100%;font:inherit;padding:9px 12px;border:1px solid var(--line);border-radius:8px;background:var(--surface);color:var(--fg)}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{font:inherit;font-size:.82rem;padding:3px 10px;border-radius:999px;border:1px solid var(--line);background:var(--surface);color:var(--fg);cursor:pointer}
+.chip[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:var(--bg)}
+td.f{font-weight:700;white-space:nowrap}
+.grp{font-size:.72rem;color:var(--muted);text-transform:uppercase;letter-spacing:.05em}
+code{font-family:ui-monospace,Consolas,monospace;font-size:.9em;background:var(--soft);padding:0 4px;border-radius:4px}
+</style></head><body><div class="wrap">
+<h1>Czasowniki angielskie</h1>
+<p class="lede">Jak odmieniać czasowniki w czasie teraźniejszym, przeszłym i przyszłym, ogólne zasady i wszystkie najważniejsze wyjątki (czasowniki nieregularne). <a href="index.html">← strona główna</a></p>
+<nav class="toc"><a href="#trzy">3 formy czasownika</a><a href="#czasy">Czasy w pigułce</a><a href="#s">Końcówka -s</a><a href="#ed">Regularne -ed</a><a href="#nieregularne">Nieregularne (tabela)</a><a href="#pulapki">Pułapki</a></nav>
+
+<h2 id="trzy">1. Trzy formy czasownika — klucz do wszystkiego</h2>
+<p>Każdy angielski czasownik ma trzy formy. Z nich i z kilku „klocków” (<code>do</code>, <code>be</code>, <code>have</code>, <code>will</code>) budujesz wszystkie czasy.</p>
+<div class="scroll"><table><tr><th>Forma</th><th>Nazwa</th><th>Do czego służy</th><th>work</th><th>go</th></tr>
+<tr><td><b>I</b></td><td>forma podstawowa</td><td>teraźniejszość (<i>I work</i>), po <i>will, can, did, to</i></td><td>work</td><td>go</td></tr>
+<tr><td><b>II</b></td><td>Past Simple</td><td><b>tylko</b> zwykła przeszłość w zdaniu twierdzącym (<i>I went</i>)</td><td>worked</td><td>went</td></tr>
+<tr><td><b>III</b></td><td>Past Participle</td><td>po <i>have/has/had</i> (Present/Past Perfect) i w stronie biernej (<i>it was done</i>)</td><td>worked</td><td>gone</td></tr></table></div>
+<div class="tip"><b>Zasada:</b> czasowniki <b>regularne</b> mają II = III = <b>-ed</b> (work – worked – worked). <b>Nieregularne</b> mają własne formy, których trzeba się nauczyć — tabela jest niżej.</div>
+
+<h2 id="czasy">2. Czasy w pigułce (klocki)</h2>
+<p>Przykład na <b>work</b> (pracować) i <b>go</b> (iść). Każdy czas = pomocnik + odpowiednia forma.</p>
+<div class="scroll"><table><tr><th>Czas</th><th>Klocki</th><th>Zdanie</th><th>Pytanie / przeczenie</th><th>Po polsku</th></tr>
+<tr><td colspan="5" class="grp">Teraźniejszość</td></tr>
+<tr><td>Present Simple</td><td>forma I (+s dla he/she/it)</td><td>I work. She works.</td><td>Do you work? She doesn't work.</td><td>pracuję (zwykle, stale)</td></tr>
+<tr><td>Present Continuous</td><td>am/is/are + -ing</td><td>I'm working.</td><td>Are you working? I'm not working.</td><td>pracuję (teraz, w tej chwili)</td></tr>
+<tr><td>Present Perfect</td><td>have/has + III</td><td>I've worked here since 2015.</td><td>Have you worked…? I haven't worked…</td><td>pracuję od… / pracowałem (ze skutkiem teraz)</td></tr>
+<tr><td colspan="5" class="grp">Przeszłość</td></tr>
+<tr><td>Past Simple</td><td>forma II</td><td>I worked. I went.</td><td>Did you work? I didn't go. (did + forma I!)</td><td>pracowałem, poszedłem</td></tr>
+<tr><td>Past Continuous</td><td>was/were + -ing</td><td>I was working when he called.</td><td>Were you working? I wasn't working.</td><td>pracowałem (w trakcie)</td></tr>
+<tr><td>Past Perfect</td><td>had + III</td><td>I had finished before he came.</td><td>Had you finished? I hadn't finished.</td><td>skończyłem (wcześniej niż coś innego)</td></tr>
+<tr><td colspan="5" class="grp">Przyszłość</td></tr>
+<tr><td>Future Simple</td><td>will + forma I</td><td>I'll work tomorrow.</td><td>Will you work? I won't work.</td><td>będę pracował / popracuję (decyzja, obietnica)</td></tr>
+<tr><td>be going to</td><td>am/is/are going to + I</td><td>I'm going to work.</td><td>Are you going to work? I'm not going to…</td><td>zamierzam pracować (plan)</td></tr>
+<tr><td>Present Continuous (plan)</td><td>am/is/are + -ing</td><td>I'm meeting him at 5.</td><td>Are you meeting him?</td><td>spotykam się (umówione)</td></tr>
+<tr><td>Future Continuous</td><td>will be + -ing</td><td>I'll be working at 8.</td><td>Will you be working?</td><td>będę pracował (w trakcie)</td></tr>
+</table></div>
+<div class="warn"><b>Najważniejsza pułapka:</b> w pytaniu i przeczeniu w przeszłości przeszłość „niesie” <code>did</code>, więc czasownik wraca do formy I: <span class="ok">Did you go?</span> <span class="no">Did you went?</span> · <span class="ok">I didn't see</span> <span class="no">I didn't saw</span>.</div>
+
+<h2 id="s">3. Present Simple: kiedy dodajesz -s</h2>
+<p>Tylko w 3. osobie liczby pojedynczej (<b>he, she, it</b>, jedna osoba/rzecz): <i>I work → she <b>works</b></i>.</p>
+<div class="scroll"><table><tr><th>Zasada</th><th>Przykład</th></tr>
+<tr><td>zwykle + <b>-s</b></td><td>work → works, play → plays</td></tr>
+<tr><td>po -s, -sh, -ch, -x, -o → <b>-es</b></td><td>watch → watches, go → goes, do → does, fix → fixes</td></tr>
+<tr><td>spółgłoska + y → <b>-ies</b></td><td>study → studies, try → tries (ale play → plays)</td></tr>
+<tr><td>wyjątek</td><td>have → <b>has</b>; be → <b>is</b></td></tr></table></div>
+
+<h2 id="ed">4. Czasowniki regularne: końcówka -ed</h2>
+<div class="scroll"><table><tr><th>Zasada pisowni</th><th>Przykład</th></tr>
+<tr><td>zwykle + <b>-ed</b></td><td>work → worked, open → opened</td></tr>
+<tr><td>kończy się na -e → <b>-d</b></td><td>live → lived, close → closed</td></tr>
+<tr><td>spółgłoska + y → <b>-ied</b></td><td>study → studied, try → tried (ale play → played)</td></tr>
+<tr><td>krótki akcentowany: spółgłoska–samogłoska–spółgłoska → <b>podwójna spółgłoska</b></td><td>stop → stopped, plan → planned, prefer → preferred</td></tr></table></div>
+<h3>Jak wymawiać -ed (trzy sposoby)</h3>
+<div class="scroll"><table><tr><th>Wymowa</th><th>Kiedy</th><th>Przykłady</th></tr>
+<tr><td><b>/t/</b> „t”</td><td>po dźwiękach bezdźwięcznych: p, k, f, s, sz, cz</td><td>worked „łorkt”, stopped „stopt”, watched „łoczt”</td></tr>
+<tr><td><b>/d/</b> „d”</td><td>po dźwiękach dźwięcznych i samogłoskach</td><td>played „plejd”, lived „liwd”, opened „ołpend”</td></tr>
+<tr><td><b>/ɪd/</b> „yd”, osobna sylaba</td><td>tylko po <b>t</b> albo <b>d</b></td><td>wanted „łontyd”, needed „niidyd”, decided</td></tr></table></div>
+
+<h2 id="nieregularne">5. Czasowniki nieregularne — wyjątki</h2>
+<p>Najczęstsze czasowniki nieregularne. Kliknij ▶, żeby usłyszeć wszystkie trzy formy (normalnie albo wolno). Grupy pomagają zapamiętać:</p>
+<ul>
+<li><b>AAA</b> — wszystkie trzy formy takie same (cut – cut – cut)</li>
+<li><b>ABB</b> — II i III takie same (buy – bought – bought) — tych jest najwięcej</li>
+<li><b>ABA</b> — III wraca do formy I (come – came – come)</li>
+<li><b>ABC</b> — trzy różne formy (go – went – gone)</li></ul>
+<div class="bar"><input id="q" type="search" placeholder="Szukaj (po angielsku lub po polsku)…" aria-label="Szukaj czasownika"><div class="chips" id="chips"></div></div>
+<div class="scroll"><table id="t"><thead><tr><th>I (podstawowa)</th><th>II (Past Simple)</th><th>III (Past Participle)</th><th>Po polsku</th><th></th></tr></thead><tbody></tbody></table></div>
+<p class="lede" id="cnt"></p>
+
+<h2 id="pulapki">6. Pułapki</h2>
+<div class="box"><ul>
+<li><b>did + forma I:</b> <span class="ok">Did you buy it?</span> <span class="no">Did you bought it?</span></li>
+<li><b>have + forma III:</b> <span class="ok">I have gone</span> <span class="no">I have went</span> · <span class="ok">I've seen</span> <span class="no">I've saw</span></li>
+<li><b>read – read – read</b>: piszemy tak samo, ale czytamy „riid – red – red”.</li>
+<li><b>lie – lay – lain</b> (leżeć) a <b>lay – laid – laid</b> (kłaść coś). <i>I lay in bed</i> = leżałem; <i>I laid the book</i> = położyłem.</li>
+<li><b>rise – rose – risen</b> (rosnąć samo) a <b>raise – raised – raised</b> (podnosić coś, regularny).</li>
+<li><b>get – got – got</b> (UK) / <b>gotten</b> (USA).</li>
+<li><b>learn, dream, burn</b>: obie formy poprawne — learnt/learned (UK częściej -t, USA -ed).</li>
+<li><b>-ought / -aught</b> czytasz „ot”: bought, brought, thought, fought, caught, taught.</li>
+</ul></div>
+</div>
+<script>
+const V=[
+["AAA","cost","cost","cost","kosztować"],["AAA","cut","cut","cut","ciąć"],["AAA","hit","hit","hit","uderzać"],["AAA","hurt","hurt","hurt","ranić, boleć"],["AAA","let","let","let","pozwalać"],["AAA","put","put","put","kłaść"],["AAA","quit","quit","quit","rzucić, zrezygnować"],["AAA","set","set","set","ustawiać"],["AAA","shut","shut","shut","zamykać"],["AAA","split","split","split","dzielić"],["AAA","spread","spread","spread","rozprzestrzeniać"],["AAA","bet","bet","bet","zakładać się"],["AAA","bid","bid","bid","licytować"],["AAA","read","read (czyt. red)","read (czyt. red)","czytać"],
+["ABB","bring","brought","brought","przynosić"],["ABB","build","built","built","budować"],["ABB","buy","bought","bought","kupować"],["ABB","catch","caught","caught","łapać"],["ABB","deal","dealt","dealt","radzić sobie, handlować"],["ABB","dig","dug","dug","kopać"],["ABB","feed","fed","fed","karmić"],["ABB","feel","felt","felt","czuć"],["ABB","fight","fought","fought","walczyć"],["ABB","find","found","found","znaleźć"],["ABB","get","got","got (US: gotten)","dostać, stać się"],["ABB","hang","hung","hung","wieszać"],["ABB","have","had","had","mieć"],["ABB","hear","heard","heard","słyszeć"],["ABB","hold","held","held","trzymać"],["ABB","keep","kept","kept","trzymać, zachować"],["ABB","lay","laid","laid","kłaść (coś)"],["ABB","lead","led","led","prowadzić"],["ABB","learn","learnt / learned","learnt / learned","uczyć się"],["ABB","leave","left","left","wyjeżdżać, zostawiać"],["ABB","lend","lent","lent","pożyczać (komuś)"],["ABB","lose","lost","lost","tracić, gubić"],["ABB","make","made","made","robić, tworzyć"],["ABB","mean","meant","meant","znaczyć"],["ABB","meet","met","met","spotykać, poznać"],["ABB","pay","paid","paid","płacić"],["ABB","say","said","said","mówić, powiedzieć"],["ABB","seek","sought","sought","szukać"],["ABB","sell","sold","sold","sprzedawać"],["ABB","send","sent","sent","wysyłać"],["ABB","shine","shone","shone","świecić"],["ABB","shoot","shot","shot","strzelać"],["ABB","sit","sat","sat","siedzieć"],["ABB","sleep","slept","slept","spać"],["ABB","slide","slid","slid","ślizgać się"],["ABB","spend","spent","spent","wydawać, spędzać"],["ABB","stand","stood","stood","stać"],["ABB","stick","stuck","stuck","kleić; utknąć"],["ABB","strike","struck","struck","uderzać, strajkować"],["ABB","teach","taught","taught","uczyć (kogoś)"],["ABB","tell","told","told","mówić (komuś), kazać"],["ABB","think","thought","thought","myśleć"],["ABB","understand","understood","understood","rozumieć"],["ABB","win","won","won","wygrywać"],["ABB","bleed","bled","bled","krwawić"],["ABB","burn","burnt / burned","burnt / burned","palić, parzyć"],["ABB","dream","dreamt / dreamed","dreamt / dreamed","śnić, marzyć"],["ABB","light","lit","lit","zapalać"],["ABB","spin","spun","spun","kręcić"],
+["ABA","become","became","become","stać się"],["ABA","come","came","come","przychodzić"],["ABA","run","ran","run","biegać"],
+["ABC","arise","arose","arisen","pojawić się"],["ABC","be","was / were","been","być"],["ABC","bear","bore","born / borne","znosić; rodzić"],["ABC","begin","began","begun","zaczynać"],["ABC","bite","bit","bitten","gryźć"],["ABC","blow","blew","blown","dmuchać, wiać"],["ABC","break","broke","broken","łamać, psuć"],["ABC","choose","chose","chosen","wybierać"],["ABC","do","did","done","robić"],["ABC","draw","drew","drawn","rysować; ciągnąć"],["ABC","drink","drank","drunk","pić"],["ABC","drive","drove","driven","prowadzić (auto)"],["ABC","eat","ate","eaten","jeść"],["ABC","fall","fell","fallen","spadać, upadać"],["ABC","fly","flew","flown","latać"],["ABC","forbid","forbade","forbidden","zabraniać"],["ABC","forget","forgot","forgotten","zapominać"],["ABC","forgive","forgave","forgiven","wybaczać"],["ABC","freeze","froze","frozen","zamarzać"],["ABC","give","gave","given","dawać"],["ABC","go","went","gone","iść, jechać"],["ABC","grow","grew","grown","rosnąć, hodować"],["ABC","hide","hid","hidden","chować"],["ABC","know","knew","known","wiedzieć, znać"],["ABC","lie","lay","lain","leżeć"],["ABC","ride","rode","ridden","jeździć (konno, rowerem)"],["ABC","ring","rang","rung","dzwonić"],["ABC","rise","rose","risen","wznosić się, rosnąć"],["ABC","see","saw","seen","widzieć"],["ABC","shake","shook","shaken","trząść"],["ABC","show","showed","shown","pokazywać"],["ABC","sing","sang","sung","śpiewać"],["ABC","sink","sank","sunk","tonąć"],["ABC","speak","spoke","spoken","mówić (językiem)"],["ABC","steal","stole","stolen","kraść"],["ABC","swear","swore","sworn","przysięgać; przeklinać"],["ABC","swim","swam","swum","pływać"],["ABC","take","took","taken","brać"],["ABC","tear","tore","torn","drzeć"],["ABC","throw","threw","thrown","rzucać"],["ABC","wake","woke","woken","budzić (się)"],["ABC","wear","wore","worn","nosić (ubranie)"],["ABC","write","wrote","written","pisać"]];
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+let grp="all",q="";
+function speak(t,r){try{const s=speechSynthesis;s.cancel();const u=new SpeechSynthesisUtterance(t);u.lang="en-GB";const v=s.getVoices().find(v=>v.lang==="en-GB")||s.getVoices().find(v=>v.lang.startsWith("en"));if(v)u.voice=v;u.rate=r;s.speak(u)}catch(e){}}
+const clean=s=>s.replace(/\(.*?\)/g,"").replace(/\//g,",").trim();
+function render(){const rows=V.filter(v=>(grp==="all"||v[0]===grp)&&(!q||v.slice(1).join(" ").toLowerCase().includes(q)));
+ document.querySelector("#t tbody").innerHTML=rows.map(v=>{const t=clean(v[1])+", "+clean(v[2])+", "+clean(v[3]);return `<tr><td class="f">${esc(v[1])}</td><td class="f">${esc(v[2])}</td><td class="f">${esc(v[3])}</td><td>${esc(v[4])} <span class="grp">${v[0]}</span></td><td><button class="say" data-t="${esc(t)}" data-r="0.6">▶ normalnie</button> <button class="say" data-t="${esc(t)}" data-r="0.36">▶ wolno</button></td></tr>`}).join("");
+ document.getElementById("cnt").textContent=rows.length+" czasowników";}
+document.getElementById("chips").innerHTML=[["all","Wszystkie"],["AAA","AAA"],["ABB","ABB"],["ABA","ABA"],["ABC","ABC"]].map(([k,l])=>`<button class="chip" data-g="${k}" aria-pressed="${k==="all"}">${l}</button>`).join("");
+document.getElementById("chips").onclick=e=>{const b=e.target.closest(".chip");if(!b)return;grp=b.dataset.g;document.querySelectorAll(".chip").forEach(c=>c.setAttribute("aria-pressed",c===b));render()};
+document.getElementById("q").oninput=e=>{q=e.target.value.trim().toLowerCase();render()};
+document.addEventListener("click",e=>{const b=e.target.closest("[data-t]");if(b)speak(b.dataset.t,+b.dataset.r)});
+render();
+</script></body></html>
