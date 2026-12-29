@@ -1,0 +1,549 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Test poziomujący z angielskiego</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,500;6..72,650&family=Source+Sans+3:wght@400;600;700&family=JetBrains+Mono:wght@500&display=swap">
+<style>
+/* Layout: arkusz egzaminacyjny — wąska kolumna, pasek postępu u góry, jedna sekcja na raz */
+:root{
+  --paper:#f4f6f9; --card:#ffffff; --ink:#17202e; --muted:#5a6475; --rule:#d8dde6;
+  --accent:#1f4fd1; --accent-ink:#ffffff; --mark:#fff0a8; --mark-line:#e2c437;
+  --ok:#1b7a49; --ok-bg:#e3f4ea; --bad:#b3312e; --bad-bg:#fbe7e6;
+  --f-display:"Newsreader", Georgia, "Times New Roman", serif;
+  --f-body:"Source Sans 3", "Segoe UI", system-ui, sans-serif;
+  --f-mono:"JetBrains Mono", Consolas, monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --paper:#0f131a; --card:#171c25; --ink:#e7eaf0; --muted:#9aa3b3; --rule:#2b3240;
+  --accent:#86a6ff; --accent-ink:#0f131a; --mark:rgba(255,214,90,.18); --mark-line:#c9a92a;
+  --ok:#62c891; --ok-bg:rgba(98,200,145,.13); --bad:#f2817a; --bad-bg:rgba(242,129,122,.13); color-scheme:dark}}
+:root[data-theme="dark"]{
+  --paper:#0f131a; --card:#171c25; --ink:#e7eaf0; --muted:#9aa3b3; --rule:#2b3240;
+  --accent:#86a6ff; --accent-ink:#0f131a; --mark:rgba(255,214,90,.18); --mark-line:#c9a92a;
+  --ok:#62c891; --ok-bg:rgba(98,200,145,.13); --bad:#f2817a; --bad-bg:rgba(242,129,122,.13); color-scheme:dark}
+body{background:var(--paper);color:var(--ink);font-family:var(--f-body);font-size:17px;line-height:1.55}
+.wrap{max-width:760px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:20px 80px}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--paper)}
+header.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--paper);border-bottom:1px solid var(--rule);padding-block:10px}
+.top-in{max-width:760px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));display:flex;flex-direction:column;gap:8px}
+.steps{display:flex;gap:4px;flex-wrap:wrap;font-size:13px;letter-spacing:.02em}
+.steps span{padding:3px 8px;border-radius:4px;color:var(--muted);border:1px solid transparent}
+.steps span.cur{color:var(--ink);border-color:var(--ink);font-weight:600}
+.steps span.done{color:var(--ok)}
+.bar{height:4px;background:var(--rule);border-radius:2px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--accent);transition:width .3s}
+.meta{display:flex;justify-content:space-between;font-family:var(--f-mono);font-size:12px;color:var(--muted)}
+h1,h2,h3{font-family:var(--f-display);font-weight:650;line-height:1.2;text-wrap:balance;margin:0}
+h1{font-size:clamp(30px,6vw,44px)}
+h2{font-size:28px}
+h3{font-size:20px}
+.lede{color:var(--muted);font-size:18px;max-width:62ch}
+.stack{display:flex;flex-direction:column;gap:18px}
+.eyebrow{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);font-weight:600}
+table.plan{width:100%;border-collapse:collapse;font-size:16px}
+table.plan th,table.plan td{text-align:left;padding:8px 6px;border-bottom:1px solid var(--rule);vertical-align:top}
+table.plan td.n{font-family:var(--f-mono);font-size:14px;white-space:nowrap;color:var(--muted)}
+.tblwrap{overflow-x:auto}
+.note{border-left:3px solid var(--mark-line);background:var(--mark);padding:10px 14px;border-radius:0 6px 6px 0}
+.note p{margin:.3em 0}
+fieldset.q{border:1px solid var(--rule);background:var(--card);border-radius:8px;padding:14px 16px 12px;margin:0;min-width:0}
+fieldset.q.missing{border-color:var(--bad);box-shadow:0 0 0 2px var(--bad-bg)}
+fieldset.q legend{padding:0;float:left;width:100%;margin-bottom:10px;font-size:18px}
+.qn{font-family:var(--f-mono);font-size:13px;color:var(--muted);margin-right:8px}
+.blank{display:inline-block;min-width:4.5em;border-bottom:2px solid var(--ink);margin:0 2px;height:1em;vertical-align:baseline}
+.opts{clear:both;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+@media (max-width:520px){.opts{grid-template-columns:1fr}}
+.opt{position:relative;display:flex;align-items:center;gap:10px;padding:8px 12px;border:1px solid var(--rule);border-radius:6px;cursor:pointer;min-width:0}
+.opt input{position:absolute;opacity:0;pointer-events:none}
+.opt .dot{flex:none;width:16px;height:16px;border:2px solid var(--muted);border-radius:50%}
+.opt:hover{border-color:var(--ink)}
+.opt:has(input:checked){background:var(--mark);border-color:var(--mark-line)}
+.opt:has(input:checked) .dot{border-color:var(--ink);background:radial-gradient(var(--ink) 40%,transparent 45%)}
+.opt:has(input:focus-visible){outline:2px solid var(--accent);outline-offset:2px}
+.opt.idk{grid-column:1/-1;color:var(--muted);font-size:15px;border-style:dashed}
+.opt.chk .dot{border-radius:3px}
+.opt.chk:has(input:checked) .dot{background:var(--ink)}
+.passage{background:var(--card);border:1px solid var(--rule);border-radius:8px;padding:18px 20px;font-family:var(--f-display);font-size:19px;line-height:1.6}
+.passage p{margin:0 0 .8em}
+.passage p:last-child{margin:0}
+.btns{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+button{font:inherit;cursor:pointer;border-radius:6px;padding:10px 18px;border:1px solid var(--ink);background:transparent;color:var(--ink);font-weight:600}
+button.primary{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+button:disabled{opacity:.45;cursor:not-allowed}
+button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.err{color:var(--bad);font-weight:600}
+.player{display:flex;gap:14px;align-items:center;flex-wrap:wrap;background:var(--card);border:1px solid var(--rule);border-radius:8px;padding:14px 16px}
+.player .left{font-family:var(--f-mono);font-size:13px;color:var(--muted)}
+textarea{width:100%;box-sizing:border-box;min-height:220px;font:inherit;font-size:17px;padding:12px;border:1px solid var(--rule);border-radius:8px;background:var(--card);color:var(--ink);resize:vertical}
+textarea:focus,input[type=text]:focus{outline:2px solid var(--accent);outline-offset:1px}
+input[type=text]{width:100%;box-sizing:border-box;font:inherit;padding:10px 12px;border:1px solid var(--rule);border-radius:6px;background:var(--card);color:var(--ink)}
+.wc{font-family:var(--f-mono);font-size:13px;color:var(--muted)}
+.task{background:var(--card);border:1px solid var(--rule);border-radius:8px;padding:14px 16px}
+.task p{margin:.3em 0}
+/* wyniki */
+.verdict{display:flex;gap:20px;align-items:center;flex-wrap:wrap;padding:20px;border:2px solid var(--ink);border-radius:10px;background:var(--card)}
+.verdict .lv{font-family:var(--f-display);font-size:64px;line-height:1;font-weight:650}
+.verdict .txt{flex:1;min-width:220px}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+@media (max-width:560px){.grid2{grid-template-columns:1fr}}
+.skill{border:1px solid var(--rule);border-radius:8px;padding:12px 14px;background:var(--card);display:flex;justify-content:space-between;align-items:baseline;gap:10px}
+.skill b{font-family:var(--f-display);font-size:26px}
+.chart{display:flex;flex-direction:column;gap:6px}
+.crow{display:grid;grid-template-columns:3em minmax(0,1fr) 4.5em;gap:10px;align-items:center;font-family:var(--f-mono);font-size:13px}
+.ctrack{height:14px;background:var(--rule);border-radius:3px;position:relative;overflow:hidden}
+.ctrack i{position:absolute;inset:0 auto 0 0;background:var(--accent);border-radius:3px}
+.ctrack .th{position:absolute;top:-2px;bottom:-2px;left:60%;width:2px;background:var(--ink);opacity:.5}
+.chip{display:inline-block;font-size:13px;padding:2px 8px;border-radius:12px;background:var(--bad-bg);color:var(--bad);margin:2px 4px 2px 0}
+.rev{border:1px solid var(--rule);border-radius:8px;padding:10px 14px;background:var(--card);font-size:16px}
+.rev .bad{color:var(--bad)} .rev .good{color:var(--ok);font-weight:600}
+.rev small{color:var(--muted)}
+details summary{cursor:pointer;font-weight:600}
+.copybox{width:100%;min-height:120px;font-family:var(--f-mono);font-size:12px}
+.saved{font-size:13px;color:var(--muted)}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+
+<header class="top"><div class="top-in">
+  <div class="steps" id="steps"></div>
+  <div class="bar"><i id="barfill" style="width:0"></i></div>
+  <div class="meta"><span id="metaL"></span><span id="metaR"></span></div>
+</div></header>
+<main class="wrap" id="app"></main>
+
+<script>
+/* ===================== DANE TESTU ===================== */
+const LV=["A1","A2","B1","B2","C1","C2"];
+const LVDESC={
+ "pre-A1":"Poniżej A1 — początki nauki.",
+ A1:"A1 — początkujący. Proste zwroty, przedstawianie się, podstawowe pytania.",
+ A2:"A2 — podstawowy. Codzienne sytuacje, proste opisy przeszłości i planów.",
+ B1:"B1 — średnio zaawansowany (niższy). Radzisz sobie w podróży, opowiadasz o doświadczeniach, rozumiesz główne myśli.",
+ B2:"B2 — średnio zaawansowany (wyższy). Płynna rozmowa z rodzimym użytkownikiem, rozumienie artykułów i argumentacji.",
+ C1:"C1 — zaawansowany. Swobodne użycie języka w pracy i nauce, rozumienie dłuższych, trudnych tekstów.",
+ C2:"C2 — biegły. Rozumienie praktycznie wszystkiego, precyzyjne niuanse znaczeniowe."
+};
+// [poziom, temat, zdanie, [POPRAWNA, …dystraktory], wyjaśnienie]
+const GR=[
+["A1","to be","She ___ a teacher.",["is","are","am","be"],"Z he/she/it → is."],
+["A1","Present Simple — pytania","___ you like coffee?",["Do","Does","Are","Is"],"Pytanie w Present Simple (czas teraźniejszy prosty) z „you” → Do."],
+["A1","there is / there are","There ___ two books on the table.",["are","is","be","has"],"Liczba mnoga (two books) → there are."],
+["A1","Present Simple","I ___ TV every evening.",["watch","watches","watching","am watch"],"Rutyna + I → forma podstawowa, bez -s."],
+["A1","zaimki dzierżawcze","This is ___ car. I bought it last month.",["my","me","I","mine"],"Przed rzeczownikiem → my („mine” stoi bez rzeczownika)."],
+["A1","Present Simple — przeczenia","He ___ like fish.",["doesn't","don't","isn't","not"],"he/she/it → doesn't + czasownik."],
+["A1","przedimki a/an/the","I'd like ___ apple, please.",["an","a","—","any"],"Przed samogłoską w wymowie → an."],
+["A1","to be — pytania","Where ___ they from?",["are","is","do","does"],"they → are; pytanie o pochodzenie budujemy z „to be”."],
+["A1","Present Continuous","Look! The children ___ in the garden.",["are playing","play","plays","is playing"],"„Look!” = dzieje się teraz → Present Continuous (czas teraźniejszy ciągły); children = liczba mnoga."],
+["A1","can","I can ___ English quite well.",["speak","to speak","speaking","speaks"],"Po „can” → czasownik bez „to”."],
+["A2","Past Simple — czasowniki nieregularne","Yesterday I ___ to the cinema.",["went","go","gone","have gone"],"Yesterday = zamknięta przeszłość → Past Simple; go–went–gone."],
+["A2","Past Simple — pytania","___ you see the match last night?",["Did","Do","Were","Have"],"„last night” → Past Simple; pytanie: Did + bezokolicznik."],
+["A2","stopniowanie przymiotników","My brother is ___ than me.",["taller","more tall","tallest","the taller"],"Krótki przymiotnik + than → końcówka -er."],
+["A2","be going to (plany)","I ___ visit my grandparents next weekend. I've already bought the tickets.",["am going to","will","going","go to"],"Plan już ustalony (bilety kupione) → be going to."],
+["A2","much / many","How ___ milk do we need?",["much","many","lot","few"],"Milk jest niepoliczalne → much."],
+["A2","Past Continuous","She ___ dinner when the phone rang.",["was cooking","cooked","is cooking","cooks"],"Czynność w toku przerwana inną → Past Continuous (czas przeszły ciągły)."],
+["A2","must / have to","You ___ wear a seatbelt. It's the law.",["must","mustn't","don't have to","needn't"],"Obowiązek → must."],
+["A2","stopień najwyższy","It's the ___ film I've ever seen.",["best","better","most good","goodest"],"good – better – best; „ever seen” wymaga stopnia najwyższego."],
+["A2","przyimki po przymiotnikach","I'm very interested ___ history.",["in","on","at","for"],"interested in — stała kolokacja."],
+["A2","Present Perfect — doświadczenie","Have you ever ___ to London?",["been","went","go","was"],"Have you ever been to…? = Czy kiedykolwiek byłeś w…?"],
+["B1","Present Perfect + since/for","I ___ here since 2015.",["have lived","live","am living","lived"],"Od przeszłości do teraz + since → Present Perfect (po polsku „mieszkam od…”, po angielsku NIE Present Simple)."],
+["B1","1. okres warunkowy","If it rains tomorrow, we ___ at home.",["will stay","would stay","stay","stayed"],"Realny warunek w przyszłości: If + present, will + czasownik."],
+["B1","strona bierna","The house ___ in 1920.",["was built","built","is building","has built"],"Dom nie zbudował się sam → strona bierna w przeszłości: was built."],
+["B1","mowa zależna — pytania","She asked me where ___.",["I lived","did I live","do I live","I live"],"Pytanie zależne: szyk zdania oznajmującego + cofnięcie czasu."],
+["B1","be used to + -ing","I'm not used to ___ up so early.",["getting","get","got","have got"],"be used to (być przyzwyczajonym) + -ing."],
+["B1","used to","He ___ smoke, but he gave up years ago.",["used to","use to","was used to","is used to"],"Dawny nawyk, który się skończył → used to + bezokolicznik."],
+["B1","2. okres warunkowy","If I ___ more money, I would buy a new car.",["had","have","would have","will have"],"Sytuacja nierealna teraz: If + Past Simple, would + czasownik."],
+["B1","zdania względne","The man ___ lives next door is a pilot.",["who","which","whose","what"],"O osobie → who."],
+["B1","look forward to + -ing","I'm looking forward ___ you next week.",["to seeing","to see","seeing","for seeing"],"„to” jest tu przyimkiem → -ing."],
+["B1","Past Perfect","By the time we arrived, the film ___.",["had already started","already started","has already started","was already starting"],"Czynność wcześniejsza od innej przeszłej → Past Perfect (czas zaprzeszły)."],
+["B2","3. okres warunkowy","If I ___ harder, I would have passed the exam.",["had studied","studied","would study","have studied"],"Nierealna przeszłość: If + Past Perfect, would have + III forma."],
+["B2","wish — teraźniejszość","I wish I ___ go to work today.",["didn't have to","don't have to","haven't to","won't have to"],"Życzenie dot. teraźniejszości → wish + Past Simple."],
+["B2","czasowniki modalne — dedukcja o przeszłości","She ___ have left already — her car isn't in the car park.",["must","can't","should","would"],"Pewny wniosek o przeszłości → must have + III forma."],
+["B2","Future Perfect Continuous","By next June, I ___ here for ten years.",["will have been working","will work","am working","will be work"],"Czas trwania do punktu w przyszłości → will have been + -ing."],
+["B2","czasownik + gerund (-ing)","He denied ___ the money.",["taking","to take","take","that took"],"deny + -ing."],
+["B2","would rather + inna osoba","I'd rather you ___ smoke in here.",["didn't","don't","won't","not"],"would rather + inna osoba + Past Simple."],
+["B2","spójniki kontrastu","___ the bad weather, the flight left on time.",["Despite","Although","In spite","However"],"Despite + rzeczownik; although + zdanie; „in spite” wymaga „of”."],
+["B2","it's high time","It's high time we ___ a decision.",["made","make","will make","have made"],"It's (high) time + Past Simple."],
+["B2","needn't have","You ___ have bought milk — there was plenty in the fridge, so it wasn't necessary.",["needn't","mustn't","couldn't","can't"],"Zrobiłeś coś niepotrzebnie → needn't have + III forma."],
+["B2","Future Perfect — strona bierna","The report ___ by the time the manager arrives.",["will have been finished","will finish","is finishing","has finished"],"Raport nie kończy się sam (bierna) + zakończony przed punktem w przyszłości."],
+["C1","inwersja — not only","Not only ___ late, but he also forgot the documents.",["was he","he was","he is","did he"],"„Not only” na początku → szyk pytający (inwersja)."],
+["C1","inwersja — hardly / scarcely","Hardly ___ sat down when the phone rang.",["had I","I had","did I","have I"],"Hardly had I … when … — inwersja z Past Perfect."],
+["C1","inwersja w okresach warunkowych","___ I known about the problem, I would have helped.",["Had","If","Should","Were"],"Had I known = If I had known."],
+["C1","zdania względne z kwantyfikatorem","He has three brothers, two of ___ are doctors.",["whom","them","who","which"],"Po przyimku, o osobach → whom (two of whom)."],
+["C1","should w zdaniach warunkowych","If you ___ need any help, don't hesitate to call me.",["should","would","shall","must"],"If you should… = gdybyś jednak potrzebował (formalnie)."],
+["C1","subjunctive (tryb łączący)","It is essential that every employee ___ the training by Friday.",["complete","completes","will complete","completed"],"Po essential/vital that → forma podstawowa (formalny angielski)."],
+["C1","konstrukcje bierne z czasownikami relacjonującymi","She is said ___ a fortune on the stock market last year.",["to have made","to make","having made","that she made"],"is said + to have + III forma, gdy mowa o przeszłości."],
+["C1","inwersja — little","Little ___ that he was being watched.",["did he know","he knew","he did know","knew he"],"„Little” na początku → inwersja: did he know."],
+["C1","mieszany okres warunkowy","If I hadn't missed the flight, I ___ in Rome now.",["would be","would have been","will be","am"],"Przyczyna w przeszłości, skutek teraz („now”) → would + czasownik."],
+["C1","konstrukcje imiesłowowe (participle clauses)","___ in the 1990s, the company now employs 5,000 people.",["Founded","Founding","Having founded","Being founding"],"Firma została założona → imiesłów bierny Founded."],
+["C2","inwersja — so … that","So ___ was the storm that all flights were cancelled.",["severe","severely","severity","severe it"],"So + przymiotnik + be + podmiot (inwersja)."],
+["C2","were to — inwersja","Were the government ___ taxes, there would be protests.",["to raise","raising","raise","raised"],"Were + podmiot + to + czasownik = If the government were to raise."],
+["C2","not so much … as","It's not so much the cost ___ the time that worries me.",["as","than","but","that"],"not so much X as Y = nie tyle X, co Y."],
+["C2","inwersja po wyrażeniach przeczących","Under no circumstances ___ the door to strangers.",["should you open","you should open","you open","open you"],"Under no circumstances + inwersja."],
+["C2","as though + tryb nierzeczywisty","He talks as though he ___ the boss, but he isn't.",["were","is","has been","would be"],"Porównanie nierzeczywiste → were."],
+["C2","no sooner … than","No sooner had the meeting begun ___ the fire alarm went off.",["than","when","then","that"],"No sooner … than (ale: hardly … when)."],
+["C2","inwersja przyzwalająca","Try ___ he might, he couldn't open the jar.",["as","though","however","what"],"Try as he might = choć bardzo się starał."],
+["C2","only after + inwersja","Only after the results were published ___ the scale of the error.",["did we realise","we realised","we did realise","realised we"],"Only after … → inwersja w zdaniu głównym."],
+["C2","had it not been for","___ it not been for your help, we would have failed.",["Had","If","Were","Should"],"Had it not been for = If it hadn't been for (gdyby nie)."],
+["C2","but for","She would have won the race ___ for her injury.",["but","except","unless","if not"],"but for = gdyby nie."]
+];
+const VO=[
+["A1","słownictwo podstawowe","Monday, Tuesday, ___ …",["Wednesday","Thursday","Weekend","Sunday"],"Kolejność dni tygodnia."],
+["A1","rodzina","My mother's brother is my ___.",["uncle","cousin","nephew","grandfather"],"Brat matki = wujek (uncle)."],
+["A1","słownictwo podstawowe","Which word is a colour?",["purple","pillow","pepper","pocket"],"purple = fioletowy."],
+["A1","dom","You sleep in a ___.",["bed","kitchen","table","bath"],"Śpimy w łóżku (bed)."],
+["A1","przymiotniki — przeciwieństwa","The opposite of 'big' is ___.",["small","tall","long","old"],"big ↔ small."],
+["A1","słownictwo podstawowe","I usually eat breakfast in the ___.",["morning","night","evening","week"],"Śniadanie — rano (in the morning)."],
+["A2","kolokacje","Can you ___ me a favour?",["do","make","give","take"],"do someone a favour."],
+["A2","mylone słowa","I ___ the bus, so I was late for work.",["missed","lost","failed","left"],"miss the bus = spóźnić się na autobus."],
+["A2","pogoda","The weather is ___ today — take an umbrella.",["rainy","sunny","dry","hot"],"Parasol → deszczowo."],
+["A2","zawody","A person who flies a plane is a ___.",["pilot","driver","sailor","steward"],"pilot."],
+["A2","kolokacje","I need to ___ a taxi to the airport.",["take","make","do","ride"],"take a taxi."],
+["A2","czasowniki codzienne","Could you ___ the window? It's cold in here.",["close","open","turn","put"],"Zimno → zamknąć okno."],
+["B1","phrasal verbs (czasowniki frazowe)","I'll ___ you up at the station at six.",["pick","take","get","bring"],"pick somebody up = odebrać kogoś."],
+["B1","phrasal verbs (czasowniki frazowe)","Can you ___ after my dog while I'm away?",["look","take","care","watch"],"look after = opiekować się."],
+["B1","phrasal verbs (czasowniki frazowe)","We've run ___ of milk, so I went to the shop.",["out","off","over","away"],"run out of = skończyć się (o zapasach)."],
+["B1","cechy charakteru","He's very ___ — he never gives up.",["determined","lazy","shy","generous"],"determined = zdeterminowany."],
+["B1","mylone słowa (rise/raise)","The price of petrol has ___ sharply this month.",["risen","raised","grown up","lifted"],"rise (sam rośnie) – rose – risen; raise = podnosić coś."],
+["B1","kolokacje","She has a great ___ of humour.",["sense","feeling","taste","sight"],"sense of humour."],
+["B2","kolokacje biznesowe","The company's profits ___ a peak this year.",["reached","arrived","got","came"],"reach a peak."],
+["B2","kolokacje","We need to ___ into account all the risks.",["take","put","bring","make"],"take into account = brać pod uwagę."],
+["B2","przymiotniki postawy","She didn't want to, but finally she admitted the mistake. She was ___ to admit it.",["reluctant","eager","keen","willing"],"reluctant = niechętny."],
+["B2","kolokacje formalne","The new law will come into ___ next month.",["force","power","strength","action"],"come into force = wejść w życie."],
+["B2","phrasal verbs (czasowniki frazowe)","I can't ___ up with this noise any longer.",["put","get","keep","make"],"put up with = znosić, tolerować."],
+["B2","kolokacje","His explanation didn't make ___ to me.",["sense","meaning","logic","reason"],"make sense = mieć sens."],
+["C1","słownictwo negocjacji","The negotiations reached a ___ and both sides walked away.",["deadlock","breakthrough","milestone","compromise"],"deadlock = impas (strony odeszły)."],
+["C1","słownictwo rynkowe","Volatility tends to ___ after major central-bank announcements.",["spike","sprinkle","stumble","spill"],"spike = gwałtownie skoczyć."],
+["C1","słowa łatwe do pomylenia","Her argument was so ___ that nobody could refute it.",["compelling","compulsive","compliant","complacent"],"compelling = przekonujący."],
+["C1","phrasal verbs (czasowniki frazowe)","We must ___ the risks before signing the contract.",["weigh up","weigh in","weigh down","weigh on"],"weigh up = rozważyć."],
+["C1","słownictwo opisowe","The scandal ___ his reputation.",["tarnished","polished","varnished","furnished"],"tarnish = splamić, nadszarpnąć."],
+["C1","słownictwo opisowe","He tends to ___ responsibility for his mistakes.",["shirk","shriek","shred","shrine"],"shirk responsibility = uchylać się od odpowiedzialności."],
+["C2","słownictwo zaawansowane","The CEO's ___ remarks offended many employees.",["disparaging","dispassionate","disparate","dispensable"],"disparaging = lekceważący, uwłaczający. CEO (Chief Executive Officer) = prezes."],
+["C2","słownictwo zaawansowane","The evidence was ___ at best; nobody could draw firm conclusions.",["tenuous","tenacious","tenable","tenured"],"tenuous = wątły, słaby."],
+["C2","słownictwo zaawansowane","His ___ manner made him popular at parties.",["affable","affluent","affected","afflicted"],"affable = sympatyczny, przystępny."],
+["C2","mylone słowa","The government's attempts to ___ the crisis only made it worse.",["defuse","diffuse","refuse","confuse"],"defuse = rozładować (napięcie, kryzys)."],
+["C2","idiomy","To ___ a long story short, we lost the deal.",["cut","make","keep","turn"],"to cut a long story short = krótko mówiąc."],
+["C2","słowotwórstwo","His theory was met with ___ by the scientific community.",["scepticism","sceptic","sceptical","sceptically"],"Po „met with” → rzeczownik: scepticism."]
+];
+const RD=[
+{id:"r1",lvl:"A2",title:"E-mail od Toma",text:["Hi Anna,","Thanks for your message! I'm sorry I didn't reply sooner — I was in Kraków for work until Thursday. This weekend I'm free on Saturday, but on Sunday I'm helping my sister move to her new flat.","Do you want to go to the new Italian restaurant near the station on Saturday evening? My friend Marek says the pizza is great, but it's quite expensive, so maybe we can just have pasta. I can meet you outside the cinema at seven. If you can't come, just send me a text.","See you, Tom"],
+ qs:[["Why didn't Tom answer earlier?",["He was away for work.","He was ill.","He was helping his sister.","He lost his phone."]],
+     ["What is Tom doing on Sunday?",["Helping his sister move house.","Going to a restaurant.","Working in Kraków.","Going to the cinema."]],
+     ["Where does Tom suggest meeting?",["Outside the cinema.","At the station.","Inside the restaurant.","At his sister's flat."]],
+     ["What does Tom say about the restaurant?",["It may be expensive.","It is next to the cinema.","Marek works there.","It only serves pasta."]]]},
+{id:"r2",lvl:"B1",title:"Praca zdalna",text:["When the pandemic forced millions of people to work from home, many companies expected productivity to fall. In fact, several studies found the opposite: employees often worked longer hours and took fewer breaks.","However, the picture is not entirely positive. Many remote workers report feeling isolated, and younger employees in particular say they miss learning from more experienced colleagues. Managers, meanwhile, complain that it is harder to build a strong team culture over video calls.","As a result, a growing number of firms are choosing a 'hybrid' model, in which staff spend two or three days a week in the office and the rest at home. Supporters say this offers the best of both worlds, although critics point out that it can be difficult to organise meetings when everyone is in the office on different days."],
+ qs:[["What did many companies expect at first?",["That people would work less effectively.","That employees would take more holidays.","That offices would become too crowded.","That video calls would replace meetings."]],
+     ["Who especially misses working in the office?",["Younger employees.","Managers.","Older employees.","Critics of hybrid work."]],
+     ["What is the 'hybrid' model?",["Working partly at home and partly in the office.","Working longer hours from home.","Having meetings only by video.","Moving the whole team to a new office."]],
+     ["What problem with hybrid work do critics mention?",["It is harder to arrange meetings.","It costs companies more money.","People work fewer hours.","Video calls are too expensive."]]]},
+{id:"r3",lvl:"B2",title:"Psychologia tradera",text:["Behavioural economists have long observed that people feel the pain of a loss roughly twice as strongly as the pleasure of an equivalent gain. This asymmetry, known as loss aversion, has profound consequences for traders.","Faced with a losing position, many will hold on far longer than their strategy dictates, hoping the market will 'come back' so that they will not have to admit they were wrong. Conversely, when a trade moves into profit, the same traders often close it prematurely, anxious to lock in a gain before it evaporates. The net result is almost the mirror image of the old adage 'cut your losses and let your profits run'.","Experienced traders tend to counter this bias not through willpower alone but through rules set in advance: stop-loss orders placed before entering a trade, position sizes calculated from a fixed percentage of capital, and a journal in which every decision is recorded and later reviewed. Such mechanisms do not eliminate emotion, but they reduce the number of moments in which emotion is allowed to make the decision."],
+ qs:[["What does 'loss aversion' mean according to the text?",["Losses feel more intense than gains of the same size.","Traders avoid markets that are losing value.","People prefer small gains to large ones.","Losses are twice as frequent as gains."]],
+     ["Why do many traders keep losing positions open too long?",["They don't want to admit they made a mistake.","Their strategy tells them to wait.","They expect the stop-loss to protect them.","They are too busy to close them."]],
+     ["The word 'prematurely' is closest in meaning to:",["too early","too late","carefully","automatically"]],
+     ["The typical behaviour described in paragraph 2 is:",["the opposite of a well-known piece of advice","an example of good risk management","recommended by behavioural economists","typical only of beginners"]],
+     ["According to the author, rules set in advance:",["limit how often emotions make the decision","remove emotions from trading completely","make a trading journal unnecessary","guarantee a profitable result"]]]},
+{id:"r4",lvl:"C1",title:"Płaskowyż średniozaawansowany",text:["Adult learners frequently describe a frustrating phenomenon: after a period of rapid progress, their improvement seems to stall somewhere around the upper-intermediate level. Linguists refer to this as the 'intermediate plateau', and its causes are less mysterious than they might appear.","In the early stages, almost any exposure to the language yields noticeable gains, because the learner is acquiring high-frequency words and structures that occur constantly. Beyond a certain point, however, the returns diminish sharply; the vocabulary still to be learned is, by definition, encountered less often, and the remaining grammatical errors tend to be ones that rarely impede communication and therefore attract little corrective feedback. Learners who are understood perfectly well have little incentive — and few opportunities — to notice their mistakes.","Breaking through the plateau thus requires a shift from passive accumulation to what researchers term 'deliberate practice': targeted work on specific weaknesses, sustained exposure to material slightly beyond one's comfort zone, and, crucially, feedback that is both prompt and precise. It is an approach that is considerably less enjoyable than watching another box set with subtitles, which may go some way towards explaining why so few learners adopt it."],
+ qs:[["According to the text, the main reason progress slows down is that:",["the remaining language is less frequent and errors rarely cause misunderstanding","adults lose the ability to learn grammar after a certain age","learners stop studying once they can communicate","teaching materials for advanced learners are poor"]],
+     ["Why do some grammatical errors persist?",["Communication succeeds, so they rarely get corrected.","They are too complex to explain.","Native speakers make the same errors.","Learners deliberately ignore feedback."]],
+     ["The word 'impede' is closest in meaning to:",["hinder","improve","reveal","imitate"]],
+     ["The tone of the final sentence is best described as:",["mildly ironic","openly hostile","enthusiastic","apologetic"]],
+     ["Which of these is NOT presented as part of 'deliberate practice'?",["Watching familiar series with subtitles.","Working on specific weaknesses.","Material slightly above your level.","Quick and precise feedback."]]]}
+];
+const LS=[
+{id:"l1",lvl:"A2",title:"Komunikat na dworcu",rate:0.9,text:"Good afternoon. This is an announcement for passengers travelling to Manchester. The three fifteen train to Manchester is delayed by approximately twenty minutes. It will now depart from platform six, not platform four. Passengers with bicycles should use the front carriage. We apologise for any inconvenience.",
+ qs:[["Where is the train going?",["Manchester","Leeds","London","Liverpool"]],["How long is the delay?",["About 20 minutes","About 15 minutes","About 40 minutes","There is no delay"]],["Which platform will the train leave from?",["Platform 6","Platform 4","Platform 15","Platform 2"]]]},
+{id:"l2",lvl:"B1",title:"Wiadomość głosowa",rate:0.95,text:"Hi Kate, it's Daniel from the marketing team. I'm calling about our meeting on Wednesday. Unfortunately, the client can't make it in the morning, so we've moved it to Thursday at two o'clock instead. It'll be in the small conference room on the third floor, because the big one is being redecorated. Could you bring the updated sales figures? Oh, and please don't print them — just send them to me by email before Thursday lunchtime. Thanks, bye.",
+ qs:[["Why has the meeting been moved?",["The client can't come in the morning.","Daniel is ill.","The room is being redecorated.","The sales figures aren't ready."]],["When is the meeting now?",["Thursday at 2 pm","Wednesday at 2 pm","Thursday morning","Wednesday at lunchtime"]],["What should Kate do with the sales figures?",["Email them before Thursday lunchtime.","Print them for everyone.","Bring printed copies to the meeting.","Present them on Wednesday."]]]},
+{id:"l3",lvl:"B2",title:"Fragment podcastu",rate:1.0,text:"Welcome back. Today I want to talk about something most of us sacrifice without a second thought: sleep. A large study following over ten thousand office workers found that those who regularly slept fewer than six hours a night made significantly more errors in tasks requiring attention to detail. What surprised researchers, though, was that these participants consistently rated their own performance as perfectly fine. In other words, the sleep-deprived workers weren't just performing worse — they had no idea they were performing worse. The researchers suggest that the most effective change isn't sleeping in at weekends, which does little to repay the debt, but keeping a consistent wake-up time, even on days off.",
+ qs:[["What surprised the researchers most?",["Tired workers didn't notice their own drop in performance.","Tired workers made more mistakes.","Most workers slept less than six hours.","Workers slept longer at weekends."]],["Who took part in the study?",["Office workers","Students","Doctors","Professional drivers"]],["What do the researchers recommend?",["Getting up at the same time every day.","Sleeping longer at weekends.","Taking short naps at work.","Going to bed before ten."]]]},
+{id:"l4",lvl:"C1",title:"Komentarz rynkowy",rate:1.08,text:"Markets were caught off guard this afternoon after the central bank held rates steady but struck a noticeably more hawkish tone than expected. While the decision itself was fully priced in, the accompanying statement dropped the phrase 'patient approach', which many analysts had interpreted as a signal that cuts were on the table later this year. The dollar rallied almost immediately, gaining nearly one per cent against the yen, while gold, which had been trading near record highs, slipped back below a key support level. Yields at the short end of the curve jumped, suggesting traders are now pushing back their expectations of the first cut to well into next year. Whether this marks a genuine shift in policy, or merely an attempt to cool overheated markets, remains, for now, an open question.",
+ qs:[["What took the markets by surprise?",["The tone of the statement, not the rate decision itself.","An unexpected rate hike.","An unexpected rate cut.","A sharp fall in the dollar."]],["What happened to gold?",["It fell below an important level.","It hit a new record high.","It didn't move.","It gained about one per cent."]],["What does the rise in short-term yields suggest?",["Traders now expect the first rate cut later than before.","Traders expect a rate cut next month.","The central bank has confirmed a change in policy.","Traders expect gold to recover."]]]}
+];
+const SELF=[
+["A1","Potrafię się przedstawić, zapytać o drogę i zamówić coś w kawiarni."],
+["A2","Potrafię opowiedzieć prostymi zdaniami, co robiłem w weekend lub na urlopie."],
+["B1","Radzę sobie w większości sytuacji w podróży i potrafię opisać swoje plany, doświadczenia i opinie."],
+["B2","Rozmawiam z rodzimym użytkownikiem bez większego wysiłku z obu stron i potrafię bronić swojego zdania."],
+["C1","Mówię płynnie i spontanicznie, rzadko szukam słów, swobodnie używam angielskiego w pracy."],
+["C2","Rozumiem praktycznie wszystko, co słyszę i czytam, i potrafię wyrazić subtelne odcienie znaczenia."],
+["B2","Rozumiem większość filmów i seriali po angielsku bez napisów."],
+["B2","Czytam bez słownika wiadomości po angielsku (np. BBC)."],
+["B1","Potrafię napisać poprawny e-mail służbowy bez tłumacza."]
+];
+const GOALS=["Nauka i kursy po angielsku","Praca / biznes / e-maile","Podróże","Filmy, seriale, YouTube","Swobodna rozmowa z ludźmi","Egzamin / certyfikat (np. Cambridge FCE, CAE — międzynarodowe egzaminy językowe)","Pomoc dzieciom w nauce"];
+const PROBS=["Blokada w mówieniu","Rozumienie ze słuchu (szybka mowa, akcenty)","Gramatyka i czasy","Za małe słownictwo","Wymowa","Pisanie","Szybko zapominam nowe słowa"];
+
+/* ===================== STAN ===================== */
+const KEY="engtest_siostra_v1";
+const STEPS=["Start","Gramatyka","Słownictwo","Czytanie","Słuchanie","Pisanie","Profil","Wynik"];
+let S;
+function fresh(){return {id:"t"+Date.now().toString(36),startedAt:new Date().toISOString(),step:0,page:0,answers:{},plays:{},listenSkipped:false,writing:{w1:"",w2:""},self:{},profile:{goals:[],probs:[],time:"",days:"",course:"",note:""},times:{},done:false};}
+function load(){try{const r=localStorage.getItem(KEY);if(r)return JSON.parse(r)}catch(e){}return null}
+function saveLocal(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+S=load()||fresh();
+
+/* zbuduj listę pozycji */
+const ITEMS=[];
+GR.forEach((g,i)=>ITEMS.push({id:"g"+(i+1),sec:"Gramatyka",skill:"grammar",lvl:g[0],topic:g[1],q:g[2],opts:g[3],ex:g[4]}));
+VO.forEach((v,i)=>ITEMS.push({id:"v"+(i+1),sec:"Słownictwo",skill:"vocab",lvl:v[0],topic:v[1],q:v[2],opts:v[3],ex:v[4]}));
+RD.forEach(p=>p.qs.forEach((q,i)=>ITEMS.push({id:p.id+"_"+(i+1),sec:"Czytanie",skill:"reading",lvl:p.lvl,topic:"czytanie — "+p.title,q:q[0],opts:q[1],ex:"",src:p.id})));
+LS.forEach(p=>p.qs.forEach((q,i)=>ITEMS.push({id:p.id+"_"+(i+1),sec:"Słuchanie",skill:"listening",lvl:p.lvl,topic:"słuchanie — "+p.title,q:q[0],opts:q[1],ex:"",src:p.id})));
+const BYID=Object.fromEntries(ITEMS.map(x=>[x.id,x]));
+
+/* deterministyczne mieszanie odpowiedzi per podejście */
+function hash(s){let h=2166136261;for(const c of s){h^=c.charCodeAt(0);h=Math.imul(h,16777619)}return h>>>0}
+function rng(a){return()=>{a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+function shuffled(it){const r=rng(hash(S.id+it.id));const a=it.opts.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(r()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+
+/* ===================== ZAPIS DO BAZY (dla Claude) ===================== */
+let db=null, dbQ=Promise.resolve(), dbStatus="";
+(async()=>{db=null;
+  dbStatus="Postęp zapisuje się tylko w tej przeglądarce. Na końcu skopiuj wyniki i wyślij je bratu.";
+  const el=document.getElementById("dbst");if(el)el.textContent=dbStatus;
+  if(S.step>0)pushDb();})();
+function payload(){
+  const ans={};for(const[k,v]of Object.entries(S.answers)){const it=BYID[k];if(!it)continue;ans[k]={lvl:it.lvl,skill:it.skill,topic:it.topic,chosen:v,ok:v===it.opts[0]}}
+  return {id:S.id,startedAt:S.startedAt,updatedAt:new Date().toISOString(),step:STEPS[S.step],done:S.done,listenSkipped:S.listenSkipped,answers:ans,writing:S.writing,self:S.self,profile:S.profile,times:S.times,results:S.done?computeResults():null};
+}
+function pushDb(){if(!db)return;const p=payload();dbQ=dbQ.then(()=>db.doc("attempts/"+S.id).set(p)).then(()=>{setSaved("Zapisano "+new Date().toLocaleTimeString("pl-PL",{hour:"2-digit",minute:"2-digit"}))}).catch(()=>{setSaved("Nie udało się zapisać — postęp jest w przeglądarce")})}
+function setSaved(t){const e=document.getElementById("metaR");if(e)e.textContent=t}
+
+/* ===================== POMOCNICZE ===================== */
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const fmtQ=q=>esc(q).replace("___",'<span class="blank" aria-label="luka"></span>');
+function qHTML(it,n){
+  const opts=shuffled(it);const cur=S.answers[it.id];
+  let h=`<fieldset class="q" id="f-${it.id}"><legend><span class="qn">${n}</span>${fmtQ(it.q)}</legend><div class="opts">`;
+  opts.forEach((o,i)=>{const id=`o-${it.id}-${i}`;h+=`<label class="opt" for="${id}"><input type="radio" id="${id}" name="${it.id}" value="${esc(o)}" ${cur===o?"checked":""}><span class="dot"></span><span>${esc(o)}</span></label>`});
+  const idk=`o-${it.id}-x`;
+  h+=`<label class="opt idk" for="${idk}"><input type="radio" id="${idk}" name="${it.id}" value="?" ${cur==="?"?"checked":""}><span class="dot"></span><span>Nie wiem</span></label></div></fieldset>`;
+  return h;
+}
+function bindRadios(){document.querySelectorAll('#app input[type=radio][name]').forEach(r=>{if(r.dataset.kind)return;r.addEventListener("change",()=>{S.answers[r.name]=r.value;const f=document.getElementById("f-"+r.name);if(f)f.classList.remove("missing");saveLocal();updateMeta()})})}
+function missing(ids){return ids.filter(id=>S.answers[id]===undefined)}
+function guardNext(ids,errEl){const m=missing(ids);if(!m.length)return true;m.forEach(id=>{const f=document.getElementById("f-"+id);if(f)f.classList.add("missing")});
+  errEl.textContent=`Brakuje odpowiedzi: ${m.length}. Jeśli nie znasz odpowiedzi, zaznacz „Nie wiem”.`;
+  const f=document.getElementById("f-"+m[0]);if(f)f.scrollIntoView({behavior:"smooth",block:"center"});return false}
+function chunk(a,n){const o=[];for(let i=0;i<a.length;i+=n)o.push(a.slice(i,i+n));return o}
+const GPAGES=chunk(ITEMS.filter(x=>x.skill==="grammar"),10);
+const VPAGES=chunk(ITEMS.filter(x=>x.skill==="vocab"),9);
+function totalObjective(){return ITEMS.filter(x=>!(x.skill==="listening"&&S.listenSkipped)).length}
+function updateMeta(){
+  const answered=Object.keys(S.answers).filter(k=>BYID[k]&&!(BYID[k].skill==="listening"&&S.listenSkipped)).length;
+  const tot=totalObjective();
+  const pct=S.done?100:Math.round((S.step/7)*100);
+  $("#barfill").style.width=pct+"%";
+  $("#metaL").textContent=S.step===0?"":`Odpowiedzi: ${answered}/${tot}`;
+  $("#steps").innerHTML=STEPS.map((s,i)=>`<span class="${i===S.step?"cur":(i<S.step?"done":"")}">${s}</span>`).join("");
+}
+function go(step,page=0){
+  const now=new Date().toISOString();
+  const prev=STEPS[S.step];S.times[prev]=S.times[prev]||{};S.times[prev].end=now;
+  S.step=step;S.page=page;const cur=STEPS[step];S.times[cur]=S.times[cur]||{};if(!S.times[cur].start)S.times[cur].start=now;
+  saveLocal();pushDb();render();window.scrollTo(0,0);
+}
+
+/* ===================== WIDOKI ===================== */
+function render(){updateMeta();[vStart,vGrammar,vVocab,vReading,vListening,vWriting,vProfile,vResults][S.step]();}
+
+function vStart(){
+  const started=Object.keys(S.answers).length>0;
+  $("#app").innerHTML=`<div class="stack">
+  <div class="eyebrow">Test poziomujący · skala CEFR</div>
+  <h1>Sprawdź, na jakim poziomie jest Twój angielski</h1>
+  <p class="lede">Test mierzy pięć umiejętności i przypisuje poziom w skali CEFR (Common European Framework of Reference — Europejski system opisu kształcenia językowego): od A1 (początkujący) do C2 (biegły). Na końcu zobaczysz swój poziom i tematy do powtórki.</p>
+  <div class="tblwrap"><table class="plan"><thead><tr><th>Część</th><th>Co sprawdza</th><th>Zakres</th></tr></thead><tbody>
+   <tr><td><b>1. Gramatyka</b></td><td>Czasy, tryby warunkowe, strona bierna, inwersja — od A1 do C2</td><td class="n">60 pytań · ~25 min</td></tr>
+   <tr><td><b>2. Słownictwo</b></td><td>Kolokacje, phrasal verbs (czasowniki frazowe), słowa mylone, idiomy</td><td class="n">36 pytań · ~12 min</td></tr>
+   <tr><td><b>3. Czytanie</b></td><td>4 teksty: e-mail, artykuł, psychologia tradera, tekst akademicki</td><td class="n">18 pytań · ~25 min</td></tr>
+   <tr><td><b>4. Słuchanie</b></td><td>4 nagrania czytane przez syntezator mowy (TTS — text-to-speech), max 2 odtworzenia</td><td class="n">12 pytań · ~12 min</td></tr>
+   <tr><td><b>5. Pisanie</b></td><td>E-mail i tekst opinii — do oceny po wysłaniu wyników</td><td class="n">2 zadania · ~30 min</td></tr>
+   <tr><td><b>6. Profil</b></td><td>Samoocena mówienia, cele, czas na naukę</td><td class="n">~5 min</td></tr>
+  </tbody></table></div>
+  <div class="note"><p><b>Zasady, żeby wynik był prawdziwy:</b></p>
+   <p>• Bez słownika, tłumacza i AI. • Jeśli nie wiesz — zaznacz <b>„Nie wiem”</b>, zamiast zgadywać (zgadywanie zawyża wynik). • Możesz przerwać w dowolnym momencie: postęp zapisuje się w przeglądarce. • Pytania są coraz trudniejsze — to normalne, że pod koniec części wiele będzie za trudnych.</p></div>
+  <p class="saved" id="dbst">${esc(dbStatus)}</p>
+  <div class="btns"><button class="primary" id="go">${started?"Kontynuuj test":"Zaczynam"}</button>${started?'<button id="reset">Zacznij od nowa</button>':""}</div>
+  <div id="confirm"></div></div>`;
+  $("#go").onclick=()=>go(started?Math.max(1,S.step):1,started?S.page:0);
+  if(started){$("#go").onclick=()=>{const st=S.step||1;S.step=0;go(st,S.page||0)};
+    $("#reset").onclick=()=>{$("#confirm").innerHTML=`<div class="note"><p>Na pewno? Wszystkie odpowiedzi z tego podejścia zostaną usunięte z przeglądarki.</p><div class="btns"><button id="yes">Tak, zacznij od nowa</button><button id="no">Anuluj</button></div></div>`;
+      $("#yes").onclick=()=>{S=fresh();saveLocal();render()};$("#no").onclick=()=>$("#confirm").innerHTML=""}}
+}
+
+function pagedSection(pages,title,intro,stepIdx){
+  const p=Math.min(S.page,pages.length-1);const items=pages[p];
+  const startN=pages.slice(0,p).reduce((a,b)=>a+b.length,0);
+  $("#app").innerHTML=`<div class="stack">
+   <div class="eyebrow">${title} · strona ${p+1} z ${pages.length}</div>
+   ${p===0?`<p class="lede">${intro}</p>`:""}
+   ${items.map((it,i)=>qHTML(it,startN+i+1)).join("")}
+   <p class="err" id="err" role="alert"></p>
+   <div class="btns">${p>0?'<button id="back">Wstecz</button>':""}<button class="primary" id="next">${p<pages.length-1?"Dalej":"Zakończ część"}</button></div></div>`;
+  bindRadios();
+  if(p>0)$("#back").onclick=()=>{S.page=p-1;saveLocal();render();window.scrollTo(0,0)};
+  $("#next").onclick=()=>{if(!guardNext(items.map(x=>x.id),$("#err")))return;
+    if(p<pages.length-1){S.page=p+1;saveLocal();pushDb();render();window.scrollTo(0,0)}else go(stepIdx+1)};
+}
+function vGrammar(){pagedSection(GPAGES,"Część 1 · Gramatyka","Wybierz słowo lub wyrażenie, które poprawnie uzupełnia lukę. 60 zdań, rosnąca trudność.",1)}
+function vVocab(){pagedSection(VPAGES,"Część 2 · Słownictwo","Wybierz słowo, które najlepiej pasuje. Część zdań sprawdza kolokacje — słowa, które „lubią” występować razem (np. make sense, take into account).",2)}
+
+function vReading(){
+  const p=Math.min(S.page,RD.length-1);const ps=RD[p];const its=ITEMS.filter(x=>x.src===ps.id);
+  $("#app").innerHTML=`<div class="stack">
+   <div class="eyebrow">Część 3 · Czytanie · tekst ${p+1} z ${RD.length}</div>
+   <h2>${esc(ps.title)}</h2>
+   <div class="passage">${ps.text.map(t=>`<p>${esc(t)}</p>`).join("")}</div>
+   ${its.map((it,i)=>qHTML(it,i+1)).join("")}
+   <p class="err" id="err" role="alert"></p>
+   <div class="btns">${p>0?'<button id="back">Wstecz</button>':""}<button class="primary" id="next">${p<RD.length-1?"Następny tekst":"Zakończ część"}</button></div></div>`;
+  bindRadios();
+  if(p>0)$("#back").onclick=()=>{S.page=p-1;saveLocal();render();window.scrollTo(0,0)};
+  $("#next").onclick=()=>{if(!guardNext(its.map(x=>x.id),$("#err")))return;if(p<RD.length-1){S.page=p+1;saveLocal();pushDb();render();window.scrollTo(0,0)}else go(4)};
+}
+
+let voice=null;
+function pickVoice(){if(!("speechSynthesis" in window))return null;const vs=speechSynthesis.getVoices();
+  return vs.find(v=>/en-GB/i.test(v.lang)&&/natural|online|neural/i.test(v.name))||vs.find(v=>/en-GB/i.test(v.lang))||vs.find(v=>/en-US/i.test(v.lang)&&/natural|online|neural/i.test(v.name))||vs.find(v=>/^en/i.test(v.lang))||null}
+if("speechSynthesis" in window){try{speechSynthesis.onvoiceschanged=()=>{voice=pickVoice()};voice=pickVoice()}catch(e){}}
+function vListening(){
+  const tts="speechSynthesis" in window;
+  const p=Math.min(S.page,LS.length-1);const cl=LS[p];const its=ITEMS.filter(x=>x.src===cl.id);
+  const used=S.plays[cl.id]||0;const left=2-used;
+  $("#app").innerHTML=`<div class="stack">
+   <div class="eyebrow">Część 4 · Słuchanie · nagranie ${p+1} z ${LS.length}</div>
+   <h2>${esc(cl.title)}</h2>
+   ${p===0?`<p class="lede">Najpierw przeczytaj pytania, potem odtwórz nagranie. Możesz je odsłuchać maksymalnie 2 razy. Tekst czyta syntezator mowy komputera — brzmi sztucznie, ale tempo jest naturalne. Transkrypcję zobaczysz w wynikach.</p>`:""}
+   <div class="player">${tts?`<button class="primary" id="play" ${left<=0?"disabled":""}>▶ Odtwórz</button><button id="stop">■ Zatrzymaj</button><span class="left" id="left">Pozostało odtworzeń: ${left}</span>`:`<span class="err">Twoja przeglądarka nie obsługuje syntezy mowy. Możesz pominąć część słuchania — nie zostanie policzona do wyniku.</span>`}</div>
+   ${its.map((it,i)=>qHTML(it,i+1)).join("")}
+   <p class="err" id="err" role="alert"></p>
+   <div class="btns">${p>0?'<button id="back">Wstecz</button>':""}<button class="primary" id="next">${p<LS.length-1?"Następne nagranie":"Zakończ część"}</button><button id="skip">Pomiń słuchanie (dźwięk nie działa)</button></div></div>`;
+  bindRadios();
+  if(tts){
+    $("#play").onclick=()=>{if((S.plays[cl.id]||0)>=2)return;speechSynthesis.cancel();
+      const u=new SpeechSynthesisUtterance(cl.text);voice=voice||pickVoice();if(voice){u.voice=voice;u.lang=voice.lang}else u.lang="en-GB";u.rate=cl.rate;
+      speechSynthesis.speak(u);S.plays[cl.id]=(S.plays[cl.id]||0)+1;saveLocal();const l=2-S.plays[cl.id];$("#left").textContent="Pozostało odtworzeń: "+l;if(l<=0)$("#play").disabled=true};
+    $("#stop").onclick=()=>speechSynthesis.cancel();
+  }
+  if(p>0)$("#back").onclick=()=>{try{speechSynthesis.cancel()}catch(e){}S.page=p-1;saveLocal();render();window.scrollTo(0,0)};
+  $("#skip").onclick=()=>{try{speechSynthesis.cancel()}catch(e){}S.listenSkipped=true;LS.forEach(c=>ITEMS.filter(x=>x.src===c.id).forEach(x=>delete S.answers[x.id]));go(5)};
+  $("#next").onclick=()=>{if(!guardNext(its.map(x=>x.id),$("#err")))return;try{speechSynthesis.cancel()}catch(e){}S.listenSkipped=false;if(p<LS.length-1){S.page=p+1;saveLocal();pushDb();render();window.scrollTo(0,0)}else go(5)};
+}
+
+const wcount=t=>(t.trim().match(/\S+/g)||[]).length;
+function vWriting(){
+  $("#app").innerHTML=`<div class="stack">
+   <div class="eyebrow">Część 5 · Pisanie</div>
+   <p class="lede">Pisz samodzielnie, bez tłumacza i autokorekty AI. Błędy są cenną informacją, nie przejmuj się nimi. Teksty będą ocenione według kryteriów CEFR: zakres słownictwa, poprawność gramatyczna, spójność i realizacja zadania.</p>
+   <div class="task"><h3>Zadanie 1 · e-mail (80–120 słów)</h3>
+    <p>Napisz e-mail do znajomego z zagranicy. Opisz, co robiłaś w ostatni weekend, i zaproponuj spotkanie w przyszłym miesiącu (gdzie i kiedy).</p></div>
+   <label for="w1" class="eyebrow">Twój e-mail</label>
+   <textarea id="w1" spellcheck="false" placeholder="Hi …">${esc(S.writing.w1)}</textarea><span class="wc" id="wc1"></span>
+   <div class="task"><h3>Zadanie 2 · tekst opinii (150–250 słów)</h3>
+    <p><i>"Can artificial intelligence replace human teachers?"</i> Przedstaw argumenty za i przeciw oraz swoje zdanie, z uzasadnieniem.</p></div>
+   <label for="w2" class="eyebrow">Twój tekst</label>
+   <textarea id="w2" spellcheck="false" style="min-height:300px">${esc(S.writing.w2)}</textarea><span class="wc" id="wc2"></span>
+   <p class="err" id="err" role="alert"></p>
+   <div class="btns"><button class="primary" id="next">Zakończ część</button></div></div>`;
+  const upd=()=>{["w1","w2"].forEach((k,i)=>{const n=wcount(S.writing[k]);const rng=i?[150,250]:[80,120];$("#wc"+(i+1)).textContent=`${n} słów (cel ${rng[0]}–${rng[1]})`})};
+  let tmr;["w1","w2"].forEach(k=>$("#"+k).addEventListener("input",e=>{S.writing[k]=e.target.value;saveLocal();upd();clearTimeout(tmr);tmr=setTimeout(pushDb,4000)}));
+  upd();
+  $("#next").onclick=()=>{const e1=wcount(S.writing.w1),e2=wcount(S.writing.w2);
+    if((e1<30||e2<50)&&!$("#next").dataset.warned){$("#err").textContent="Teksty są bardzo krótkie — bez nich nie da się ocenić pisania. Kliknij jeszcze raz, jeśli chcesz mimo to przejść dalej.";$("#next").dataset.warned="1";return}
+    go(6)};
+}
+
+function vProfile(){
+  const P=S.profile;
+  const radio=(name,val,label,cur)=>{const id=`p-${name}-${val}`.replace(/\W/g,"_");return `<label class="opt" for="${id}"><input type="radio" data-kind="p" id="${id}" name="${name}" value="${esc(val)}" ${cur===val?"checked":""}><span class="dot"></span><span>${esc(label)}</span></label>`};
+  const chk=(name,val,i,arr)=>{const id=`c-${name}-${i}`;return `<label class="opt chk" for="${id}"><input type="checkbox" data-kind="${name}" id="${id}" value="${esc(val)}" ${arr.includes(val)?"checked":""}><span class="dot"></span><span>${esc(val)}</span></label>`};
+  $("#app").innerHTML=`<div class="stack">
+   <div class="eyebrow">Część 6 · Profil i samoocena</div>
+   <p class="lede">Test nie sprawdza mówienia na żywo, więc tu ocenisz je sama. Ta część nie wpływa na wynik punktowy — pomaga dobrać kurs.</p>
+   <h3>Mówienie i rozumienie — co jest prawdą?</h3>
+   ${SELF.map((s,i)=>`<fieldset class="q" id="f-s${i}"><legend>${esc(s[1])}</legend><div class="opts">${radio("s"+i,"tak","Tak, bez problemu",S.self["s"+i])}${radio("s"+i,"czesciowo","Częściowo, z trudem",S.self["s"+i])}${radio("s"+i,"nie","Nie",S.self["s"+i])}</div></fieldset>`).join("")}
+   <h3>Po co Ci angielski? (zaznacz wszystkie)</h3>
+   <div class="opts">${GOALS.map((g,i)=>chk("goals",g,i,P.goals)).join("")}</div>
+   <h3>Co sprawia Ci największy problem?</h3>
+   <div class="opts">${PROBS.map((g,i)=>chk("probs",g,i,P.probs)).join("")}</div>
+   <fieldset class="q" id="f-time"><legend>Ile czasu dziennie realnie możesz poświęcić?</legend><div class="opts">${["15 min","30 min","45 min","60 min i więcej"].map(v=>radio("time",v,v,P.time)).join("")}</div></fieldset>
+   <fieldset class="q" id="f-days"><legend>Ile dni w tygodniu?</legend><div class="opts">${["3 dni","5 dni","codziennie"].map(v=>radio("days",v,v,P.days)).join("")}</div></fieldset>
+   <label for="course" class="eyebrow">Czy masz już jakiś kurs angielskiego? (opcjonalnie)</label>
+   <input type="text" id="course" value="${esc(P.course)}" placeholder="np. nazwa kursu i strona">
+   <label for="note" class="eyebrow">Coś jeszcze, co warto wiedzieć? (opcjonalnie)</label>
+   <textarea id="note" style="min-height:100px" placeholder="np. uczyłam się w szkole 10 lat temu, dobrze czytam, ale nie mówię">${esc(P.note)}</textarea>
+   <p class="err" id="err" role="alert"></p>
+   <div class="btns"><button class="primary" id="next">Pokaż wynik</button></div></div>`;
+  document.querySelectorAll('input[data-kind="p"]').forEach(r=>r.addEventListener("change",()=>{if(r.name.startsWith("s"))S.self[r.name]=r.value;else P[r.name]=r.value;const f=document.getElementById("f-"+r.name);if(f)f.classList.remove("missing");saveLocal()}));
+  ["goals","probs"].forEach(k=>document.querySelectorAll(`input[data-kind="${k}"]`).forEach(c=>c.addEventListener("change",()=>{P[k]=[...document.querySelectorAll(`input[data-kind="${k}"]:checked`)].map(x=>x.value);saveLocal()})));
+  $("#course").addEventListener("input",e=>{P.course=e.target.value;saveLocal()});
+  $("#note").addEventListener("input",e=>{P.note=e.target.value;saveLocal()});
+  $("#next").onclick=()=>{const miss=SELF.map((_,i)=>"s"+i).filter(k=>!S.self[k]);if(!P.time)miss.push("time");if(!P.days)miss.push("days");
+    if(miss.length){miss.forEach(k=>{const f=document.getElementById("f-"+k);if(f)f.classList.add("missing")});$("#err").textContent="Uzupełnij zaznaczone pytania.";document.getElementById("f-"+miss[0]).scrollIntoView({behavior:"smooth",block:"center"});return}
+    S.done=true;S.finishedAt=new Date().toISOString();go(7)};
+}
+
+/* ===================== WYNIKI ===================== */
+function accFor(filter){const its=ITEMS.filter(filter).filter(x=>S.answers[x.id]!==undefined);const ok=its.filter(x=>S.answers[x.id]===x.opts[0]).length;return{n:its.length,ok,acc:its.length?ok/its.length:null}}
+function placement(skillFilter){
+  let reached="pre-A1",reachedIdx=-1;const per={};
+  LV.forEach(l=>{per[l]=accFor(x=>skillFilter(x)&&x.lvl===l)});
+  for(let i=0;i<LV.length;i++){const a=per[LV[i]];if(a.n===0)continue;if(a.acc>=0.6){reached=LV[i];reachedIdx=i}else break}
+  let plus=false;for(let j=reachedIdx+1;j<LV.length;j++){const a=per[LV[j]];if(a.n===0)continue;plus=a.acc>=0.4;break}
+  return {level:reached,plus,label:reached+(plus&&reached!=="C2"?"+":""),per};
+}
+function computeResults(){
+  const obj=x=>!(x.skill==="listening"&&S.listenSkipped);
+  const overall=placement(obj);
+  const skills={grammar:placement(x=>x.skill==="grammar"),vocab:placement(x=>x.skill==="vocab"),reading:placement(x=>x.skill==="reading"),listening:S.listenSkipped?null:placement(x=>x.skill==="listening")};
+  const idx=Math.max(0,LV.indexOf(overall.level));
+  const relevant=LV.slice(0,Math.min(LV.length,idx+2));
+  const weak={};ITEMS.filter(x=>(x.skill==="grammar"||x.skill==="vocab")&&relevant.includes(x.lvl)&&S.answers[x.id]!==undefined&&S.answers[x.id]!==x.opts[0]).forEach(x=>{weak[x.topic]=(weak[x.topic]||0)+1});
+  const idk=Object.values(S.answers).filter(v=>v==="?").length;
+  const tot=accFor(obj);
+  return {overall:overall.label,overallPer:Object.fromEntries(LV.map(l=>[l,overall.per[l]])),skills:Object.fromEntries(Object.entries(skills).map(([k,v])=>[k,v?v.label:"pominięte"])),weakTopics:weak,idkCount:idk,correct:tot.ok,total:tot.n};
+}
+const SKN={grammar:"Gramatyka",vocab:"Słownictwo",reading:"Czytanie",listening:"Słuchanie"};
+function vResults(){
+  const R=computeResults();
+  const base=R.overall.replace("+","");
+  const weakList=Object.entries(R.weakTopics).sort((a,b)=>b[1]-a[1]);
+  const wrong=ITEMS.filter(x=>S.answers[x.id]!==undefined&&S.answers[x.id]!==x.opts[0]);
+  const bySec={};wrong.forEach(x=>{(bySec[x.sec]=bySec[x.sec]||[]).push(x)});
+  const summary=JSON.stringify({wynik:R,pisanie:S.writing,samoocena:S.self,profil:S.profile},null,1);
+  $("#app").innerHTML=`<div class="stack">
+   <div class="eyebrow">Wynik · podejście z ${new Date(S.startedAt).toLocaleDateString("pl-PL")}</div>
+   <div class="verdict"><div class="lv">${esc(R.overall)}</div><div class="txt"><b>Wstępny poziom w skali CEFR</b><br>${esc(LVDESC[base]||"")}${R.overall.endsWith("+")?" Znak „+” oznacza, że część materiału z kolejnego poziomu już opanowałaś.":""}</div></div>
+   <p class="note">To wynik z części zamkniętych (${R.correct}/${R.total} poprawnych, „Nie wiem”: ${R.idkCount}). Ostateczny poziom ustalimy po ocenie Twoich tekstów. <b>Skopiuj wyniki na dole strony i wyślij je bratu.</b></p>
+   <h3>Poziom w poszczególnych umiejętnościach</h3>
+   <div class="grid2">${Object.entries(R.skills).map(([k,v])=>`<div class="skill"><span>${SKN[k]}</span><b>${esc(v)}</b></div>`).join("")}</div>
+   <h3>Poprawne odpowiedzi na każdym poziomie</h3>
+   <p class="saved">Pionowa kreska = próg 60%. Poziom uznajemy za zaliczony, gdy przekraczasz próg na nim i na wszystkich niższych.</p>
+   <div class="chart">${LV.map(l=>{const a=R.overallPer[l];const pc=a.acc==null?0:Math.round(a.acc*100);return `<div class="crow"><span>${l}</span><div class="ctrack"><i style="width:${pc}%"></i><span class="th"></span></div><span>${a.n?pc+"% ("+a.ok+"/"+a.n+")":"—"}</span></div>`}).join("")}</div>
+   <h3>Tematy do powtórki (Twój poziom i jeden wyżej)</h3>
+   <div>${weakList.length?weakList.map(([t,n])=>`<span class="chip">${esc(t)} · ${n}</span>`).join(""):"<span>Brak błędów w tym zakresie.</span>"}</div>
+   <h3>Twoje błędy z wyjaśnieniami</h3>
+   ${Object.entries(bySec).map(([sec,arr])=>`<details><summary>${sec} — ${arr.length}</summary><div class="stack" style="margin-top:10px;gap:8px">${arr.map(x=>`<div class="rev"><small>${x.lvl} · ${esc(x.topic)}</small><br>${fmtQ(x.q)}<br>Twoja odpowiedź: <span class="bad">${S.answers[x.id]==="?"?"Nie wiem":esc(S.answers[x.id])}</span> · Poprawna: <span class="good">${esc(x.opts[0])}</span>${x.ex?`<br><small>${esc(x.ex)}</small>`:""}</div>`).join("")}</div></details>`).join("")}
+   <details><summary>Transkrypcje nagrań</summary><div class="stack" style="margin-top:10px">${LS.map(c=>`<div class="rev"><b>${esc(c.title)} (${c.lvl})</b><br>${esc(c.text)}</div>`).join("")}</div></details>
+   <h3>Wyślij wyniki bratu</h3>
+   <p class="saved" id="dbst">${esc(dbStatus)}</p>
+   <p>Kliknij „Kopiuj wyniki” i wklej tekst w wiadomości lub mailu.</p>
+   <div class="btns"><button id="copy">Kopiuj wyniki</button><span class="saved" id="cpst"></span></div>
+   <textarea class="copybox" id="cbox" readonly>${esc(summary)}</textarea>
+   <div class="btns"><button id="again">Zrób test ponownie</button></div><div id="confirm"></div></div>`;
+  $("#copy").onclick=()=>{const t=$("#cbox").value;navigator.clipboard.writeText(t).then(()=>$("#cpst").textContent="Skopiowano.").catch(()=>{$("#cbox").select();$("#cpst").textContent="Zaznaczono tekst — naciśnij Ctrl+C."})};
+  $("#again").onclick=()=>{$("#confirm").innerHTML=`<div class="note"><p>Nowe podejście wyczyści odpowiedzi. Najpierw skopiuj wyniki, jeśli chcesz je zachować.</p><div class="btns"><button id="yes">Tak, nowe podejście</button><button id="no">Anuluj</button></div></div>`;
+    $("#yes").onclick=()=>{S=fresh();saveLocal();render();window.scrollTo(0,0)};$("#no").onclick=()=>$("#confirm").innerHTML=""};
+}
+
+render();
+</script>
+
+</body>
+</html>
