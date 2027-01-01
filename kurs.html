@@ -125,8 +125,8 @@ a.ox:hover{color:var(--accent);border-color:var(--accent)}
 const LESSONS=[
 {
  id:"L1", title:"Tu i tam, „jestem” a „robię”, its / it's",
- lede:"Pierwsza lekcja poprawia błędy, które najczęściej pojawiły się w Twoim teście poziomującym: mieszanie „am/is/are” z czasownikiem, brak podmiotu, its/it's i to/too. Do tego here/there, pięć kolokacji z testu, zwrot „I'm not going to make it”, this i that w rozmowie, rozmówka w pubie (stawianie kolejki) i prompt do rozmowy głosowej z AI.",
- time:"około 40–50 minut",
+ lede:"Pierwsza lekcja poprawia błędy, które najczęściej pojawiły się w Twoim teście poziomującym: mieszanie „am/is/are” z czasownikiem, brak podmiotu, its/it's i to/too. Do tego here/there, pięć kolokacji z testu, zwrot „I'm not going to make it”, this i that w rozmowie, „gdyby” (if he had) i krótkie do / does, rozmówka w pubie (stawianie kolejki) i prompt do rozmowy głosowej z AI.",
+ time:"około 50–60 minut",
  fromTest:[
   ["I am watch TV every evening.","I watch TV every evening."],
   ["…now everything it's ok…","…now everything is OK…"],
@@ -315,6 +315,34 @@ const LESSONS=[
    ${ex("She laid it out for me step by step.","Wyłożyła mi to krok po kroku.")}
    ${ex("I want you to listen to me.","Chcę, żebyś mnie posłuchał.")}
    ${ex("She wants him to call her.","Ona chce, żeby do niej zadzwonił.")}
+  </div>`},
+ {id:"s-had", title:"9. if he had… i some people do", html:`
+  <p>Twoje pytanie z filmu: <span class="en">If he had the gift, and I believe some people do…</span> = Gdyby miał ten dar, a wierzę, że niektórzy go mają… Dlaczego najpierw <b>had</b>, a potem <b>do</b>? Bo to dwie różne myśli.</p>
+  <div class="tblwrap"><table class="t"><thead><tr><th>Część</th><th>Znaczy</th><th>Dlaczego</th></tr></thead><tbody>
+   <tr><td class="en">if he had</td><td>gdy<b>by</b> miał</td><td>wyobrażam sobie, to nie jest pewne</td></tr>
+   <tr><td class="en">some people do</td><td>niektórzy <b>mają</b></td><td>wierzę, że tak jest naprawdę</td></tr>
+  </tbody></table></div>
+  <h3>Dlaczego had?</h3>
+  <p>„Had” wygląda jak przeszłość, ale tu <b>nie chodzi o przeszłość</b>. Po „if” czas przeszły pokazuje, że coś jest wymyślone albo mało pewne. Po polsku robi to „by”: gdy<b>by</b> miał. W drugiej części stoi zwykle <span class="en">would</span>.</p>
+  <div class="ex">
+   ${ex("If he had the gift, he would know.","Gdyby miał ten dar, wiedziałby.")}
+   ${ex("If I had more time, I would read more.","Gdybym miał więcej czasu, czytałbym więcej.")}
+   ${ex("If I knew the answer, I would tell you.","Gdybym znał odpowiedź, powiedziałbym ci.")}
+  </div>
+  <p class="rule"><b>Wzór:</b> if + czas przeszły, … would + czasownik. Nie dawaj „would” po „if”: <span class="bad">If I would have more time</span> → <span class="good">If I had more time</span>.</p>
+  <h3>Dlaczego potem do?</h3>
+  <p>„Do” zastępuje tu całe „have the gift”, żeby nie powtarzać. Tak samo działa krótka odpowiedź: <span class="en">Do you like coffee? Yes, I do.</span></p>
+  <div class="ex">
+   ${ex("I don't have a car, but my brother does.","Ja nie mam samochodu, ale mój brat ma.")}
+   ${ex("Some people like winter. I don't.","Niektórzy lubią zimę. Ja nie.")}
+   ${ex("She called me yesterday. He didn't.","Ona zadzwoniła do mnie wczoraj. On nie.")}
+  </div>
+  <p class="rule"><b>Które wybrać?</b> I, you, we, they, people → <span class="good">do</span>. He, she, it, my brother → <span class="good">does</span>. Przeszłość → <span class="good">did</span>.</p>
+  <div class="why"><b class="h">Dlaczego tak się mówi? gift</b><i>gift</i> to prezent, ale też dar, talent: coś, co „dostałeś” przy urodzeniu. Polskie „dar” działa tak samo. <i>She has a gift for languages</i> = ma talent do języków.</div>
+  <h3>Powtórz na głos</h3>
+  <div class="ex">
+   ${ex("If he had the gift, and I believe some people do, he would know.","Gdyby miał ten dar, a wierzę, że niektórzy go mają, wiedziałby.")}
+   ${ex("She has a gift for languages.","Ona ma talent do języków.")}
   </div>`}
  ],
  practice:[
@@ -351,10 +379,15 @@ const LESSONS=[
   ["s-that","Zaraz wytłumaczysz, co zrobić: „Do ___: press the red button and wait.”",["this","that","there","its"],"Treść dopiero nadejdzie → this."],
   ["s-that","Ktoś zaproponował kolację. Mówisz: „___ a good idea!”",["That's","This","There's","Its"],"To pomysł drugiej osoby, już go usłyszałeś → That's."],
   ["s-that","„Chcę, żebyś mi pomógł.” po angielsku to:",["I want you to help me.","I want that you help me.","I want you help me.","I want to you help me."],"want + kto + to + czasownik."],
-  ["s-that","„Podobno szukasz pracy.” po angielsku to:",["I hear you're looking for a job.","I listen you're looking for a job.","I'm hear you look for a job.","I hear you to look for a job."],"I hear (that) + zwykłe zdanie."]
+  ["s-that","„Podobno szukasz pracy.” po angielsku to:",["I hear you're looking for a job.","I listen you're looking for a job.","I'm hear you look for a job.","I hear you to look for a job."],"I hear (that) + zwykłe zdanie."],
+  ["s-had","„If I ___ more money, I would buy a new car.” (gdybym miał)",["had","have","would have","has"],"if + czas przeszły = gdyby → had."],
+  ["s-had","„If he had the gift, he ___ know.”",["would","will","did","had"],"Gdyby miał…, wiedziałby → would."],
+  ["s-had","„I don't like tea, but my wife ___.”",["does","do","is","likes it to"],"does zastępuje „likes tea” (she → does)."],
+  ["s-had","„Some people have this talent. I believe my friends ___.”",["do","does","are","had"],"my friends = oni → do (zamiast „have this talent”)."],
+  ["s-had","„If I had more time…” mówi o:",["czymś wymyślonym: gdybym miał więcej czasu","przeszłości: kiedy miałem więcej czasu","planie: kiedy będę miał więcej czasu","fakcie: mam więcej czasu"],"Po „if” czas przeszły = „gdyby”, nie przeszłość."]
  ],
  talk:{
-  title:"9. Rozmówka: w pubie",
+  title:"10. Rozmówka: w pubie",
   html:`
   <p>Scenka łączy wszystko z tej lekcji: wołanie (<span class="en">over here</span>), spóźnienie (<span class="en">make it</span>), rozmowę o pracy (Present Simple) i stawianie kolejki.</p>
   <h3>Stawianie kolejki w barze</h3>
@@ -424,7 +457,7 @@ RAPORT — Lekcja 1 — [data]
 
 Zacznij scenkę od zawołania mnie: „Hey, Darek! Over here!”`
  },
- writing:{title:"10. Krótkie pisanie (5–6 zdań)", task:"Opisz swoje miejsce do tradingu albo pokój. Co jest tutaj, a co tam (here / there / over there)? Co robisz tam każdego dnia (Present Simple, bez „am” przed czasownikiem)? Użyj przynajmniej jednego zwrotu z sekcji 5.", ph:"My desk is right here, by the window. Over there, …"},
+ writing:{title:"11. Krótkie pisanie (5–6 zdań)", task:"Opisz swoje miejsce do tradingu albo pokój. Co jest tutaj, a co tam (here / there / over there)? Co robisz tam każdego dnia (Present Simple, bez „am” przed czasownikiem)? Użyj przynajmniej jednego zwrotu z sekcji 5.", ph:"My desk is right here, by the window. Over there, …"},
  test:[
   ["here/there","Stoisz przy drzwiach i wołasz córkę: „Come ___! I'm by the door.”",["over here","over there","there is","here is"],"Wołasz do siebie → over here."],
   ["here/there","„Where are my keys?” — „They're ___, on the table by the window.” (stół jest daleko)",["over there","over here","here you are","there are"],"Daleko od mówiącego, wskazujesz → over there."],
