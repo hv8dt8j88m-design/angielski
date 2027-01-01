@@ -125,8 +125,8 @@ a.ox:hover{color:var(--accent);border-color:var(--accent)}
 const LESSONS=[
 {
  id:"L1", title:"Tu i tam, „jestem” a „robię”, its / it's",
- lede:"Pierwsza lekcja poprawia błędy, które najczęściej pojawiły się w Twoim teście poziomującym: mieszanie „am/is/are” z czasownikiem, brak podmiotu, its/it's i to/too. Do tego here/there, pięć kolokacji z testu, zwrot „I'm not going to make it”, this i that w rozmowie, „gdyby” (if he had) i krótkie do / does, rozmówka w pubie (stawianie kolejki) i prompt do rozmowy głosowej z AI.",
- time:"około 50–60 minut",
+ lede:"Pierwsza lekcja poprawia błędy, które najczęściej pojawiły się w Twoim teście poziomującym: mieszanie „am/is/are” z czasownikiem, brak podmiotu, its/it's i to/too. Do tego here/there, pięć kolokacji z testu, zwrot „I'm not going to make it”, this i that w rozmowie, „gdyby” (if he had) i krótkie do / does, „You're quite welcome” i słówka z filmu, rozmówka w pubie (stawianie kolejki) i prompt do rozmowy głosowej z AI.",
+ time:"około 60–70 minut (można podzielić na dwa razy)",
  fromTest:[
   ["I am watch TV every evening.","I watch TV every evening."],
   ["…now everything it's ok…","…now everything is OK…"],
@@ -343,6 +343,43 @@ const LESSONS=[
   <div class="ex">
    ${ex("If he had the gift, and I believe some people do, he would know.","Gdyby miał ten dar, a wierzę, że niektórzy go mają, wiedziałby.")}
    ${ex("She has a gift for languages.","Ona ma talent do języków.")}
+  </div>`},
+ {id:"s-quite", title:"10. You're quite welcome i słówka z filmu", html:`
+  <p><span class="en">You're welcome</span> = proszę (gdy ktoś dziękuje). Skąd <b>quite</b> w <span class="en">You're quite welcome</span>? Tylko wzmacnia: „<b>ależ</b> proszę bardzo”. Brzmi uprzejmie i trochę staroświecko.</p>
+  <h3>quite ma dwa znaczenia</h3>
+  <div class="tblwrap"><table class="t"><thead><tr><th>Zwrot</th><th>Znaczy</th><th>quite =</th></tr></thead><tbody>
+   <tr><td class="en">You're quite right.</td><td>Masz całkowitą rację.</td><td><b>całkowicie</b> (tak jest w „quite welcome”)</td></tr>
+   <tr><td class="en">I'm not quite ready.</td><td>Nie jestem jeszcze całkiem gotowy.</td><td><b>całkowicie</b>; not quite = niezupełnie</td></tr>
+   <tr><td class="en">The film was quite good.</td><td>Film był całkiem niezły.</td><td><b>dość, całkiem</b></td></tr>
+  </tbody></table></div>
+  <p class="rule"><b>Na co dzień:</b> <span class="good">You're welcome.</span> Mocniej: <span class="good">You're very welcome.</span> Luźno: <span class="good">No problem.</span> Gdy coś podajesz: <span class="good">Here you are</span>, nie <span class="bad">You're welcome</span>.</p>
+  <h3>Trzy podobne słowa</h3>
+  <div class="tblwrap"><table class="t"><thead><tr><th>Słowo</th><th>Wymowa</th><th>Znaczy</th></tr></thead><tbody>
+   <tr><td class="en">quite</td><td>kłajt /kwaɪt/</td><td>całkiem, całkowicie</td></tr>
+   <tr><td class="en">quiet</td><td>KŁA-jet /ˈkwaɪət/</td><td>cichy</td></tr>
+   <tr><td class="en">quit</td><td>kłyt /kwɪt/</td><td>rzucić, odejść</td></tr>
+  </tbody></table></div>
+  <h3>Słówka ze sceny o porodzie</h3>
+  <p><span class="en">Like, a false labor.</span> = No wiesz, taki fałszywy poród. <span class="en">Birthing emergency averted.</span> = Nagły poród zażegnany.</p>
+  <div class="tblwrap"><table class="t"><thead><tr><th>Słowo</th><th>Znaczy</th><th>Zapamiętaj</th></tr></thead><tbody>
+   <tr><td class="en">avert</td><td>zapobiec czemuś złemu w ostatniej chwili</td><td>Wymowa: e-WERT /əˈvɜːt/. Bez przyimka: avert a crisis.</td></tr>
+   <tr><td class="en">emergency</td><td>nagły wypadek</td><td>Wymowa: i-MER-dżen-si /ɪˈmɜːdʒənsi/. W nagłym wypadku = in an emergency. Wyjście awaryjne = emergency exit.</td></tr>
+   <tr><td class="en">birth</td><td>narodziny, poród</td><td>give birth = urodzić; birthing = związany z porodem</td></tr>
+   <tr><td class="en">labor</td><td>1. poród, 2. praca, siła robocza</td><td>Wymowa: LEJ-be /ˈleɪbə/. USA: labor, UK: labour. Rynek pracy = labor market.</td></tr>
+   <tr><td class="en">false labor</td><td>skurcze, ale jeszcze nie poród</td><td>false = fałszywy; false alarm = fałszywy alarm</td></tr>
+  </tbody></table></div>
+  <div class="ex">
+   ${ex("The pilot averted a disaster.","Pilot zapobiegł katastrofie.")}
+   ${ex("I found my keys. Crisis averted!","Znalazłem klucze. Kryzys zażegnany! (żartem)")}
+   ${ex("Call me only in an emergency.","Dzwoń do mnie tylko w nagłym wypadku.")}
+   ${ex("She went into labor at midnight.","O północy zaczęła rodzić.")}
+   ${ex("She gave birth to a girl.","Urodziła dziewczynkę.")}
+  </div>
+  <p class="rule"><b>Gdzie jest „is” i „the”?</b> „Emergency averted” to skrót jak w meldunku albo nagłówku. Pełne zdanie: <span class="en">The emergency has been averted.</span></p>
+  <p class="rule"><b>Like,</b> na początku zdania to nie „lubić”, tylko luźne wtrącenie: „jakby”, „no wiesz”.</p>
+  <h3>Powtórz na głos</h3>
+  <div class="ex">
+   ${ex("Thank you so much! You're quite welcome.","Bardzo dziękuję! Ależ proszę bardzo.")}
   </div>`}
  ],
  practice:[
@@ -384,10 +421,16 @@ const LESSONS=[
   ["s-had","„If he had the gift, he ___ know.”",["would","will","did","had"],"Gdyby miał…, wiedziałby → would."],
   ["s-had","„I don't like tea, but my wife ___.”",["does","do","is","likes it to"],"does zastępuje „likes tea” (she → does)."],
   ["s-had","„Some people have this talent. I believe my friends ___.”",["do","does","are","had"],"my friends = oni → do (zamiast „have this talent”)."],
-  ["s-had","„If I had more time…” mówi o:",["czymś wymyślonym: gdybym miał więcej czasu","przeszłości: kiedy miałem więcej czasu","planie: kiedy będę miał więcej czasu","fakcie: mam więcej czasu"],"Po „if” czas przeszły = „gdyby”, nie przeszłość."]
+  ["s-had","„If I had more time…” mówi o:",["czymś wymyślonym: gdybym miał więcej czasu","przeszłości: kiedy miałem więcej czasu","planie: kiedy będę miał więcej czasu","fakcie: mam więcej czasu"],"Po „if” czas przeszły = „gdyby”, nie przeszłość."],
+  ["s-quite","„You're quite right.” znaczy:",["Masz całkowitą rację.","Masz trochę racji.","Jesteś cicho.","Dość dobrze."],"Tu quite = całkowicie."],
+  ["s-quite","„Please be ___. The baby is sleeping.”",["quiet","quite","quit","quick"],"cicho → quiet (KŁA-jet)."],
+  ["s-quite","Ktoś mówi: „Thank you!” Odpowiadasz:",["You're welcome.","Here you are.","Please.","Welcome you."],"Odpowiedź na „dziękuję” → You're welcome."],
+  ["s-quite","„The pilot ___ a disaster.” (zapobiegł)",["averted","avoided of","prevented to","emergency"],"avert = zapobiec w ostatniej chwili, bez przyimka."],
+  ["s-quite","„Call me only ___ an emergency.”",["in","on","at","by"],"w nagłym wypadku → in an emergency."],
+  ["s-quite","„The labor market is strong.” Co tu znaczy labor?",["praca, siła robocza","poród","laboratorium","targ"],"labor market = rynek pracy."]
  ],
  talk:{
-  title:"10. Rozmówka: w pubie",
+  title:"11. Rozmówka: w pubie",
   html:`
   <p>Scenka łączy wszystko z tej lekcji: wołanie (<span class="en">over here</span>), spóźnienie (<span class="en">make it</span>), rozmowę o pracy (Present Simple) i stawianie kolejki.</p>
   <h3>Stawianie kolejki w barze</h3>
@@ -457,7 +500,7 @@ RAPORT — Lekcja 1 — [data]
 
 Zacznij scenkę od zawołania mnie: „Hey, Darek! Over here!”`
  },
- writing:{title:"11. Krótkie pisanie (5–6 zdań)", task:"Opisz swoje miejsce do tradingu albo pokój. Co jest tutaj, a co tam (here / there / over there)? Co robisz tam każdego dnia (Present Simple, bez „am” przed czasownikiem)? Użyj przynajmniej jednego zwrotu z sekcji 5.", ph:"My desk is right here, by the window. Over there, …"},
+ writing:{title:"12. Krótkie pisanie (5–6 zdań)", task:"Opisz swoje miejsce do tradingu albo pokój. Co jest tutaj, a co tam (here / there / over there)? Co robisz tam każdego dnia (Present Simple, bez „am” przed czasownikiem)? Użyj przynajmniej jednego zwrotu z sekcji 5.", ph:"My desk is right here, by the window. Over there, …"},
  test:[
   ["here/there","Stoisz przy drzwiach i wołasz córkę: „Come ___! I'm by the door.”",["over here","over there","there is","here is"],"Wołasz do siebie → over here."],
   ["here/there","„Where are my keys?” — „They're ___, on the table by the window.” (stół jest daleko)",["over there","over here","here you are","there are"],"Daleko od mówiącego, wskazujesz → over there."],
