@@ -602,8 +602,8 @@ Zacznij scenkę od zdania: „Hi, Darek! I have an idea. Listen to this!”`
 },
 {
  id:"L4", title:"You're quite welcome, słówka z filmu i wymowa certain",
- lede:"Skąd „quite” w „You're quite welcome”, słówka: avert, emergency, birth, labor, i wymowa końcówki -tain.",
- time:"około 30 minut",
+ lede:"Skąd „quite” w „You're quite welcome”, słówka: avert, emergency, birth, labor, wymowa końcówki -tain i dlaczego „the answer to”.",
+ time:"około 35 minut",
  sections:[
  {id:"s-quite", title:"1. You're quite welcome i słówka z filmu", html:`
   <p><span class="en">You're welcome</span> = proszę (gdy ktoś dziękuje). Skąd <b>quite</b> w <span class="en">You're quite welcome</span>? Tylko wzmacnia: „<b>ależ</b> proszę bardzo”. Brzmi uprzejmie i trochę staroświecko.</p>
@@ -664,7 +664,24 @@ Zacznij scenkę od zdania: „Hi, Darek! I have an idea. Listen to this!”`
    ${ex("Are you certain you were in the office?","Czy jesteś pewien, że byłeś w biurze?")}
    ${ex("A certain person told me about it.","Pewna osoba mi o tym powiedziała.")}
   </div>
-  <p class="rule"><b>certain czy sure?</b> <span class="en">I'm certain</span> = <span class="en">I'm sure</span> = jestem pewien. Na co dzień mów <span class="en">sure</span>; <span class="en">certain</span> jest mocniejsze i bardziej oficjalne.</p>`}
+  <p class="rule"><b>certain czy sure?</b> <span class="en">I'm certain</span> = <span class="en">I'm sure</span> = jestem pewien. Na co dzień mów <span class="en">sure</span>; <span class="en">certain</span> jest mocniejsze i bardziej oficjalne.</p>`},
+ {id:"s-ans", title:"3. the answer to: „to” na końcu zdania", html:`
+  <p>Zdanie z filmu: <span class="en">…you know I don't have the answers to?</span> = …na które, jak wiesz, nie znam odpowiedzi?</p>
+  <p class="rule"><b>Dlaczego „to”, a nie „for”?</b> Bo po angielsku jest <span class="good">the answer <b>to</b> a question</span>. Polskie „odpowiedź <b>na</b>” = <span class="en">answer <b>to</b></span>. Tego połączenia uczysz się razem ze słowem.</p>
+  <h3>Dlaczego „to” stoi na końcu?</h3>
+  <p>Pytania są wymienione wcześniej, na początku zdania. „To” zostaje na swoim miejscu, po <span class="en">answers</span>:</p>
+  <div class="ex">
+   ${ex("I don't have the answers to these questions.","Nie znam odpowiedzi na te pytania.")}
+   ${ex("These are questions I don't have the answers to.","To są pytania, na które nie znam odpowiedzi.")}
+  </div>
+  <p>Po polsku „na” idzie do przodu: „<b>na</b> które”. Po angielsku zostaje na końcu. Tak samo: <span class="en">What are you waiting <b>for</b>?</span>, <span class="en">Who are you talking <b>to</b>?</span></p>
+  <h3>Z „to” łączą się też</h3>
+  <div class="tblwrap"><table class="t"><thead><tr><th>Zwrot</th><th>Znaczy</th></tr></thead><tbody>
+   <tr><td class="en">the solution to the problem</td><td>rozwiązanie problemu</td></tr>
+   <tr><td class="en">the key to the door</td><td>klucz do drzwi</td></tr>
+   <tr><td class="en">a reply to my email</td><td>odpowiedź na mój mail</td></tr>
+  </tbody></table></div>
+  <p class="rule"><b>Uwaga:</b> czasownik <span class="en">answer</span> jest bez „to”: <span class="good">Answer the question.</span> Nie: <span class="bad">Answer to the question.</span> A „for” mówi, <b>dla kogo</b>: <span class="en">I have an answer for you.</span> = Mam dla ciebie odpowiedź.</p>`}
  ],
  practice:[
   ["s-quite","„You're quite right.” znaczy:",["Masz całkowitą rację.","Masz trochę racji.","Jesteś cicho.","Dość dobrze."],"Tu quite = całkowicie."],
@@ -674,10 +691,14 @@ Zacznij scenkę od zdania: „Hi, Darek! I have an idea. Listen to this!”`
   ["s-quite","„Call me only ___ an emergency.”",["in","on","at","by"],"w nagłym wypadku → in an emergency."],
   ["s-quite","„The labor market is strong.” Co tu znaczy labor?",["praca, siła robocza","poród","laboratorium","targ"],"labor market = rynek pracy."],
   ["s-pron","Jak brzmi „certain”?",["SEE-tn","SER-tejn","CER-tajn","ser-TEJN"],"Akcent na początku, końcówka to samo „tn”."],
-  ["s-pron","W którym słowie końcówka -tain brzmi „tejn”?",["contain","mountain","curtain","certain"],"Akcent pada na -tain → „tejn”: ken-TEJN."]
+  ["s-pron","W którym słowie końcówka -tain brzmi „tejn”?",["contain","mountain","curtain","certain"],"Akcent pada na -tain → „tejn”: ken-TEJN."],
+  ["s-ans","„I don't know the answer ___ this question.”",["to","for","on","of"],"odpowiedź na → answer to."],
+  ["s-ans","„That's a question I don't have the answer ___.”",["to","for","on","at"],"the answer to a question: „to” zostaje na końcu."],
+  ["s-ans","„Please ___ my question.”",["answer","answer to","answer for","answer on"],"Czasownik answer jest bez „to”."],
+  ["s-ans","„What's the solution ___ this problem?”",["to","for to","on","from"],"the solution to a problem."]
  ],
  talk:{
-  title:"3. Rozmówka: fałszywy alarm",
+  title:"4. Rozmówka: fałszywy alarm",
   html:`
   <p>Znajomy dzwoni z dobrą wiadomością. Ćwiczysz słówka z filmu i uprzejme odpowiedzi.</p>`,
   dialog:[
@@ -703,6 +724,7 @@ ZASADY ROZMOWY:
    - in an emergency, false alarm, Crisis averted!
    - I'm certain / Are you certain…?
    - She gave birth / go into labor
+   - the answer to a question, the solution to a problem
 4. Moje typowe błędy, które masz wyłapywać:
    - mylenie quite / quiet / quit
    - „Please” albo „Here you are” jako odpowiedź na „Thank you”
@@ -723,7 +745,7 @@ RAPORT — Lekcja 4 — [data]
 
 Zacznij scenkę od zdania: „Hi, Darek! Sorry I called you last night.”`
  },
- writing:{title:"4. Krótkie pisanie (4–5 zdań)", task:"Opisz nagłą sytuację, która dobrze się skończyła (prawdziwą albo wymyśloną). Użyj: emergency, averted albo false alarm, i quite.", ph:"Last year we had an emergency. …"},
+ writing:{title:"5. Krótkie pisanie (4–5 zdań)", task:"Opisz nagłą sytuację, która dobrze się skończyła (prawdziwą albo wymyśloną). Użyj: emergency, averted albo false alarm, i quite.", ph:"Last year we had an emergency. …"},
  test:[
   ["quite", "Ktoś mówi: „Thank you so much!” Uprzejmie odpowiadasz:", ["You're quite welcome.", "You're quiet welcome.", "Here you are.", "Quite please."], "Odpowiedź na „dziękuję” → You're (quite) welcome."],
   ["quite", "„The hotel was quite good.” znaczy:", ["Hotel był całkiem niezły.", "Hotel był cichy.", "Hotel był najlepszy.", "Hotel nie był dobry."], "Tu quite = dość, całkiem."],
@@ -734,7 +756,9 @@ Zacznij scenkę od zdania: „Hi, Darek! Sorry I called you last night.”`
   ["słówka z filmu", "„She ___ to a boy yesterday.” (urodziła)", ["gave birth", "gave labor", "made birth", "did birth"], "give birth = urodzić."],
   ["słówka z filmu", "„The labor market is strong.” mówi o:", ["rynku pracy", "porodzie", "sklepie", "laboratorium"], "labor = tu praca, siła robocza."],
   ["certain", "Jak brzmi „certain”?", ["SEE-tn", "SER-tejn", "CER-tajn", "ser-TEJN"], "Akcent na początku, końcówka „tn”."],
-  ["certain", "W którym słowie końcówka -tain brzmi „tejn”?", ["obtain", "curtain", "mountain", "Britain"], "Akcent pada na -tain → eb-TEJN."]
+  ["certain", "W którym słowie końcówka -tain brzmi „tejn”?", ["obtain", "curtain", "mountain", "Britain"], "Akcent pada na -tain → eb-TEJN."],
+  ["answer to", "„I have the answer ___ your question.”", ["to", "for", "on", "of"], "odpowiedź na → the answer to."],
+  ["answer to", "Które zdanie jest poprawne?", ["These are questions I don't have the answers to.", "These are questions I don't have the answers for to.", "These are questions to I don't have the answers.", "These are questions on which I don't have the answers."], "„To” zostaje na końcu: the answers to."]
  ],
  nextNote:"Napisz w czacie „zrobiłem lekcję 4”. Sprawdzę test i pisanie. Lekcja 5 zacznie się od powtórki Twoich błędów, a potem przejdzie do Present Perfect i since / for (błąd z testu poziomującego: I am living here since 2015)."
 }
