@@ -125,8 +125,8 @@ a.ox:hover{color:var(--accent);border-color:var(--accent)}
 const LESSONS=[
 {
  id:"L1", title:"Tu i tam, „jestem” a „robię”, its / it's",
- lede:"Pierwsza lekcja poprawia błędy, które najczęściej pojawiły się w Twoim teście poziomującym: mieszanie „am/is/are” z czasownikiem, brak podmiotu, its/it's i to/too. Do tego here/there, pięć kolokacji z testu, zwrot „I'm not going to make it”, rozmówka w pubie (stawianie kolejki) i prompt do rozmowy głosowej z AI.",
- time:"około 30–40 minut",
+ lede:"Pierwsza lekcja poprawia błędy, które najczęściej pojawiły się w Twoim teście poziomującym: mieszanie „am/is/are” z czasownikiem, brak podmiotu, its/it's i to/too. Do tego here/there, pięć kolokacji z testu, zwrot „I'm not going to make it”, this i that w rozmowie, rozmówka w pubie (stawianie kolejki) i prompt do rozmowy głosowej z AI.",
+ time:"około 40–50 minut",
  fromTest:[
   ["I am watch TV every evening.","I watch TV every evening."],
   ["…now everything it's ok…","…now everything is OK…"],
@@ -281,7 +281,41 @@ const LESSONS=[
    ${ex("Are you certain you were in the office?","Czy jesteś pewien, że byłeś w biurze?")}
    ${ex("A certain person told me about it.","Pewna osoba mi o tym powiedziała.")}
   </div>
-  <p class="rule"><b>certain czy sure?</b> <span class="en">I'm certain</span> = <span class="en">I'm sure</span> = jestem pewien. Na co dzień mów <span class="en">sure</span>; <span class="en">certain</span> jest mocniejsze i bardziej oficjalne.</p>`}
+  <p class="rule"><b>certain czy sure?</b> <span class="en">I'm certain</span> = <span class="en">I'm sure</span> = jestem pewien. Na co dzień mów <span class="en">sure</span>; <span class="en">certain</span> jest mocniejsze i bardziej oficjalne.</p>`},
+ {id:"s-that", title:"8. this czy that w rozmowie", html:`
+  <p>Twoje pytanie z filmu: dlaczego odpowiedź brzmi <span class="en">Okay, you do that</span>, a nie „you do this”? Po polsku „to” obejmuje oba słowa. Po angielsku liczy się, <b>kiedy pada treść</b>.</p>
+  <div class="tblwrap"><table class="t"><thead><tr><th>Słowo</th><th>Na co wskazuje</th><th>Przykład</th></tr></thead><tbody>
+   <tr><td class="en">that</td><td>na to, co <b>już padło</b>, zwłaszcza z ust drugiej osoby</td><td>Okay, you do <b>that</b>. = OK, tak zrób. (jak sam powiedziałeś)</td></tr>
+   <tr><td class="en">this</td><td>na to, co <b>dopiero powiem</b> albo pokażę</td><td>Do <b>this</b>: open the door and wait. = Zrób tak: otwórz drzwi i czekaj.</td></tr>
+  </tbody></table></div>
+  <p class="rule"><b>Łatwy sposób:</b> pomysł wyszedł od drugiej osoby? Mów <span class="good">that</span>. Sam zaraz coś powiesz? Mów <span class="good">this</span>.</p>
+  <p class="rule"><b>Dlaczego nie „Okay, you do this”?</b> Rozmówca czekałby na ciąg dalszy: „ale co mam zrobić?”.</p>
+  <div class="ex">
+   ${ex("That's a good idea.","To dobry pomysł. (twój, już go usłyszałem)")}
+   ${ex("What makes you say that?","Dlaczego tak mówisz? (to, co właśnie powiedziałeś)")}
+   ${ex("Listen to this!","Posłuchaj tego! (zaraz coś powiem albo puszczę)")}
+   ${ex("Do this: open the door and wait.","Zrób tak: otwórz drzwi i czekaj.")}
+  </div>
+  <div class="why"><b class="h">Dlaczego tak się mówi? this i that</b>To ten sam pomysł co <i>here</i> i <i>there</i> z początku lekcji. <i>this</i> = blisko mnie, <i>that</i> = dalej ode mnie. Twoje słowa są po twojej stronie, więc mówię o nich <i>that</i>.</div>
+  <h3>Cała scena z filmu</h3>
+  <div class="ex">
+   ${ex("I'm just gonna lay it out straight.","Powiem prosto z mostu.")}
+   ${ex("Okay, you do that.","Dobrze, tak zrób.")}
+   ${ex("I hear you have the flight manifest, and I need it and want you to give it to me.","Słyszałem, że masz listę pasażerów lotu. Potrzebuję jej i chcę, żebyś mi ją dał.")}
+  </div>
+  <div class="tblwrap"><table class="t"><thead><tr><th>Zwrot</th><th>Znaczy</th><th>Zapamiętaj</th></tr></thead><tbody>
+   <tr><td class="en">lay it out</td><td>wyłożyć, jasno przedstawić</td><td>„it” stoi w środku. Nie: <span class="bad">lay out it</span></td></tr>
+   <tr><td class="en">straight</td><td>prosto; tu: szczerze</td><td>Wymowa: strejt /streɪt/, „gh” jest nieme</td></tr>
+   <tr><td class="en">you do that</td><td>tak zrób, zrób to</td><td>„you” wzmacnia polecenie. Uwaga na ton: może brzmieć ironicznie („a proszę bardzo”). W pracy lepiej: Sure, go ahead.</td></tr>
+   <tr><td class="en">I hear</td><td>słyszałem, podobno</td><td>Po polsku czas przeszły, po angielsku często teraźniejszy: I hear you're looking for a job.</td></tr>
+   <tr><td class="en">flight manifest</td><td>lista pasażerów i ładunku lotu</td><td>Polski „manifest” (program polityczny) to manifesto</td></tr>
+   <tr><td class="en">I want you to</td><td>chcę, żebyś…</td><td>want + kto + to + czasownik. Nie: <span class="bad">I want that you…</span> Grzeczniej: I'd like you to…</td></tr>
+  </tbody></table></div>
+  <div class="ex">
+   ${ex("She laid it out for me step by step.","Wyłożyła mi to krok po kroku.")}
+   ${ex("I want you to listen to me.","Chcę, żebyś mnie posłuchał.")}
+   ${ex("She wants him to call her.","Ona chce, żeby do niej zadzwonił.")}
+  </div>`}
  ],
  practice:[
   ["s-here","Wołasz kolegę przez salę restauracji: „___!”",["Over here","Over there","Here you are","There is"],"Wołasz do siebie → Over here!"],
@@ -312,10 +346,15 @@ const LESSONS=[
   ["s-talk","Chcesz powiedzieć „Następną kolejkę stawiam ja”:",["I've got the next round.","I got next round.","I have next round.","I make the next round."],"I've got THE next round — z „the”."],
   ["s-talk","W pubie ktoś pyta „Whose round is it?”. To znaczy:",["Czyja kolejka?","Która runda meczu?","Czyj to stolik?","Ile kosztuje kolejka?"],"round = kolejka drinków."],
   ["s-pron","Jak brzmi „certain”?",["SEE-tn","SER-tejn","CER-tajn","ser-TEJN"],"Akcent na początku, końcówka to samo „tn”."],
-  ["s-pron","W którym słowie końcówka -tain brzmi „tejn”?",["contain","mountain","curtain","certain"],"Akcent pada na -tain → „tejn”: ken-TEJN."]
+  ["s-pron","W którym słowie końcówka -tain brzmi „tejn”?",["contain","mountain","curtain","certain"],"Akcent pada na -tain → „tejn”: ken-TEJN."],
+  ["s-that","Kolega mówi: „I'm going to call him now.” Odpowiadasz: „Okay, you do ___.”",["that","this","it's","there"],"Pomysł już padł, i to z jego ust → that."],
+  ["s-that","Zaraz wytłumaczysz, co zrobić: „Do ___: press the red button and wait.”",["this","that","there","its"],"Treść dopiero nadejdzie → this."],
+  ["s-that","Ktoś zaproponował kolację. Mówisz: „___ a good idea!”",["That's","This","There's","Its"],"To pomysł drugiej osoby, już go usłyszałeś → That's."],
+  ["s-that","„Chcę, żebyś mi pomógł.” po angielsku to:",["I want you to help me.","I want that you help me.","I want you help me.","I want to you help me."],"want + kto + to + czasownik."],
+  ["s-that","„Podobno szukasz pracy.” po angielsku to:",["I hear you're looking for a job.","I listen you're looking for a job.","I'm hear you look for a job.","I hear you to look for a job."],"I hear (that) + zwykłe zdanie."]
  ],
  talk:{
-  title:"8. Rozmówka: w pubie",
+  title:"9. Rozmówka: w pubie",
   html:`
   <p>Scenka łączy wszystko z tej lekcji: wołanie (<span class="en">over here</span>), spóźnienie (<span class="en">make it</span>), rozmowę o pracy (Present Simple) i stawianie kolejki.</p>
   <h3>Stawianie kolejki w barze</h3>
@@ -385,7 +424,7 @@ RAPORT — Lekcja 1 — [data]
 
 Zacznij scenkę od zawołania mnie: „Hey, Darek! Over here!”`
  },
- writing:{title:"9. Krótkie pisanie (5–6 zdań)", task:"Opisz swoje miejsce do tradingu albo pokój. Co jest tutaj, a co tam (here / there / over there)? Co robisz tam każdego dnia (Present Simple, bez „am” przed czasownikiem)? Użyj przynajmniej jednego zwrotu z sekcji 5.", ph:"My desk is right here, by the window. Over there, …"},
+ writing:{title:"10. Krótkie pisanie (5–6 zdań)", task:"Opisz swoje miejsce do tradingu albo pokój. Co jest tutaj, a co tam (here / there / over there)? Co robisz tam każdego dnia (Present Simple, bez „am” przed czasownikiem)? Użyj przynajmniej jednego zwrotu z sekcji 5.", ph:"My desk is right here, by the window. Over there, …"},
  test:[
   ["here/there","Stoisz przy drzwiach i wołasz córkę: „Come ___! I'm by the door.”",["over here","over there","there is","here is"],"Wołasz do siebie → over here."],
   ["here/there","„Where are my keys?” — „They're ___, on the table by the window.” (stół jest daleko)",["over there","over here","here you are","there are"],"Daleko od mówiącego, wskazujesz → over there."],
