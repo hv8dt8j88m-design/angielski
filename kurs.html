@@ -602,7 +602,7 @@ Zacznij scenkę od zdania: „Hi, Darek! I have an idea. Listen to this!”`
 },
 {
  id:"L4", title:"You're quite welcome, słówka z filmu i wymowa certain",
- lede:"Skąd „quite” w „You're quite welcome”, słówka: avert, emergency, birth, labor, wymowa końcówki -tain i dlaczego „the answer to”.",
+ lede:"Skąd „quite” w „You're quite welcome”, słówka: avert, emergency, birth, labor, wymowa końcówki -tain, „the answer to” i „we are right”.",
  time:"około 35 minut",
  sections:[
  {id:"s-quite", title:"1. You're quite welcome i słówka z filmu", html:`
@@ -681,7 +681,23 @@ Zacznij scenkę od zdania: „Hi, Darek! I have an idea. Listen to this!”`
    <tr><td class="en">the key to the door</td><td>klucz do drzwi</td></tr>
    <tr><td class="en">a reply to my email</td><td>odpowiedź na mój mail</td></tr>
   </tbody></table></div>
-  <p class="rule"><b>Uwaga:</b> czasownik <span class="en">answer</span> jest bez „to”: <span class="good">Answer the question.</span> Nie: <span class="bad">Answer to the question.</span> A „for” mówi, <b>dla kogo</b>: <span class="en">I have an answer for you.</span> = Mam dla ciebie odpowiedź.</p>`}
+  <p class="rule"><b>Uwaga:</b> czasownik <span class="en">answer</span> jest bez „to”: <span class="good">Answer the question.</span> Nie: <span class="bad">Answer to the question.</span> A „for” mówi, <b>dla kogo</b>: <span class="en">I have an answer for you.</span> = Mam dla ciebie odpowiedź.</p>`},
+ {id:"s-right", title:"4. we are right czy we have the right?", html:`
+  <p>Zdanie z filmu: <span class="en">I guess we were right.</span> = Chyba mieliśmy rację.</p>
+  <p class="rule"><b>Po polsku MASZ rację, po angielsku JESTEŚ right.</b> Dlatego <span class="good">we <b>were</b> right</span>, nie <span class="bad">we had right</span>.</p>
+  <div class="tblwrap"><table class="t"><thead><tr><th>Zwrot</th><th>Znaczy</th></tr></thead><tbody>
+   <tr><td class="en">We are right.</td><td>Mamy <b>rację</b>. (teraz)</td></tr>
+   <tr><td class="en">We were right.</td><td>Mieliśmy <b>rację</b>. (wtedy)</td></tr>
+   <tr><td class="en">We have the right to know.</td><td>Mamy <b>prawo</b> wiedzieć.</td></tr>
+   <tr><td class="en">We have rights.</td><td>Mamy <b>prawa</b>.</td></tr>
+  </tbody></table></div>
+  <p class="rule"><b>Uwaga:</b> samo <span class="bad">we have right</span> jest błędne. Potrzebne jest <b>the</b> (have <b>the</b> right to) albo <b>-s</b> (have right<b>s</b>).</p>
+  <h3>Tak samo: po polsku „mieć”, po angielsku „be”</h3>
+  <div class="ex">
+   ${ex("You're right and I'm wrong.","Ty masz rację, a ja się mylę.")}
+   ${ex("I'm fifty years old.","Mam pięćdziesiąt lat.")}
+   ${ex("We were lucky.","Mieliśmy szczęście.")}
+  </div>`}
  ],
  practice:[
   ["s-quite","„You're quite right.” znaczy:",["Masz całkowitą rację.","Masz trochę racji.","Jesteś cicho.","Dość dobrze."],"Tu quite = całkowicie."],
@@ -695,10 +711,13 @@ Zacznij scenkę od zdania: „Hi, Darek! I have an idea. Listen to this!”`
   ["s-ans","„I don't know the answer ___ this question.”",["to","for","on","of"],"odpowiedź na → answer to."],
   ["s-ans","„That's a question I don't have the answer ___.”",["to","for","on","at"],"the answer to a question: „to” zostaje na końcu."],
   ["s-ans","„Please ___ my question.”",["answer","answer to","answer for","answer on"],"Czasownik answer jest bez „to”."],
-  ["s-ans","„What's the solution ___ this problem?”",["to","for to","on","from"],"the solution to a problem."]
+  ["s-ans","„What's the solution ___ this problem?”",["to","for to","on","from"],"the solution to a problem."],
+  ["s-right","„Mamy rację.”",["We are right.","We have right.","We have the right.","We had right."],"mieć rację → be right."],
+  ["s-right","„You ___ the right to know.” (masz prawo)",["have","are","were","be"],"mieć prawo → have the right to."],
+  ["s-right","„Yesterday we ___ right about the market.”",["were","had","have","are"],"mieliśmy rację (wczoraj) → we were right."]
  ],
  talk:{
-  title:"4. Rozmówka: fałszywy alarm",
+  title:"5. Rozmówka: fałszywy alarm",
   html:`
   <p>Znajomy dzwoni z dobrą wiadomością. Ćwiczysz słówka z filmu i uprzejme odpowiedzi.</p>`,
   dialog:[
@@ -725,9 +744,11 @@ ZASADY ROZMOWY:
    - I'm certain / Are you certain…?
    - She gave birth / go into labor
    - the answer to a question, the solution to a problem
+   - You're right / I was wrong, I have the right to…
 4. Moje typowe błędy, które masz wyłapywać:
    - mylenie quite / quiet / quit
    - „Please” albo „Here you are” jako odpowiedź na „Thank you”
+   - „I have right” zamiast „I'm right”
    - wymowa certain: ma być SEE-tn, nie „SER-tejn”
 5. Dwa razy w trakcie rozmowy poproś mnie, żebym zbudował pełne zdanie z 3 słów, które mi podasz.
 6. Jeśli zamilknę albo powiem „help” lub „po polsku”, podpowiedz mi początek zdania albo podaj 2 możliwe odpowiedzi do wyboru.
@@ -745,7 +766,7 @@ RAPORT — Lekcja 4 — [data]
 
 Zacznij scenkę od zdania: „Hi, Darek! Sorry I called you last night.”`
  },
- writing:{title:"5. Krótkie pisanie (4–5 zdań)", task:"Opisz nagłą sytuację, która dobrze się skończyła (prawdziwą albo wymyśloną). Użyj: emergency, averted albo false alarm, i quite.", ph:"Last year we had an emergency. …"},
+ writing:{title:"6. Krótkie pisanie (4–5 zdań)", task:"Opisz nagłą sytuację, która dobrze się skończyła (prawdziwą albo wymyśloną). Użyj: emergency, averted albo false alarm, i quite.", ph:"Last year we had an emergency. …"},
  test:[
   ["quite", "Ktoś mówi: „Thank you so much!” Uprzejmie odpowiadasz:", ["You're quite welcome.", "You're quiet welcome.", "Here you are.", "Quite please."], "Odpowiedź na „dziękuję” → You're (quite) welcome."],
   ["quite", "„The hotel was quite good.” znaczy:", ["Hotel był całkiem niezły.", "Hotel był cichy.", "Hotel był najlepszy.", "Hotel nie był dobry."], "Tu quite = dość, całkiem."],
@@ -758,7 +779,9 @@ Zacznij scenkę od zdania: „Hi, Darek! Sorry I called you last night.”`
   ["certain", "Jak brzmi „certain”?", ["SEE-tn", "SER-tejn", "CER-tajn", "ser-TEJN"], "Akcent na początku, końcówka „tn”."],
   ["certain", "W którym słowie końcówka -tain brzmi „tejn”?", ["obtain", "curtain", "mountain", "Britain"], "Akcent pada na -tain → eb-TEJN."],
   ["answer to", "„I have the answer ___ your question.”", ["to", "for", "on", "of"], "odpowiedź na → the answer to."],
-  ["answer to", "Które zdanie jest poprawne?", ["These are questions I don't have the answers to.", "These are questions I don't have the answers for to.", "These are questions to I don't have the answers.", "These are questions on which I don't have the answers."], "„To” zostaje na końcu: the answers to."]
+  ["answer to", "Które zdanie jest poprawne?", ["These are questions I don't have the answers to.", "These are questions I don't have the answers for to.", "These are questions to I don't have the answers.", "These are questions on which I don't have the answers."], "„To” zostaje na końcu: the answers to."],
+  ["be right", "„Chyba mieliśmy rację.”", ["I guess we were right.", "I guess we had right.", "I guess we have right.", "I guess we had the right."], "mieć rację → be right; w przeszłości: were."],
+  ["be right", "„We have the right to know.” znaczy:", ["Mamy prawo wiedzieć.", "Mamy rację, wiemy.", "Dobrze wiemy.", "Musimy wiedzieć."], "have the right to = mieć prawo do."]
  ],
  nextNote:"Napisz w czacie „zrobiłem lekcję 4”. Sprawdzę test i pisanie. Lekcja 5 zacznie się od powtórki Twoich błędów, a potem przejdzie do Present Perfect i since / for (błąd z testu poziomującego: I am living here since 2015)."
 }
