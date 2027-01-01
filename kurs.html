@@ -124,16 +124,13 @@ a.ox:hover{color:var(--accent);border-color:var(--accent)}
    ========================================================= */
 const LESSONS=[
 {
- id:"L1", title:"Tu i tam, „jestem” a „robię”, its / it's",
- lede:"Pierwsza lekcja poprawia błędy, które najczęściej pojawiły się w Twoim teście poziomującym: mieszanie „am/is/are” z czasownikiem, brak podmiotu, its/it's i to/too. Do tego here/there, pięć kolokacji z testu, zwrot „I'm not going to make it”, this i that w rozmowie, „gdyby” (if he had) i krótkie do / does, „You're quite welcome” i słówka z filmu, rozmówka w pubie (stawianie kolejki) i prompt do rozmowy głosowej z AI.",
- time:"około 60–70 minut (można podzielić na dwa razy)",
+ id:"L1", title:"Tu i tam, „jestem” a „robię”",
+ lede:"Poprawiamy najczęstsze błędy z Twojego testu: mieszanie „am / is / are” z czasownikiem i brak podmiotu. Do tego here / there i rozmówka w nowym biurze.",
+ time:"około 30–40 minut",
  fromTest:[
   ["I am watch TV every evening.","I watch TV every evening."],
   ["…now everything it's ok…","…now everything is OK…"],
-  ["I hope this time will work…","I hope this time it will work…"],
-  ["I had to much work…","I had too much work…"],
-  ["its ok it dosent mater…","it's OK, it doesn't matter…"],
-  ["Maybe next mouth?","Maybe next month?"]
+  ["I hope this time will work…","I hope this time it will work…"]
  ],
  sections:[
  {id:"s-here", title:"1. here / there, over here / over there", html:`
@@ -204,8 +201,100 @@ const LESSONS=[
    <div><span class="bad">❌ My brother he lives in London.</span><span class="good">✅ My brother lives in London.</span></div>
    <div><span class="bad">❌ I hope this time will work.</span><span class="good">✅ I hope this time it will work.</span></div>
   </div>
-  <div class="why"><b class="h">Dlaczego tak się mówi? „It's raining”</b>Angielski ma sztywny szyk: <b>podmiot – czasownik – reszta</b>. Polski pokazuje osobę końcówką czasownika (pad<b>a</b>, idzi<b>esz</b>), więc podmiot może zniknąć. Angielskie czasowniki prawie nie mają końcówek, więc bez podmiotu zdanie się rozpada. Dlatego angielski wstawia „pusty” <i>it</i>, który nic nie znaczy, tylko trzyma miejsce podmiotu. Językoznawcy nazywają go <i>dummy it</i> (pusty, „atrapa”).</div>`},
- {id:"s-its", title:"4. its / it's, to / too / two", html:`
+  <div class="why"><b class="h">Dlaczego tak się mówi? „It's raining”</b>Angielski ma sztywny szyk: <b>podmiot – czasownik – reszta</b>. Polski pokazuje osobę końcówką czasownika (pad<b>a</b>, idzi<b>esz</b>), więc podmiot może zniknąć. Angielskie czasowniki prawie nie mają końcówek, więc bez podmiotu zdanie się rozpada. Dlatego angielski wstawia „pusty” <i>it</i>, który nic nie znaczy, tylko trzyma miejsce podmiotu. Językoznawcy nazywają go <i>dummy it</i> (pusty, „atrapa”).</div>`}
+ ],
+ practice:[
+  ["s-here","Wołasz kolegę przez salę restauracji: „___!”",["Over here","Over there","Here you are","There is"],"Wołasz do siebie → Over here!"],
+  ["s-here","Pokazujesz palcem budynek po drugiej stronie ulicy: „The bank is ___.”",["over there","over here","here","there are"],"Daleko ode mnie, wskazuję → over there."],
+  ["s-here","Kelner podaje ci talerz i mówi: „___.”",["Here you are","Over here","There is","Here is it"],"Podając coś → Here you are."],
+  ["s-here","„___ two banks in my street.”",["There are","They are","Over there","There is"],"Istnienie, liczba mnoga → There are."],
+  ["s-be","„I ___ a trader.”",["am","do","have","—"],"Rzeczownik po „jestem” → am."],
+  ["s-be","„I ___ on my computer every day.”",["work","am work","am works","working"],"Zwyczaj → sam czasownik: I work."],
+  ["s-be","„He ___ coffee.”",["likes","is like","is likes","like"],"he → like + s, bez „is”."],
+  ["s-be","„___ you tired?”",["Are","Do","Does","Have"],"tired to przymiotnik → pytanie z to be: Are you tired?"],
+  ["s-be","„I ___ TV right now.”",["am watching","watch","am watch","watching"],"Teraz, w tej chwili → am + -ing."],
+  ["s-be","„She ___ in Warsaw.”",["lives","is live","is lives","live"],"she → lives, bez „is”."],
+  ["s-subj","„Pada deszcz.” po angielsku to:",["It's raining.","Is raining.","Raining.","It raining."],"Potrzebny pusty podmiot it + is."],
+  ["s-subj","„My brother ___ in London.”",["lives","he lives","he live","is live"],"Jeden podmiot: my brother. Bez dodatkowego „he”."],
+  ["s-subj","„Jest późno.” po angielsku to:",["It's late.","Is late.","Late is.","There is late."],"Pusty podmiot: It's late."]
+ ],
+ talk:{
+  title:"4. Rozmówka: nowe biuro",
+  html:`
+  <p>Kolega oprowadza Cię po nowym biurze. Ćwiczysz here / there, „robię” bez „am” i zdania z „It's”.</p>`,
+  dialog:[
+   ["Anna", "Hi, Darek! Over here! Welcome to the office.", "Cześć, Darek! Tutaj! Witaj w biurze."],
+   ["Ty", "Hi, Anna! It's a nice place.", "Cześć, Anna! To ładne miejsce."],
+   ["Anna", "Your desk is right here, by the window.", "Twoje biurko jest dokładnie tu, przy oknie."],
+   ["Ty", "Great. Where is the kitchen?", "Świetnie. Gdzie jest kuchnia?"],
+   ["Anna", "It's over there. Do you drink coffee?", "Jest tam. Pijesz kawę?"],
+   ["Ty", "Yes, I do. I drink coffee every morning.", "Tak. Piję kawę każdego ranka."],
+   ["Anna", "Are you tired today?", "Jesteś dziś zmęczony?"],
+   ["Ty", "A little. But everything is OK.", "Trochę. Ale wszystko jest w porządku."]
+  ],
+  prompt:`Jesteś moim nauczycielem angielskiego i partnerem do rozmowy głosowej. Mam na imię Darek, jestem Polakiem, mój poziom to B1 w skali CEFR (średnio zaawansowany). Mam blokadę w mówieniu, więc bądź cierpliwy i życzliwy.
+
+SCENARIUSZ (Lekcja 1): to mój pierwszy dzień w nowym biurze w Londynie. Ty grasz koleżankę z pracy, Annę. Oprowadzasz mnie po biurze, pytasz o moją pracę, zwyczaje i samopoczucie.
+
+ZASADY ROZMOWY:
+1. Podczas scenki mów wyłącznie po angielsku. Mów wolno i wyraźnie, najwyżej 2 krótkie zdania na jedną wypowiedź. Każdą wypowiedź zakończ pytaniem do mnie.
+2. Nie przerywaj mi poprawkami. Gdy zrobię błąd, powtórz moje zdanie poprawnie w naturalny sposób i rozmawiaj dalej.
+3. Celowo stwarzaj sytuacje, w których muszę użyć tych zwrotów:
+   - over here / over there / right here (wołanie, wskazywanie)
+   - Here you are (podawanie czegoś)
+   - There is / There are
+   - Present Simple o zwyczajach: I work, I drink, I watch
+   - It's late / It's cold / It's a nice place (podmiot „it”)
+4. Moje typowe błędy, które masz wyłapywać:
+   - „to be” + czasownik: „I am watch”, „She is like”
+   - brak podmiotu: „Is late” zamiast „It's late”
+   - podwójny podmiot: „Everything it's OK”, „My brother he lives”
+5. Dwa razy w trakcie rozmowy poproś mnie, żebym zbudował pełne zdanie z 3 słów, które mi podasz.
+6. Jeśli zamilknę albo powiem „help” lub „po polsku”, podpowiedz mi początek zdania albo podaj 2 możliwe odpowiedzi do wyboru.
+7. Rozmowa trwa około 7 minut.
+8. Moje słowa docierają do Ciebie przez rozpoznawanie mowy. Jeśli coś brzmi dziwnie, zapytaj „Did you mean…?” zamiast zgadywać.
+
+KONIEC ROZMOWY: gdy powiem „koniec” albo „finish”, przejdź na polski i napisz RAPORT dokładnie w tym formacie:
+
+RAPORT — Lekcja 1 — [data]
+1. BŁĘDY (tabela): co powiedziałem | poprawnie | dlaczego (krótko, po polsku)
+2. ZWROTY Z LISTY: których użyłem poprawnie | których użyłem źle | których nie użyłem wcale
+3. BUDOWA ZDAŃ: co poszło dobrze, co poprawić
+4. SŁOWA, których szukałem albo powiedziałem po polsku (z tłumaczeniem)
+5. PŁYNNOŚĆ: ocena 1–5 i jedna konkretna rada na następną rozmowę
+
+Zacznij scenkę od zdania: „Hi, Darek! Over here! Welcome to the office.”`
+ },
+ writing:{title:"5. Krótkie pisanie (4–5 zdań)", task:"Opisz swoje miejsce do tradingu albo pokój. Co jest tutaj, a co tam (here / there / over there)? Co robisz tam każdego dnia? Pamiętaj: bez „am” przed czasownikiem.", ph:"My desk is right here, by the window. Over there, …"},
+ test:[
+  ["here/there","Stoisz przy drzwiach i wołasz córkę: „Come ___! I'm by the door.”",["over here","over there","there is","here is"],"Wołasz do siebie → over here."],
+  ["here/there","„Where are my keys?” — „They're ___, on the table by the window.” (stół jest daleko)",["over there","over here","here you are","there are"],"Daleko od mówiącego, wskazujesz → over there."],
+  ["here/there","Podajesz komuś kawę: „___ — your coffee.”",["Here you are","Over there","There is","Here is it"],"Podając coś → Here you are."],
+  ["there is/are","„___ a problem with the platform.”",["There is","It is","Here is","Over there is"],"Coś istnieje → There is."],
+  ["to be / czasownik","„She ___ in a bank.”",["works","is work","is works","work"],"Zwyczaj, she → works."],
+  ["to be / czasownik","„I ___ tired today.”",["am","do","have","—"],"Przymiotnik → am."],
+  ["to be / czasownik","„They ___ coffee in the morning.”",["drink","are drink","drinks","is drinking"],"Zwyczaj, they → drink."],
+  ["to be / czasownik","„___ you like Italian food?”",["Do","Are","Is","Does"],"like to czasownik → Do you like…?"],
+  ["to be / czasownik","„Look! He ___ a new car.”",["is driving","drives","is drive","drive"],"Teraz, w tej chwili → is + -ing."],
+  ["to be / czasownik","„We ___ at home now.”",["are","do","is","have"],"Miejsce → are."],
+  ["to be / czasownik","„My sister ___ coffee.”",["doesn't like","isn't like","don't like","not like"],"Przeczenie z czasownikiem, she → doesn't like."],
+  ["podmiot","„___ late. Let's go home.”",["It's","Is","Its","There's"],"Pusty podmiot → It's late."],
+  ["podmiot","Które zdanie jest poprawne?",["Everything is OK now.","Everything it's OK now.","Everything it is OK now.","Is everything OK now."],"Jeden podmiot (everything) + is. Ostatnie to pytanie, a nie zdanie twierdzące."],
+  ["podmiot","„I hope ___ will work this time.”",["it","—","is","its"],"Potrzebny podmiot → it."]
+ ],
+ nextNote:"Napisz w czacie „zrobiłem lekcję 1”. Sprawdzę test i pisanie, a krótką powtórkę Twoich błędów dodam na początek lekcji 2."
+},
+{
+ id:"L2", title:"its / it's, zwroty z testu i „make it”",
+ lede:"Trzy pary, które łatwo pomylić (its / it's, to / too / two), pięć zwrotów z testu, „I'm not going to make it” i rozmówka w pubie.",
+ time:"około 30–40 minut",
+ fromTest:[
+  ["I had to much work…","I had too much work…"],
+  ["its ok it dosent mater…","it's OK, it doesn't matter…"],
+  ["Maybe next mouth?","Maybe next month?"]
+ ],
+ sections:[
+ {id:"s-its", title:"1. its / it's, to / too / two", html:`
   <div class="tblwrap"><table class="t"><thead><tr><th>Słowo</th><th>Znaczy</th><th>Przykład</th></tr></thead><tbody>
    <tr><td class="en">it's</td><td>it is / it has</td><td class="en">It's OK. It's been a long day.</td></tr>
    <tr><td class="en">its</td><td>jego / jej (o rzeczy, zwierzęciu, firmie)</td><td class="en">The company changed its logo.</td></tr>
@@ -227,7 +316,7 @@ const LESSONS=[
    ${ex("Can I join you?","Mogę się przyłączyć?")}
    ${ex("My daughter is fourteen.","Moja córka ma czternaście lat.")}
   </div>`},
- {id:"s-vocab", title:"5. Pięć zwrotów z testu", html:`
+ {id:"s-vocab", title:"2. Pięć zwrotów z testu", html:`
   <p>W teście te kolokacje (słowa, które zawsze występują razem) sprawiły Ci kłopot. Ucz się ich w całości, jak jednego słowa.</p>
   <div class="vocab">
    ${vc("do someone a favour","du ə ˈfeɪvə","wyświadczyć komuś przysługę","Can you do me a favour?","Nie: make a favour.")}
@@ -236,7 +325,7 @@ const LESSONS=[
    ${vc("sense of humour","sens əv ˈhjuːmə","poczucie humoru","She has a great sense of humour.","Nie: taste of humour.")}
    ${vc("take into account","teɪk ˈɪntu əˈkaunt","brać pod uwagę","Take the spread into account.","Spread = różnica między ceną kupna i sprzedaży.")}
   </div>`},
- {id:"s-make", title:"6. Zwrot: I'm not going to make it", html:`
+ {id:"s-make", title:"3. Zwrot: I'm not going to make it", html:`
   <p>Bardzo częsty zwrot w mowie, filmach i SMS-ach. Składa się z dwóch części:</p>
   <div class="tblwrap"><table class="t"><thead><tr><th>Część</th><th>Znaczy</th></tr></thead><tbody>
    <tr><td class="en">I'm not going to</td><td>„nie będzie tak, że…”: przewidywanie oparte na tym, co już widzę (korek, zegarek, sytuacja)</td></tr>
@@ -257,32 +346,122 @@ const LESSONS=[
    ${ex("I'll make it, don't worry.","Zdążę, nie martw się.")}
   </div>
   <p class="rule"><b>W mowie:</b> <span class="en">going to</span> często brzmi jak <span class="en">gonna</span>: <span class="en">I'm not gonna make it.</span> Tak się mówi, ale pisze się tak tylko w luźnych SMS-ach.</p>
-  <p class="rule"><b>Dlaczego „going to”, a nie „will”?</b> Bo widzisz już dowód (korek, godzinę). W teście poziomującym napisałeś <span class="bad">I will visit</span> przy planie z kupionymi biletami. Tam też pasowało <span class="good">I'm going to</span>: plan albo przewidywanie oparte na faktach. Szerzej o tym w lekcji 3.</p>
-  <div class="why"><b class="h">Dlaczego tak się mówi? „make it”</b>„make” = zrobić, osiągnąć. „it” to znowu „pusty” wyraz, jak w <i>It's raining</i>, tylko tym razem stoi po czasowniku: nie nazywa niczego konkretnego, tylko oznacza „to, co trzeba osiągnąć” (dotrzeć na czas, przetrwać, odnieść sukces). Stąd <i>I made it</i> = „osiągnąłem to”, czyli „udało się”. Polskie „dać radę” działa podobnie: też nie mówi, czemu dajemy radę.</div>`},
- {id:"s-pron", title:"7. Wymowa: certain i końcówka -tain", html:`
-  <p><span class="en">certain</span> = pewien, pewny. Wymowa: <b>SEE-tn</b> /ˈsɜːtn/. Końcówkę prawie połykasz.</p>
-  <div class="tblwrap"><table class="t"><thead><tr><th>Krok</th><th>Jak to zrobić</th></tr></thead><tbody>
-   <tr><td><b>1. SEE</b></td><td>„c” czytaj jak „s”. Samogłoska jest długa, coś między „e” i „y”. „r” Brytyjczyk nie wymawia, Amerykanin tak (SER-tn).</td></tr>
-   <tr><td><b>2. Akcent</b></td><td>Na początku: <b>SEE</b>-tn.</td></tr>
-   <tr><td><b>3. tn</b></td><td>Samo „tn”, prawie bez samogłoski. Nie: <span class="bad">SER-tejn</span>.</td></tr>
+  <p class="rule"><b>Dlaczego „going to”, a nie „will”?</b> Bo widzisz już dowód (korek, godzinę). W teście poziomującym napisałeś <span class="bad">I will visit</span> przy planie z kupionymi biletami. Tam też pasowało <span class="good">I'm going to</span>: plan albo przewidywanie oparte na faktach. Szerzej o tym w lekcji o przyszłości.</p>
+  <div class="why"><b class="h">Dlaczego tak się mówi? „make it”</b>„make” = zrobić, osiągnąć. „it” to znowu „pusty” wyraz, jak w <i>It's raining</i>, tylko tym razem stoi po czasowniku: nie nazywa niczego konkretnego, tylko oznacza „to, co trzeba osiągnąć” (dotrzeć na czas, przetrwać, odnieść sukces). Stąd <i>I made it</i> = „osiągnąłem to”, czyli „udało się”. Polskie „dać radę” działa podobnie: też nie mówi, czemu dajemy radę.</div>`}
+ ],
+ practice:[
+  ["s-its","„___ cold today.”",["It's","Its","It","Is"],"It is cold → It's."],
+  ["s-its","„The dog wagged ___ tail.” (merdał ogonem)",["its","it's","it is","is"],"„it is tail” nie ma sensu → its."],
+  ["s-its","„This coffee is ___ hot.”",["too","to","two","tow"],"za gorąca → too."],
+  ["s-its","„I have ___ daughters.”",["two","to","too","tow"],"dwie → two."],
+  ["s-vocab","„Can you ___ me a favour?”",["do","make","give","take"],"do someone a favour."],
+  ["s-vocab","„Who will ___ after the kids tonight?”",["look","watch","take","care"],"look after = opiekować się."],
+  ["s-vocab","„We've run ___ of milk.”",["out","off","away","over"],"run out of."],
+  ["s-vocab","„He has no sense of ___.”",["humour","funny","laugh","joke"],"sense of humour."],
+  ["s-vocab","„You must take the costs ___ account.”",["into","in","on","to"],"take into account."],
+  ["s-make","Stoisz w korku, spotkanie za 5 minut. Piszesz SMS: „Sorry, I'm not going to ___ it.”",["make","do","take","have"],"make it = zdążyć."],
+  ["s-make","Kolega pyta: „Can you make it on Friday?” To znaczy:",["Dasz radę przyjść w piątek?","Zrobisz to w piątek?","Umiesz to zrobić w piątek?","Zarobisz to w piątek?"],"make it = dać radę przyjść, dotrzeć."],
+  ["s-make","Złapałeś pociąg w ostatniej sekundzie. Mówisz: „Phew, I ___ it!”",["made","did","make","got"],"Przeszłość od make it → made it = zdążyłem."],
+  ["s-talk","Chcesz powiedzieć „Następną kolejkę stawiam ja”:",["I've got the next round.","I got next round.","I have next round.","I make the next round."],"I've got THE next round — z „the”."],
+  ["s-talk","W pubie ktoś pyta „Whose round is it?”. To znaczy:",["Czyja kolejka?","Która runda meczu?","Czyj to stolik?","Ile kosztuje kolejka?"],"round = kolejka drinków."]
+ ],
+ talk:{
+  title:"4. Rozmówka: w pubie",
+  html:`
+  <p>Scenka łączy lekcję 1 i 2: wołanie (<span class="en">over here</span>), spóźnienie (<span class="en">make it</span>), rozmowę o pracy (Present Simple) i stawianie kolejki.</p>
+  <h3>Stawianie kolejki w barze</h3>
+  <div class="tblwrap"><table class="t"><thead><tr><th>Zwrot</th><th>Znaczy</th><th>Gdzie</th></tr></thead><tbody>
+   <tr><td class="en">I've got the next round.</td><td>Następną kolejkę stawiam ja.</td><td>UK, wszędzie</td></tr>
+   <tr><td class="en">I got the next round.</td><td>To samo, luźniej</td><td>USA, mowa potoczna</td></tr>
+   <tr><td class="en">I'll get the next round.</td><td>Następną kolejkę wezmę ja.</td><td>wszędzie</td></tr>
+   <tr><td class="en">The next round's on me.</td><td>Następna kolejka na mój koszt.</td><td>wszędzie</td></tr>
+   <tr><td class="en">It's my round.</td><td>Teraz moja kolejka (ja stawiam).</td><td>UK, pub</td></tr>
+   <tr><td class="en">Whose round is it?</td><td>Czyja kolejka?</td><td>UK, pub</td></tr>
+   <tr><td class="en">This one's on me. / I got this.</td><td>Ja płacę (za ten raz).</td><td>wszędzie / USA</td></tr>
   </tbody></table></div>
-  <p class="rule"><b>Zasada:</b> gdy -tain <b>nie</b> ma akcentu, brzmi „tn”. Gdy -tain <b>ma</b> akcent, brzmi „tejn”.</p>
-  <div class="tblwrap"><table class="t"><thead><tr><th>Słowo</th><th>Wymowa</th><th>Znaczy</th></tr></thead><tbody>
-   <tr><td class="en">certain</td><td>SEE-tn /ˈsɜːtn/</td><td>pewien, pewny</td></tr>
-   <tr><td class="en">curtain</td><td>KEE-tn /ˈkɜːtn/</td><td>zasłona</td></tr>
-   <tr><td class="en">mountain</td><td>MAŁN-tn /ˈmaʊntən/</td><td>góra</td></tr>
-   <tr><td class="en">Britain</td><td>BRY-tn /ˈbrɪtn/</td><td>Wielka Brytania</td></tr>
-   <tr><td class="en">contain</td><td>ken-TEJN /kənˈteɪn/</td><td>zawierać</td></tr>
-   <tr><td class="en">obtain</td><td>eb-TEJN /əbˈteɪn/</td><td>uzyskać, zdobyć</td></tr>
-  </tbody></table></div>
-  <h3>Powtórz na głos</h3>
+  <p class="rule"><b>Uwaga na „I got next round”:</b> bez <b>the</b> brzmi to niepoprawnie. Mów <span class="good">I got <b>the</b> next round</span> albo <span class="good">I've got <b>the</b> next round</span>. Samo <span class="en">I got next!</span> w USA znaczy coś innego: „jestem następny” (np. w kolejce do gry w kosza).</p>
+  <div class="why"><b class="h">Dlaczego tak się mówi? „round”</b>„Round” to runda, jak w boksie. W brytyjskim pubie znajomi stawiają po kolei drinki dla całej grupy. Każde takie zamówienie to jedna „runda”, a kolejność jest święta: kto nie postawi swojej rundy, robi poważną gafę. Polskie „kolejka” to dokładnie ten sam pomysł.</div>
   <div class="ex">
-   ${ex("I'm certain.","Jestem pewien.")}
-   ${ex("Are you certain you were in the office?","Czy jesteś pewien, że byłeś w biurze?")}
-   ${ex("A certain person told me about it.","Pewna osoba mi o tym powiedziała.")}
-  </div>
-  <p class="rule"><b>certain czy sure?</b> <span class="en">I'm certain</span> = <span class="en">I'm sure</span> = jestem pewien. Na co dzień mów <span class="en">sure</span>; <span class="en">certain</span> jest mocniejsze i bardziej oficjalne.</p>`},
- {id:"s-that", title:"8. this czy that w rozmowie", html:`
+   ${ex("Don't worry, I've got the next round.","Spokojnie, następną kolejkę stawiam ja.")}
+   ${ex("Whose round is it? — It's mine!","Czyja kolejka? — Moja!")}
+   ${ex("Put your wallet away. This one's on me.","Schowaj portfel. Ja płacę.")}
+  </div>`,
+  dialog:[
+   ["Tom","Hey, Darek! Over here!","Hej, Darek! Tutaj!"],
+   ["Ty","Hi, Tom! Sorry I'm late. I almost didn't make it — the traffic was terrible.","Cześć! Sorry za spóźnienie. Prawie nie zdążyłem, korek był straszny."],
+   ["Tom","No worries, you made it. What are you drinking?","Spoko, dotarłeś. Co pijesz?"],
+   ["Ty","A beer, please. And I've got the next round.","Piwo poproszę. I następną kolejkę stawiam ja."],
+   ["Tom","Deal! So, what do you do these days?","Umowa! To czym się teraz zajmujesz?"],
+   ["Ty","I'm a trader. I trade gold and the dollar, and I work on my own trading bot.","Jestem traderem. Handluję złotem i dolarem i pracuję nad własnym botem."],
+   ["Tom","Sounds interesting. Is it stressful?","Brzmi ciekawie. Stresujące?"],
+   ["Ty","Sometimes it's too stressful. But I like it. You need a good sense of humour!","Czasem za bardzo. Ale lubię to. Trzeba mieć dobre poczucie humoru!"],
+   ["Tom","Can you do me a favour? Look after my bag for a minute.","Zrobisz mi przysługę? Popilnuj mojej torby przez chwilę."],
+   ["Ty","Sure. The toilets are over there, by the stairs.","Jasne. Toalety są tam, przy schodach."],
+   ["Tom","Thanks. Oh no, it's late. I'm not going to make it to the last train!","Dzięki. O nie, późno już. Nie zdążę na ostatni pociąg!"],
+   ["Ty","Go, go! Next time the first round's on me.","Leć! Następnym razem pierwsza kolejka na mój koszt."]
+  ],
+  prompt:`Jesteś moim nauczycielem angielskiego i partnerem do rozmowy głosowej. Mam na imię Darek, jestem Polakiem, mój poziom to B1 w skali CEFR (średnio zaawansowany). Jestem traderem (złoto, dolar), mam dwie córki. Mam blokadę w mówieniu, więc bądź cierpliwy i życzliwy.
+
+SCENARIUSZ (Lekcja 2): jesteśmy w pubie w Londynie. Ty grasz mojego znajomego Toma. Ja się trochę spóźniłem. Zamawiamy drinki, rozmawiamy o pracy, rodzinie i weekendzie, a na koniec ktoś musi wyjść na ostatni pociąg.
+
+ZASADY ROZMOWY:
+1. Podczas scenki mów wyłącznie po angielsku. Mów wolno i wyraźnie, krótkimi zdaniami: najwyżej 2 zdania na jedną Twoją wypowiedź. Każdą wypowiedź zakończ pytaniem do mnie.
+2. Nie przerywaj mi poprawkami po każdym zdaniu. Gdy zrobię błąd z listy „Moje typowe błędy”, powtórz moje zdanie poprawnie w naturalny sposób (np. „Oh, you watch TV every evening?”) i rozmawiaj dalej.
+3. Celowo stwarzaj sytuacje, w których muszę użyć tych zwrotów:
+   - over here / over there / right here (wołanie, wskazywanie)
+   - I'm not going to make it / I made it / Can you make it on Friday?
+   - I've got the next round / It's my round / The next round's on me / Whose round is it?
+   - Present Simple o mojej pracy i zwyczajach (I trade, I work, I watch), bez „I am” przed czasownikiem
+   - do me a favour, look after, run out of, sense of humour, take into account
+   - It's late / It's cold (podmiot „it”)
+4. Moje typowe błędy, które masz wyłapywać:
+   - „to be” + czasownik: „I am watch”, „She is like”
+   - brak podmiotu: „Is late” zamiast „It's late”
+   - podwójny podmiot: „Everything it's OK”, „My brother he lives”
+   - „will” zamiast „going to” przy planach
+   - „interested at” zamiast „interested in”
+   - mylenie słów: month/mouth, join/joy
+5. Jeśli zamilknę albo powiem „help” lub „po polsku”, podpowiedz mi początek zdania po angielsku albo podaj 2 możliwe odpowiedzi do wyboru.
+6. Rozmowa trwa około 7 minut, w 3 etapach: (1) przywitanie i zamawianie drinków, (2) praca, rodzina, plany na weekend, (3) wyjście i umawianie się na następny raz.
+7. Moje słowa docierają do Ciebie przez rozpoznawanie mowy. Jeśli coś brzmi dziwnie, zapytaj „Did you mean…?” zamiast zgadywać. Zapisz takie słowa: mogę je źle wymawiać.
+
+KONIEC ROZMOWY: gdy powiem „koniec” albo „finish”, przejdź na polski i napisz RAPORT dokładnie w tym formacie:
+
+RAPORT — Lekcja 2 — [data]
+1. BŁĘDY (tabela): co powiedziałem | poprawnie | dlaczego (krótko, po polsku)
+2. ZWROTY Z LISTY: których użyłem poprawnie | których użyłem źle | których nie użyłem wcale
+3. SŁOWA, których szukałem albo powiedziałem po polsku (z tłumaczeniem)
+4. SŁOWA, które mogłem źle wymówić (z punktu 7 zasad)
+5. PŁYNNOŚĆ: ocena 1–5 i jedna konkretna rada na następną rozmowę
+
+Zacznij scenkę od zawołania mnie: „Hey, Darek! Over here!”`
+ },
+ writing:{title:"5. Krótkie pisanie (4–5 zdań)", task:"Napisz wiadomość do znajomego: spóźnisz się albo nie dasz rady przyjść. Wyjaśnij dlaczego i zaproponuj inny termin. Użyj „make it” i jednego zwrotu z rozdziału 2.", ph:"Hi Tom! I'm sorry, but I'm not going to make it tonight. …"},
+ test:[
+  ["its/it's","„The company changed ___ logo.”",["its","it's","it is","is"],"jej (firmy) → its."],
+  ["its/it's","„___ a nice place.”",["It's","Its","It","Is"],"It is a nice place → It's."],
+  ["to/too/two","„I had ___ much work last week.”",["too","to","two","tow"],"za dużo → too much."],
+  ["to/too/two","„I want ___ go home.”",["to","too","two","for"],"want + to + czasownik."],
+  ["kolokacje","„Can you do me a ___?”",["favour","favourite","help","service"],"do someone a favour."],
+  ["kolokacje","„Who will ___ after your dog when you're away?”",["look","watch","take","care"],"look after."],
+  ["kolokacje","„We've run ___ of coffee.”",["out","off","away","over"],"run out of."],
+  ["kolokacje","„She has a great sense of ___.”",["humour","funny","laugh","joke"],"sense of humour."],
+  ["kolokacje","„We must take the risks into ___.”",["account","count","mind","note"],"take into account."],
+  ["słowa mylone","„Let's meet next ___ — maybe on the 5th of December.”",["month","mouth","mount","moth"],"month = miesiąc (mouth = usta)."],
+  ["słowa mylone","„Can I ___ you for dinner?”",["join","joy","joint","enjoy"],"join = dołączyć."],
+  ["make it","„We ran to the station and just ___ it.” (zdążyliśmy na styk)",["made","did","took","got"],"make it → made it = zdążyć."],
+  ["make it","„Sorry, I'm not going to make it tonight.” znaczy:",["Niestety, nie dam rady dziś przyjść.","Niestety, nie zrobię tego dziś.","Niestety, nie zamierzam tego dziś produkować.","Niestety, nie zarobię dziś."],"make it = dotrzeć, dać radę przyjść."],
+  ["w pubie","Stawiasz następną kolejkę. Mówisz: „Put your money away, the next round's ___ me.”",["on","for","by","at"],"The next round's on me = następna na mój koszt."],
+  ["w pubie","Które zdanie jest poprawne?",["I've got the next round.","I got next round.","I've got next the round.","I've the next round got."],"I've got + the next round."]
+ ],
+ nextNote:"Napisz w czacie „zrobiłem lekcję 2”. Sprawdzę test i pisanie, a krótką powtórkę Twoich błędów dodam na początek lekcji 3."
+},
+{
+ id:"L3", title:"this czy that, „gdybym miał” i krótkie do / does",
+ lede:"Twoje pytania z filmów: dlaczego „Okay, you do that”, a nie „this”, i dlaczego „if he had”, a potem „some people do”.",
+ time:"około 30–40 minut",
+ sections:[
+ {id:"s-that", title:"1. this czy that w rozmowie", html:`
   <p>Twoje pytanie z filmu: dlaczego odpowiedź brzmi <span class="en">Okay, you do that</span>, a nie „you do this”? Po polsku „to” obejmuje oba słowa. Po angielsku liczy się, <b>kiedy pada treść</b>.</p>
   <div class="tblwrap"><table class="t"><thead><tr><th>Słowo</th><th>Na co wskazuje</th><th>Przykład</th></tr></thead><tbody>
    <tr><td class="en">that</td><td>na to, co <b>już padło</b>, zwłaszcza z ust drugiej osoby</td><td>Okay, you do <b>that</b>. = OK, tak zrób. (jak sam powiedziałeś)</td></tr>
@@ -296,7 +475,7 @@ const LESSONS=[
    ${ex("Listen to this!","Posłuchaj tego! (zaraz coś powiem albo puszczę)")}
    ${ex("Do this: open the door and wait.","Zrób tak: otwórz drzwi i czekaj.")}
   </div>
-  <div class="why"><b class="h">Dlaczego tak się mówi? this i that</b>To ten sam pomysł co <i>here</i> i <i>there</i> z początku lekcji. <i>this</i> = blisko mnie, <i>that</i> = dalej ode mnie. Twoje słowa są po twojej stronie, więc mówię o nich <i>that</i>.</div>
+  <div class="why"><b class="h">Dlaczego tak się mówi? this i that</b>To ten sam pomysł co <i>here</i> i <i>there</i> z lekcji 1. <i>this</i> = blisko mnie, <i>that</i> = dalej ode mnie. Twoje słowa są po twojej stronie, więc mówię o nich <i>that</i>.</div>
   <h3>Cała scena z filmu</h3>
   <div class="ex">
    ${ex("I'm just gonna lay it out straight.","Powiem prosto z mostu.")}
@@ -316,7 +495,7 @@ const LESSONS=[
    ${ex("I want you to listen to me.","Chcę, żebyś mnie posłuchał.")}
    ${ex("She wants him to call her.","Ona chce, żeby do niej zadzwonił.")}
   </div>`},
- {id:"s-had", title:"9. if he had… i some people do", html:`
+ {id:"s-had", title:"2. if he had… i some people do", html:`
   <p>Twoje pytanie z filmu: <span class="en">If he had the gift, and I believe some people do…</span> = Gdyby miał ten dar, a wierzę, że niektórzy go mają… Dlaczego najpierw <b>had</b>, a potem <b>do</b>? Bo to dwie różne myśli.</p>
   <div class="tblwrap"><table class="t"><thead><tr><th>Część</th><th>Znaczy</th><th>Dlaczego</th></tr></thead><tbody>
    <tr><td class="en">if he had</td><td>gdy<b>by</b> miał</td><td>wyobrażam sobie, to nie jest pewne</td></tr>
@@ -343,8 +522,90 @@ const LESSONS=[
   <div class="ex">
    ${ex("If he had the gift, and I believe some people do, he would know.","Gdyby miał ten dar, a wierzę, że niektórzy go mają, wiedziałby.")}
    ${ex("She has a gift for languages.","Ona ma talent do języków.")}
-  </div>`},
- {id:"s-quite", title:"10. You're quite welcome i słówka z filmu", html:`
+  </div>`}
+ ],
+ practice:[
+  ["s-that","Kolega mówi: „I'm going to call him now.” Odpowiadasz: „Okay, you do ___.”",["that","this","it's","there"],"Pomysł już padł, i to z jego ust → that."],
+  ["s-that","Zaraz wytłumaczysz, co zrobić: „Do ___: press the red button and wait.”",["this","that","there","its"],"Treść dopiero nadejdzie → this."],
+  ["s-that","Ktoś zaproponował kolację. Mówisz: „___ a good idea!”",["That's","This","There's","Its"],"To pomysł drugiej osoby, już go usłyszałeś → That's."],
+  ["s-that","„Chcę, żebyś mi pomógł.” po angielsku to:",["I want you to help me.","I want that you help me.","I want you help me.","I want to you help me."],"want + kto + to + czasownik."],
+  ["s-that","„Podobno szukasz pracy.” po angielsku to:",["I hear you're looking for a job.","I listen you're looking for a job.","I'm hear you look for a job.","I hear you to look for a job."],"I hear (that) + zwykłe zdanie."],
+  ["s-had","„If I ___ more money, I would buy a new car.” (gdybym miał)",["had","have","would have","has"],"if + czas przeszły = gdyby → had."],
+  ["s-had","„If he had the gift, he ___ know.”",["would","will","did","had"],"Gdyby miał…, wiedziałby → would."],
+  ["s-had","„I don't like tea, but my wife ___.”",["does","do","is","likes it to"],"does zastępuje „likes tea” (she → does)."],
+  ["s-had","„Some people have this talent. I believe my friends ___.”",["do","does","are","had"],"my friends = oni → do (zamiast „have this talent”)."],
+  ["s-had","„If I had more time…” mówi o:",["czymś wymyślonym: gdybym miał więcej czasu","przeszłości: kiedy miałem więcej czasu","planie: kiedy będę miał więcej czasu","fakcie: mam więcej czasu"],"Po „if” czas przeszły = „gdyby”, nie przeszłość."]
+ ],
+ talk:{
+  title:"3. Rozmówka: dobry pomysł",
+  html:`
+  <p>Rozmawiasz ze znajomym o pomysłach i marzeniach. Ćwiczysz this / that, „gdybym miał” i krótkie do / does.</p>`,
+  dialog:[
+   ["Tom", "I hear you want to buy a new car.", "Podobno chcesz kupić nowy samochód."],
+   ["Ty", "If I had more money, I would buy one.", "Gdybym miał więcej pieniędzy, kupiłbym."],
+   ["Tom", "Listen to this! My brother sells cars.", "Posłuchaj tego! Mój brat sprzedaje samochody."],
+   ["Ty", "Really? That's good news.", "Naprawdę? To dobra wiadomość."],
+   ["Tom", "I don't know much about cars, but he does.", "Ja nie znam się na samochodach, ale on tak."],
+   ["Ty", "I want you to call him, please.", "Chcę, żebyś do niego zadzwonił, proszę."],
+   ["Tom", "Okay, I'll call him now.", "OK, zadzwonię do niego teraz."],
+   ["Ty", "You do that. Thank you!", "Tak zrób. Dziękuję!"]
+  ],
+  prompt:`Jesteś moim nauczycielem angielskiego i partnerem do rozmowy głosowej. Mam na imię Darek, jestem Polakiem, mój poziom to B1 w skali CEFR (średnio zaawansowany). Mam blokadę w mówieniu, więc bądź cierpliwy i życzliwy.
+
+SCENARIUSZ (Lekcja 3): siedzimy w kawiarni. Ty grasz mojego znajomego Toma. Masz dla mnie kilka pomysłów (samochód, wyjazd, nowa praca) i pytasz, co bym zrobił, gdybym miał więcej czasu albo pieniędzy.
+
+ZASADY ROZMOWY:
+1. Podczas scenki mów wyłącznie po angielsku. Mów wolno i wyraźnie, najwyżej 2 krótkie zdania na jedną wypowiedź. Każdą wypowiedź zakończ pytaniem do mnie.
+2. Nie przerywaj mi poprawkami. Gdy zrobię błąd, powtórz moje zdanie poprawnie w naturalny sposób i rozmawiaj dalej.
+3. Celowo stwarzaj sytuacje, w których muszę użyć tych zwrotów:
+   - That's a good idea / What makes you say that? (o tym, co już padło)
+   - Listen to this / Do this: … (o tym, co zaraz powiem)
+   - If I had…, I would…
+   - krótkie do / does / don't zamiast powtarzania: My brother does. I don't.
+   - I want you to… / I hear (that)…
+4. Moje typowe błędy, które masz wyłapywać:
+   - „would” po „if”: „If I would have” zamiast „If I had”
+   - „I want that you” zamiast „I want you to”
+   - „this” zamiast „that” o słowach rozmówcy
+5. Dwa razy w trakcie rozmowy poproś mnie, żebym zbudował pełne zdanie z 3 słów, które mi podasz.
+6. Jeśli zamilknę albo powiem „help” lub „po polsku”, podpowiedz mi początek zdania albo podaj 2 możliwe odpowiedzi do wyboru.
+7. Rozmowa trwa około 7 minut.
+8. Moje słowa docierają do Ciebie przez rozpoznawanie mowy. Jeśli coś brzmi dziwnie, zapytaj „Did you mean…?” zamiast zgadywać.
+
+KONIEC ROZMOWY: gdy powiem „koniec” albo „finish”, przejdź na polski i napisz RAPORT dokładnie w tym formacie:
+
+RAPORT — Lekcja 3 — [data]
+1. BŁĘDY (tabela): co powiedziałem | poprawnie | dlaczego (krótko, po polsku)
+2. ZWROTY Z LISTY: których użyłem poprawnie | których użyłem źle | których nie użyłem wcale
+3. BUDOWA ZDAŃ: co poszło dobrze, co poprawić
+4. SŁOWA, których szukałem albo powiedziałem po polsku (z tłumaczeniem)
+5. PŁYNNOŚĆ: ocena 1–5 i jedna konkretna rada na następną rozmowę
+
+Zacznij scenkę od zdania: „Hi, Darek! I have an idea. Listen to this!”`
+ },
+ writing:{title:"4. Krótkie pisanie (4–5 zdań)", task:"Co byś zrobił, gdybyś miał więcej czasu albo pieniędzy? Napisz 4–5 zdań. Użyj „If I had…, I would…” i jednego krótkiego do / does / don't.", ph:"If I had more time, I would …"},
+ test:[
+  ["this / that", "Kolega mówi: „I'm going to ask my boss.” Odpowiadasz: „Okay, you do ___.”", ["that", "this", "it's", "there"], "Pomysł już padł → that."],
+  ["this / that", "„Listen to ___: we won!”", ["this", "that", "there", "its"], "Treść dopiero nadejdzie → this."],
+  ["this / that", "Ktoś powiedział coś dziwnego. Pytasz: „What makes you say ___?”", ["that", "this", "here", "so it"], "O tym, co już padło → that."],
+  ["want you to", "Które zdanie jest poprawne?", ["I want you to listen to me.", "I want that you listen to me.", "I want you listen to me.", "I want to you listen me."], "want + kto + to + czasownik."],
+  ["want you to", "„She wants him ___ her.” (żeby do niej zadzwonił)", ["to call", "call", "that he call", "calling"], "want + kto + to + czasownik."],
+  ["I hear", "„I hear you have a new job.” znaczy:", ["Podobno masz nową pracę.", "Słucham, że masz nową pracę.", "Usłysz o nowej pracy.", "Słyszę cię w nowej pracy."], "I hear = słyszałem, podobno."],
+  ["if + had", "„If I ___ more time, I would travel more.”", ["had", "have", "would have", "has"], "Gdybym miał → had."],
+  ["if + had", "„If she knew the answer, she ___ tell you.”", ["would", "will", "did", "does"], "Gdyby znała…, powiedziałaby → would."],
+  ["if + had", "Które zdanie jest poprawne?", ["If I had a car, I would drive to work.", "If I would have a car, I would drive to work.", "If I have a car, I would to drive to work.", "If I had a car, I would to drive to work."], "Po „if” czas przeszły, bez „would”."],
+  ["do / does", "„I don't speak German, but my sister ___.”", ["does", "do", "is", "speak"], "she → does (zamiast „speaks German”)."],
+  ["do / does", "„They like fish. We ___.” (my nie)", ["don't", "doesn't", "aren't", "not"], "we → don't."],
+  ["do / does", "„She called me yesterday. He ___.” (on nie)", ["didn't", "doesn't", "don't", "wasn't"], "Przeszłość → didn't."]
+ ],
+ nextNote:"Napisz w czacie „zrobiłem lekcję 3”. Sprawdzę test i pisanie, a krótką powtórkę Twoich błędów dodam na początek lekcji 4."
+},
+{
+ id:"L4", title:"You're quite welcome, słówka z filmu i wymowa certain",
+ lede:"Skąd „quite” w „You're quite welcome”, słówka: avert, emergency, birth, labor, i wymowa końcówki -tain.",
+ time:"około 30 minut",
+ sections:[
+ {id:"s-quite", title:"1. You're quite welcome i słówka z filmu", html:`
   <p><span class="en">You're welcome</span> = proszę (gdy ktoś dziękuje). Skąd <b>quite</b> w <span class="en">You're quite welcome</span>? Tylko wzmacnia: „<b>ależ</b> proszę bardzo”. Brzmi uprzejmie i trochę staroświecko.</p>
   <h3>quite ma dwa znaczenia</h3>
   <div class="tblwrap"><table class="t"><thead><tr><th>Zwrot</th><th>Znaczy</th><th>quite =</th></tr></thead><tbody>
@@ -380,159 +641,102 @@ const LESSONS=[
   <h3>Powtórz na głos</h3>
   <div class="ex">
    ${ex("Thank you so much! You're quite welcome.","Bardzo dziękuję! Ależ proszę bardzo.")}
-  </div>`}
+  </div>`},
+ {id:"s-pron", title:"2. Wymowa: certain i końcówka -tain", html:`
+  <p><span class="en">certain</span> = pewien, pewny. Wymowa: <b>SEE-tn</b> /ˈsɜːtn/. Końcówkę prawie połykasz.</p>
+  <div class="tblwrap"><table class="t"><thead><tr><th>Krok</th><th>Jak to zrobić</th></tr></thead><tbody>
+   <tr><td><b>1. SEE</b></td><td>„c” czytaj jak „s”. Samogłoska jest długa, coś między „e” i „y”. „r” Brytyjczyk nie wymawia, Amerykanin tak (SER-tn).</td></tr>
+   <tr><td><b>2. Akcent</b></td><td>Na początku: <b>SEE</b>-tn.</td></tr>
+   <tr><td><b>3. tn</b></td><td>Samo „tn”, prawie bez samogłoski. Nie: <span class="bad">SER-tejn</span>.</td></tr>
+  </tbody></table></div>
+  <p class="rule"><b>Zasada:</b> gdy -tain <b>nie</b> ma akcentu, brzmi „tn”. Gdy -tain <b>ma</b> akcent, brzmi „tejn”.</p>
+  <div class="tblwrap"><table class="t"><thead><tr><th>Słowo</th><th>Wymowa</th><th>Znaczy</th></tr></thead><tbody>
+   <tr><td class="en">certain</td><td>SEE-tn /ˈsɜːtn/</td><td>pewien, pewny</td></tr>
+   <tr><td class="en">curtain</td><td>KEE-tn /ˈkɜːtn/</td><td>zasłona</td></tr>
+   <tr><td class="en">mountain</td><td>MAŁN-tn /ˈmaʊntən/</td><td>góra</td></tr>
+   <tr><td class="en">Britain</td><td>BRY-tn /ˈbrɪtn/</td><td>Wielka Brytania</td></tr>
+   <tr><td class="en">contain</td><td>ken-TEJN /kənˈteɪn/</td><td>zawierać</td></tr>
+   <tr><td class="en">obtain</td><td>eb-TEJN /əbˈteɪn/</td><td>uzyskać, zdobyć</td></tr>
+  </tbody></table></div>
+  <h3>Powtórz na głos</h3>
+  <div class="ex">
+   ${ex("I'm certain.","Jestem pewien.")}
+   ${ex("Are you certain you were in the office?","Czy jesteś pewien, że byłeś w biurze?")}
+   ${ex("A certain person told me about it.","Pewna osoba mi o tym powiedziała.")}
+  </div>
+  <p class="rule"><b>certain czy sure?</b> <span class="en">I'm certain</span> = <span class="en">I'm sure</span> = jestem pewien. Na co dzień mów <span class="en">sure</span>; <span class="en">certain</span> jest mocniejsze i bardziej oficjalne.</p>`}
  ],
  practice:[
-  ["s-here","Wołasz kolegę przez salę restauracji: „___!”",["Over here","Over there","Here you are","There is"],"Wołasz do siebie → Over here!"],
-  ["s-here","Pokazujesz palcem budynek po drugiej stronie ulicy: „The bank is ___.”",["over there","over here","here","there are"],"Daleko ode mnie, wskazuję → over there."],
-  ["s-here","Kelner podaje ci talerz i mówi: „___.”",["Here you are","Over here","There is","Here is it"],"Podając coś → Here you are."],
-  ["s-here","„___ two banks in my street.”",["There are","They are","Over there","There is"],"Istnienie, liczba mnoga → There are."],
-  ["s-be","„I ___ a trader.”",["am","do","have","—"],"Rzeczownik po „jestem” → am."],
-  ["s-be","„I ___ on my computer every day.”",["work","am work","am works","working"],"Zwyczaj → sam czasownik: I work."],
-  ["s-be","„He ___ coffee.”",["likes","is like","is likes","like"],"he → like + s, bez „is”."],
-  ["s-be","„___ you tired?”",["Are","Do","Does","Have"],"tired to przymiotnik → pytanie z to be: Are you tired?"],
-  ["s-be","„I ___ TV right now.”",["am watching","watch","am watch","watching"],"Teraz, w tej chwili → am + -ing."],
-  ["s-be","„She ___ in Warsaw.”",["lives","is live","is lives","live"],"she → lives, bez „is”."],
-  ["s-subj","„Pada deszcz.” po angielsku to:",["It's raining.","Is raining.","Raining.","It raining."],"Potrzebny pusty podmiot it + is."],
-  ["s-subj","„My brother ___ in London.”",["lives","he lives","he live","is live"],"Jeden podmiot: my brother. Bez dodatkowego „he”."],
-  ["s-subj","„Jest późno.” po angielsku to:",["It's late.","Is late.","Late is.","There is late."],"Pusty podmiot: It's late."],
-  ["s-its","„___ cold today.”",["It's","Its","It","Is"],"It is cold → It's."],
-  ["s-its","„The dog wagged ___ tail.” (merdał ogonem)",["its","it's","it is","is"],"„it is tail” nie ma sensu → its."],
-  ["s-its","„This coffee is ___ hot.”",["too","to","two","tow"],"za gorąca → too."],
-  ["s-its","„I have ___ daughters.”",["two","to","too","tow"],"dwie → two."],
-  ["s-vocab","„Can you ___ me a favour?”",["do","make","give","take"],"do someone a favour."],
-  ["s-vocab","„Who will ___ after the kids tonight?”",["look","watch","take","care"],"look after = opiekować się."],
-  ["s-vocab","„We've run ___ of milk.”",["out","off","away","over"],"run out of."],
-  ["s-vocab","„He has no sense of ___.”",["humour","funny","laugh","joke"],"sense of humour."],
-  ["s-vocab","„You must take the costs ___ account.”",["into","in","on","to"],"take into account."],
-  ["s-make","Stoisz w korku, spotkanie za 5 minut. Piszesz SMS: „Sorry, I'm not going to ___ it.”",["make","do","take","have"],"make it = zdążyć."],
-  ["s-make","Kolega pyta: „Can you make it on Friday?” To znaczy:",["Dasz radę przyjść w piątek?","Zrobisz to w piątek?","Umiesz to zrobić w piątek?","Zarobisz to w piątek?"],"make it = dać radę przyjść, dotrzeć."],
-  ["s-make","Złapałeś pociąg w ostatniej sekundzie. Mówisz: „Phew, I ___ it!”",["made","did","make","got"],"Przeszłość od make it → made it = zdążyłem."],
-  ["s-talk","Chcesz powiedzieć „Następną kolejkę stawiam ja”:",["I've got the next round.","I got next round.","I have next round.","I make the next round."],"I've got THE next round — z „the”."],
-  ["s-talk","W pubie ktoś pyta „Whose round is it?”. To znaczy:",["Czyja kolejka?","Która runda meczu?","Czyj to stolik?","Ile kosztuje kolejka?"],"round = kolejka drinków."],
-  ["s-pron","Jak brzmi „certain”?",["SEE-tn","SER-tejn","CER-tajn","ser-TEJN"],"Akcent na początku, końcówka to samo „tn”."],
-  ["s-pron","W którym słowie końcówka -tain brzmi „tejn”?",["contain","mountain","curtain","certain"],"Akcent pada na -tain → „tejn”: ken-TEJN."],
-  ["s-that","Kolega mówi: „I'm going to call him now.” Odpowiadasz: „Okay, you do ___.”",["that","this","it's","there"],"Pomysł już padł, i to z jego ust → that."],
-  ["s-that","Zaraz wytłumaczysz, co zrobić: „Do ___: press the red button and wait.”",["this","that","there","its"],"Treść dopiero nadejdzie → this."],
-  ["s-that","Ktoś zaproponował kolację. Mówisz: „___ a good idea!”",["That's","This","There's","Its"],"To pomysł drugiej osoby, już go usłyszałeś → That's."],
-  ["s-that","„Chcę, żebyś mi pomógł.” po angielsku to:",["I want you to help me.","I want that you help me.","I want you help me.","I want to you help me."],"want + kto + to + czasownik."],
-  ["s-that","„Podobno szukasz pracy.” po angielsku to:",["I hear you're looking for a job.","I listen you're looking for a job.","I'm hear you look for a job.","I hear you to look for a job."],"I hear (that) + zwykłe zdanie."],
-  ["s-had","„If I ___ more money, I would buy a new car.” (gdybym miał)",["had","have","would have","has"],"if + czas przeszły = gdyby → had."],
-  ["s-had","„If he had the gift, he ___ know.”",["would","will","did","had"],"Gdyby miał…, wiedziałby → would."],
-  ["s-had","„I don't like tea, but my wife ___.”",["does","do","is","likes it to"],"does zastępuje „likes tea” (she → does)."],
-  ["s-had","„Some people have this talent. I believe my friends ___.”",["do","does","are","had"],"my friends = oni → do (zamiast „have this talent”)."],
-  ["s-had","„If I had more time…” mówi o:",["czymś wymyślonym: gdybym miał więcej czasu","przeszłości: kiedy miałem więcej czasu","planie: kiedy będę miał więcej czasu","fakcie: mam więcej czasu"],"Po „if” czas przeszły = „gdyby”, nie przeszłość."],
   ["s-quite","„You're quite right.” znaczy:",["Masz całkowitą rację.","Masz trochę racji.","Jesteś cicho.","Dość dobrze."],"Tu quite = całkowicie."],
   ["s-quite","„Please be ___. The baby is sleeping.”",["quiet","quite","quit","quick"],"cicho → quiet (KŁA-jet)."],
   ["s-quite","Ktoś mówi: „Thank you!” Odpowiadasz:",["You're welcome.","Here you are.","Please.","Welcome you."],"Odpowiedź na „dziękuję” → You're welcome."],
   ["s-quite","„The pilot ___ a disaster.” (zapobiegł)",["averted","avoided of","prevented to","emergency"],"avert = zapobiec w ostatniej chwili, bez przyimka."],
   ["s-quite","„Call me only ___ an emergency.”",["in","on","at","by"],"w nagłym wypadku → in an emergency."],
-  ["s-quite","„The labor market is strong.” Co tu znaczy labor?",["praca, siła robocza","poród","laboratorium","targ"],"labor market = rynek pracy."]
+  ["s-quite","„The labor market is strong.” Co tu znaczy labor?",["praca, siła robocza","poród","laboratorium","targ"],"labor market = rynek pracy."],
+  ["s-pron","Jak brzmi „certain”?",["SEE-tn","SER-tejn","CER-tajn","ser-TEJN"],"Akcent na początku, końcówka to samo „tn”."],
+  ["s-pron","W którym słowie końcówka -tain brzmi „tejn”?",["contain","mountain","curtain","certain"],"Akcent pada na -tain → „tejn”: ken-TEJN."]
  ],
  talk:{
-  title:"11. Rozmówka: w pubie",
+  title:"3. Rozmówka: fałszywy alarm",
   html:`
-  <p>Scenka łączy wszystko z tej lekcji: wołanie (<span class="en">over here</span>), spóźnienie (<span class="en">make it</span>), rozmowę o pracy (Present Simple) i stawianie kolejki.</p>
-  <h3>Stawianie kolejki w barze</h3>
-  <div class="tblwrap"><table class="t"><thead><tr><th>Zwrot</th><th>Znaczy</th><th>Gdzie</th></tr></thead><tbody>
-   <tr><td class="en">I've got the next round.</td><td>Następną kolejkę stawiam ja.</td><td>UK, wszędzie</td></tr>
-   <tr><td class="en">I got the next round.</td><td>To samo, luźniej</td><td>USA, mowa potoczna</td></tr>
-   <tr><td class="en">I'll get the next round.</td><td>Następną kolejkę wezmę ja.</td><td>wszędzie</td></tr>
-   <tr><td class="en">The next round's on me.</td><td>Następna kolejka na mój koszt.</td><td>wszędzie</td></tr>
-   <tr><td class="en">It's my round.</td><td>Teraz moja kolejka (ja stawiam).</td><td>UK, pub</td></tr>
-   <tr><td class="en">Whose round is it?</td><td>Czyja kolejka?</td><td>UK, pub</td></tr>
-   <tr><td class="en">This one's on me. / I got this.</td><td>Ja płacę (za ten raz).</td><td>wszędzie / USA</td></tr>
-  </tbody></table></div>
-  <p class="rule"><b>Uwaga na „I got next round”:</b> bez <b>the</b> brzmi to niepoprawnie. Mów <span class="good">I got <b>the</b> next round</span> albo <span class="good">I've got <b>the</b> next round</span>. Samo <span class="en">I got next!</span> w USA znaczy coś innego: „jestem następny” (np. w kolejce do gry w kosza).</p>
-  <div class="why"><b class="h">Dlaczego tak się mówi? „round”</b>„Round” to runda, jak w boksie. W brytyjskim pubie znajomi stawiają po kolei drinki dla całej grupy. Każde takie zamówienie to jedna „runda”, a kolejność jest święta: kto nie postawi swojej rundy, robi poważną gafę. Polskie „kolejka” to dokładnie ten sam pomysł.</div>
-  <div class="ex">
-   ${ex("Don't worry, I've got the next round.","Spokojnie, następną kolejkę stawiam ja.")}
-   ${ex("Whose round is it? — It's mine!","Czyja kolejka? — Moja!")}
-   ${ex("Put your wallet away. This one's on me.","Schowaj portfel. Ja płacę.")}
-  </div>`,
+  <p>Znajomy dzwoni z dobrą wiadomością. Ćwiczysz słówka z filmu i uprzejme odpowiedzi.</p>`,
   dialog:[
-   ["Tom","Hey, Darek! Over here!","Hej, Darek! Tutaj!"],
-   ["Ty","Hi, Tom! Sorry I'm late. I almost didn't make it — the traffic was terrible.","Cześć! Sorry za spóźnienie. Prawie nie zdążyłem, korek był straszny."],
-   ["Tom","No worries, you made it. What are you drinking?","Spoko, dotarłeś. Co pijesz?"],
-   ["Ty","A beer, please. And I've got the next round.","Piwo poproszę. I następną kolejkę stawiam ja."],
-   ["Tom","Deal! So, what do you do these days?","Umowa! To czym się teraz zajmujesz?"],
-   ["Ty","I'm a trader. I trade gold and the dollar, and I work on my own trading bot.","Jestem traderem. Handluję złotem i dolarem i pracuję nad własnym botem."],
-   ["Tom","Sounds interesting. Is it stressful?","Brzmi ciekawie. Stresujące?"],
-   ["Ty","Sometimes it's too stressful. But I like it. You need a good sense of humour!","Czasem za bardzo. Ale lubię to. Trzeba mieć dobre poczucie humoru!"],
-   ["Tom","Can you do me a favour? Look after my bag for a minute.","Zrobisz mi przysługę? Popilnuj mojej torby przez chwilę."],
-   ["Ty","Sure. The toilets are over there, by the stairs.","Jasne. Toalety są tam, przy schodach."],
-   ["Tom","Thanks. Oh no, it's late. I'm not going to make it to the last train!","Dzięki. O nie, późno już. Nie zdążę na ostatni pociąg!"],
-   ["Ty","Go, go! Next time the first round's on me.","Leć! Następnym razem pierwsza kolejka na mój koszt."]
+   ["Kate", "Hi! Sorry I called you at night. It was an emergency.", "Cześć! Przepraszam, że dzwoniłam w nocy. To był nagły wypadek."],
+   ["Ty", "No problem. Is your sister OK?", "Nie ma problemu. Czy z twoją siostrą wszystko w porządku?"],
+   ["Kate", "Yes, she is. It was just false labor.", "Tak. To był tylko fałszywy alarm, nie poród."],
+   ["Ty", "Crisis averted! Are you certain she's fine?", "Kryzys zażegnany! Jesteś pewna, że nic jej nie jest?"],
+   ["Kate", "I'm certain. She's sleeping, so please be quiet.", "Jestem pewna. Śpi, więc proszę, bądź cicho."],
+   ["Ty", "You're quite right. Sorry!", "Masz całkowitą rację. Przepraszam!"],
+   ["Kate", "Thank you so much for your help.", "Bardzo dziękuję za pomoc."],
+   ["Ty", "You're quite welcome.", "Ależ proszę bardzo."]
   ],
-  prompt:`Jesteś moim nauczycielem angielskiego i partnerem do rozmowy głosowej. Mam na imię Darek, jestem Polakiem, mój poziom to B1 w skali CEFR (średnio zaawansowany). Jestem traderem (złoto, dolar), mam dwie córki. Mam blokadę w mówieniu, więc bądź cierpliwy i życzliwy.
+  prompt:`Jesteś moim nauczycielem angielskiego i partnerem do rozmowy głosowej. Mam na imię Darek, jestem Polakiem, mój poziom to B1 w skali CEFR (średnio zaawansowany). Mam blokadę w mówieniu, więc bądź cierpliwy i życzliwy.
 
-SCENARIUSZ (Lekcja 1): jesteśmy w pubie w Londynie. Ty grasz mojego znajomego Toma. Ja się trochę spóźniłem. Zamawiamy drinki, rozmawiamy o pracy, rodzinie i weekendzie, a na koniec ktoś musi wyjść na ostatni pociąg.
+SCENARIUSZ (Lekcja 4): dzwonisz do mnie rano po nerwowej nocy. Ty grasz moją znajomą Kate. Opowiadasz o fałszywym alarmie w rodzinie, a ja pytam, co się stało i czy wszystko w porządku. Na koniec mi dziękujesz.
 
 ZASADY ROZMOWY:
-1. Podczas scenki mów wyłącznie po angielsku. Mów wolno i wyraźnie, krótkimi zdaniami: najwyżej 2 zdania na jedną Twoją wypowiedź. Każdą wypowiedź zakończ pytaniem do mnie.
-2. Nie przerywaj mi poprawkami po każdym zdaniu. Gdy zrobię błąd z listy „Moje typowe błędy”, powtórz moje zdanie poprawnie w naturalny sposób (np. „Oh, you watch TV every evening?”) i rozmawiaj dalej.
+1. Podczas scenki mów wyłącznie po angielsku. Mów wolno i wyraźnie, najwyżej 2 krótkie zdania na jedną wypowiedź. Każdą wypowiedź zakończ pytaniem do mnie.
+2. Nie przerywaj mi poprawkami. Gdy zrobię błąd, powtórz moje zdanie poprawnie w naturalny sposób i rozmawiaj dalej.
 3. Celowo stwarzaj sytuacje, w których muszę użyć tych zwrotów:
-   - over here / over there / right here (wołanie, wskazywanie)
-   - I'm not going to make it / I made it / Can you make it on Friday?
-   - I've got the next round / It's my round / The next round's on me / Whose round is it?
-   - Present Simple o mojej pracy i zwyczajach (I trade, I work, I watch), bez „I am” przed czasownikiem
-   - do me a favour, look after, run out of, sense of humour, take into account
-   - It's late / It's cold (podmiot „it”)
+   - You're welcome / You're quite welcome / No problem
+   - quite (całkowicie i dość): You're quite right, It was quite good
+   - in an emergency, false alarm, Crisis averted!
+   - I'm certain / Are you certain…?
+   - She gave birth / go into labor
 4. Moje typowe błędy, które masz wyłapywać:
-   - „to be” + czasownik: „I am watch”, „She is like”
-   - brak podmiotu: „Is late” zamiast „It's late”
-   - podwójny podmiot: „Everything it's OK”, „My brother he lives”
-   - „will” zamiast „going to” przy planach
-   - „interested at” zamiast „interested in”
-   - mylenie słów: month/mouth, join/joy
-5. Jeśli zamilknę albo powiem „help” lub „po polsku”, podpowiedz mi początek zdania po angielsku albo podaj 2 możliwe odpowiedzi do wyboru.
-6. Rozmowa trwa około 10 minut, w 3 etapach: (1) przywitanie i zamawianie drinków, (2) praca, rodzina, plany na weekend, (3) wyjście i umawianie się na następny raz.
-7. Moje słowa docierają do Ciebie przez rozpoznawanie mowy. Jeśli coś brzmi dziwnie, zapytaj „Did you mean…?” zamiast zgadywać. Zapisz takie słowa: mogę je źle wymawiać.
+   - mylenie quite / quiet / quit
+   - „Please” albo „Here you are” jako odpowiedź na „Thank you”
+   - wymowa certain: ma być SEE-tn, nie „SER-tejn”
+5. Dwa razy w trakcie rozmowy poproś mnie, żebym zbudował pełne zdanie z 3 słów, które mi podasz.
+6. Jeśli zamilknę albo powiem „help” lub „po polsku”, podpowiedz mi początek zdania albo podaj 2 możliwe odpowiedzi do wyboru.
+7. Rozmowa trwa około 7 minut.
+8. Moje słowa docierają do Ciebie przez rozpoznawanie mowy. Jeśli coś brzmi dziwnie, zapytaj „Did you mean…?” zamiast zgadywać.
 
 KONIEC ROZMOWY: gdy powiem „koniec” albo „finish”, przejdź na polski i napisz RAPORT dokładnie w tym formacie:
 
-RAPORT — Lekcja 1 — [data]
+RAPORT — Lekcja 4 — [data]
 1. BŁĘDY (tabela): co powiedziałem | poprawnie | dlaczego (krótko, po polsku)
 2. ZWROTY Z LISTY: których użyłem poprawnie | których użyłem źle | których nie użyłem wcale
-3. SŁOWA, których szukałem albo powiedziałem po polsku (z tłumaczeniem)
-4. SŁOWA, które mogłem źle wymówić (z punktu 7 zasad)
+3. BUDOWA ZDAŃ: co poszło dobrze, co poprawić
+4. SŁOWA, których szukałem albo powiedziałem po polsku (z tłumaczeniem)
 5. PŁYNNOŚĆ: ocena 1–5 i jedna konkretna rada na następną rozmowę
 
-Zacznij scenkę od zawołania mnie: „Hey, Darek! Over here!”`
+Zacznij scenkę od zdania: „Hi, Darek! Sorry I called you last night.”`
  },
- writing:{title:"12. Krótkie pisanie (5–6 zdań)", task:"Opisz swoje miejsce do tradingu albo pokój. Co jest tutaj, a co tam (here / there / over there)? Co robisz tam każdego dnia (Present Simple, bez „am” przed czasownikiem)? Użyj przynajmniej jednego zwrotu z sekcji 5.", ph:"My desk is right here, by the window. Over there, …"},
+ writing:{title:"4. Krótkie pisanie (4–5 zdań)", task:"Opisz nagłą sytuację, która dobrze się skończyła (prawdziwą albo wymyśloną). Użyj: emergency, averted albo false alarm, i quite.", ph:"Last year we had an emergency. …"},
  test:[
-  ["here/there","Stoisz przy drzwiach i wołasz córkę: „Come ___! I'm by the door.”",["over here","over there","there is","here is"],"Wołasz do siebie → over here."],
-  ["here/there","„Where are my keys?” — „They're ___, on the table by the window.” (stół jest daleko)",["over there","over here","here you are","there are"],"Daleko od mówiącego, wskazujesz → over there."],
-  ["here/there","Podajesz komuś kawę: „___ — your coffee.”",["Here you are","Over there","There is","Here is it"],"Podając coś → Here you are."],
-  ["there is/are","„___ a problem with the platform.”",["There is","It is","Here is","Over there is"],"Coś istnieje → There is."],
-  ["to be / czasownik","„She ___ in a bank.”",["works","is work","is works","work"],"Zwyczaj, she → works."],
-  ["to be / czasownik","„I ___ tired today.”",["am","do","have","—"],"Przymiotnik → am."],
-  ["to be / czasownik","„They ___ coffee in the morning.”",["drink","are drink","drinks","is drinking"],"Zwyczaj, they → drink."],
-  ["to be / czasownik","„___ you like Italian food?”",["Do","Are","Is","Does"],"like to czasownik → Do you like…?"],
-  ["to be / czasownik","„Look! He ___ a new car.”",["is driving","drives","is drive","drive"],"Teraz, w tej chwili → is + -ing."],
-  ["to be / czasownik","„We ___ at home now.”",["are","do","is","have"],"Miejsce → are."],
-  ["to be / czasownik","„My sister ___ coffee.”",["doesn't like","isn't like","don't like","not like"],"Przeczenie z czasownikiem, she → doesn't like."],
-  ["podmiot","„___ late. Let's go home.”",["It's","Is","Its","There's"],"Pusty podmiot → It's late."],
-  ["podmiot","Które zdanie jest poprawne?",["Everything is OK now.","Everything it's OK now.","Everything it is OK now.","Is everything OK now."],"Jeden podmiot (everything) + is. Ostatnie to pytanie, a nie zdanie twierdzące."],
-  ["podmiot","„I hope ___ will work this time.”",["it","—","is","its"],"Potrzebny podmiot → it."],
-  ["its/it's","„The company changed ___ logo.”",["its","it's","it is","is"],"jej (firmy) → its."],
-  ["its/it's","„___ a nice place.”",["It's","Its","It","Is"],"It is a nice place → It's."],
-  ["to/too/two","„I had ___ much work last week.”",["too","to","two","tow"],"za dużo → too much."],
-  ["to/too/two","„I want ___ go home.”",["to","too","two","for"],"want + to + czasownik."],
-  ["kolokacje","„Can you do me a ___?”",["favour","favourite","help","service"],"do someone a favour."],
-  ["kolokacje","„Who will ___ after your dog when you're away?”",["look","watch","take","care"],"look after."],
-  ["kolokacje","„We've run ___ of coffee.”",["out","off","away","over"],"run out of."],
-  ["kolokacje","„She has a great sense of ___.”",["humour","funny","laugh","joke"],"sense of humour."],
-  ["kolokacje","„We must take the risks into ___.”",["account","count","mind","note"],"take into account."],
-  ["słowa mylone","„Let's meet next ___ — maybe on the 5th of December.”",["month","mouth","mount","moth"],"month = miesiąc (mouth = usta)."],
-  ["słowa mylone","„Can I ___ you for dinner?”",["join","joy","joint","enjoy"],"join = dołączyć."],
-  ["make it","„We ran to the station and just ___ it.” (zdążyliśmy na styk)",["made","did","took","got"],"make it → made it = zdążyć."],
-  ["make it","„Sorry, I'm not going to make it tonight.” znaczy:",["Niestety, nie dam rady dziś przyjść.","Niestety, nie zrobię tego dziś.","Niestety, nie zamierzam tego dziś produkować.","Niestety, nie zarobię dziś."],"make it = dotrzeć, dać radę przyjść."],
-  ["w pubie","Stawiasz następną kolejkę. Mówisz: „Put your money away, the next round's ___ me.”",["on","for","by","at"],"The next round's on me = następna na mój koszt."],
-  ["w pubie","Które zdanie jest poprawne?",["I've got the next round.","I got next round.","I've got next the round.","I've the next round got."],"I've got + the next round."]
+  ["quite", "Ktoś mówi: „Thank you so much!” Uprzejmie odpowiadasz:", ["You're quite welcome.", "You're quiet welcome.", "Here you are.", "Quite please."], "Odpowiedź na „dziękuję” → You're (quite) welcome."],
+  ["quite", "„The hotel was quite good.” znaczy:", ["Hotel był całkiem niezły.", "Hotel był cichy.", "Hotel był najlepszy.", "Hotel nie był dobry."], "Tu quite = dość, całkiem."],
+  ["quite / quiet / quit", "„The street is very ___ at night.”", ["quiet", "quite", "quit", "quickly"], "cicha → quiet."],
+  ["quite / quiet / quit", "„He ___ his job last year.” (rzucił)", ["quit", "quiet", "quite", "averted"], "rzucić → quit (przeszłość też quit)."],
+  ["słówka z filmu", "„The pilot ___ a disaster.”", ["averted", "avoided of", "gave birth", "labored"], "zapobiegł → averted."],
+  ["słówka z filmu", "„Press this button ___ an emergency.”", ["in", "on", "at", "by"], "in an emergency."],
+  ["słówka z filmu", "„She ___ to a boy yesterday.” (urodziła)", ["gave birth", "gave labor", "made birth", "did birth"], "give birth = urodzić."],
+  ["słówka z filmu", "„The labor market is strong.” mówi o:", ["rynku pracy", "porodzie", "sklepie", "laboratorium"], "labor = tu praca, siła robocza."],
+  ["certain", "Jak brzmi „certain”?", ["SEE-tn", "SER-tejn", "CER-tajn", "ser-TEJN"], "Akcent na początku, końcówka „tn”."],
+  ["certain", "W którym słowie końcówka -tain brzmi „tejn”?", ["obtain", "curtain", "mountain", "Britain"], "Akcent pada na -tain → eb-TEJN."]
  ],
- nextNote:"Po teście napisz w czacie „zrobiłem lekcję 1”. Lekcja 2 zacznie się od powtórki i ćwiczeń na Twoje błędy z tego testu, a potem przejdzie do Present Perfect i since / for (błąd z testu poziomującego: I am living here since 2015)."
+ nextNote:"Napisz w czacie „zrobiłem lekcję 4”. Sprawdzę test i pisanie. Lekcja 5 zacznie się od powtórki Twoich błędów, a potem przejdzie do Present Perfect i since / for (błąd z testu poziomującego: I am living here since 2015)."
 }
 ];
 
@@ -545,7 +749,13 @@ function vc(w,pr,pl,exs,note){return `<div class="vcard"><span class="w">${esc(w
 const KEY="kurs_ang_v1";
 let ST={};try{ST=JSON.parse(localStorage.getItem(KEY)||"{}")}catch(e){ST={}}
 function saveLocal(){try{localStorage.setItem(KEY,JSON.stringify(ST))}catch(e){}}
-let curLesson=ST.cur&&LESSONS.find(l=>l.id===ST.cur)?ST.cur:LESSONS[LESSONS.length-1].id;
+/* v12: dawna długa lekcja 1 podzielona na 4 — przeniesienie zapisanych odpowiedzi */
+(()=>{if(ST.v12)return;ST.v12=1;const o=ST.L1;if(!o)return;const MP={"p14": ["L2", "p1"], "p15": ["L2", "p2"], "p16": ["L2", "p3"], "p17": ["L2", "p4"], "p18": ["L2", "p5"], "p19": ["L2", "p6"], "p20": ["L2", "p7"], "p21": ["L2", "p8"], "p22": ["L2", "p9"], "p23": ["L2", "p10"], "p24": ["L2", "p11"], "p25": ["L2", "p12"], "p26": ["L2", "p13"], "p27": ["L2", "p14"], "p30": ["L3", "p1"], "p31": ["L3", "p2"], "p32": ["L3", "p3"], "p33": ["L3", "p4"], "p34": ["L3", "p5"], "p35": ["L3", "p6"], "p36": ["L3", "p7"], "p37": ["L3", "p8"], "p38": ["L3", "p9"], "p39": ["L3", "p10"], "p40": ["L4", "p1"], "p41": ["L4", "p2"], "p42": ["L4", "p3"], "p43": ["L4", "p4"], "p44": ["L4", "p5"], "p45": ["L4", "p6"], "p28": ["L4", "p7"], "p29": ["L4", "p8"]},MT={"t15": ["L2", "t1"], "t16": ["L2", "t2"], "t17": ["L2", "t3"], "t18": ["L2", "t4"], "t19": ["L2", "t5"], "t20": ["L2", "t6"], "t21": ["L2", "t7"], "t22": ["L2", "t8"], "t23": ["L2", "t9"], "t24": ["L2", "t10"], "t25": ["L2", "t11"], "t26": ["L2", "t12"], "t27": ["L2", "t13"], "t28": ["L2", "t14"], "t29": ["L2", "t15"]};
+ const put=(k,src,dst)=>{if(!o[src]||o[src][k]===undefined)return;const [l,n]=(src==="practice"?MP:MT)[k];ST[l]=ST[l]||{attempt:"a"+Date.now().toString(36)+l,practice:{},test:{},writing:"",submitted:false,startedAt:o.startedAt};ST[l][src][n]=o[src][k];delete o[src][k]};
+ Object.keys(MP).forEach(k=>put(k,"practice"));Object.keys(MT).forEach(k=>put(k,"test"));
+ if(o.submitted&&ST.L2&&Object.keys(ST.L2.test).length===15){ST.L2.submitted=true;ST.L2.finishedAt=o.finishedAt}
+ saveLocal()})();
+let curLesson=ST.cur&&LESSONS.find(l=>l.id===ST.cur)?ST.cur:(LESSONS.find(l=>!(ST[l.id]&&ST[l.id].submitted))||LESSONS[LESSONS.length-1]).id;
 function LS_(id){ST[id]=ST[id]||{attempt:"a"+Date.now().toString(36),practice:{},test:{},writing:"",submitted:false,startedAt:new Date().toISOString()};return ST[id]}
 
 /* ===== baza ===== */
@@ -603,7 +813,7 @@ function markPractice(id,q){const s=LS_(curLesson);const v=s.practice[id];const 
 
 function score(L){const s=LS_(L.id);let ok=0;const wrong={};L.test.forEach((q,i)=>{const v=s.test["t"+(i+1)];if(v===q[2][0])ok++;else wrong[q[0]]=(wrong[q[0]]||0)+1});return {ok,total:L.test.length,pct:Math.round(ok/L.test.length*100),wrongTopics:wrong}}
 
-const HINTS={"accounts": "konta", "achievements": "osiągnięcia", "actual": "rzeczywisty", "admit": "przyznać się", "analysis": "analiza", "announcement": "ogłoszenie, komunikat", "announcements": "komunikaty", "argument": "argument", "army": "wojsko", "arrogance": "arogancja", "assembled": "złożyliśmy (zmontowaliśmy)", "asset": "aktywo (składnik majątku)", "assets": "aktywa (majątek)", "attitude": "podejście, nastawienie", "aversion": "niechęć", "award": "nagroda", "belatedly": "z opóźnieniem", "bond": "obligacja", "bonus": "premia", "bonuses": "premie", "brand": "marka", "breakthrough": "przełom", "bullish": "wzrostowy (nastawiony na wzrosty)", "cheeks": "policzki", "chord": "akord", "combined": "połączyliśmy", "comforted": "pocieszyły", "comparison": "porównanie", "conflict": "konflikt", "cons": "wady (pros and cons = za i przeciw)", "consequences": "konsekwencje", "contract": "umowa, kontrakt", "costs": "koszty", "crab": "krab", "crash": "krach", "crisis": "kryzys", "decision": "decyzja", "decisions": "decyzje", "denied": "zaprzeczył", "desk": "biurko", "deterrent": "czynnik odstraszający", "disincentive": "coś, co zniechęca", "disobeyed": "nie posłuchał", "disregarded": "pominął, zlekceważył", "drugs": "narkotyki", "economy": "gospodarka", "edged": "lekko (się przesunęło), edged up = lekko wzrosło", "engine": "silnik", "enhanced": "wzmocniła, poprawiła", "equally": "po równo", "escalated": "zaostrzył się", "evaporated": "wyparował", "expectations": "oczekiwania", "exposure": "kontakt (z czymś), ekspozycja", "expression": "wyraz (twarzy)", "fined": "ukarany mandatem", "fines": "kary (grzywny)", "fled": "uciekli", "franc": "frank (waluta)", "gain": "zysk", "gains": "zyski, wzrosty", "government": "rząd", "growth": "wzrost", "guilty": "winny", "health": "zdrowie", "hike": "podwyżka", "hinders": "utrudnia", "ignore": "zignorować", "ignored": "zignorował", "impact": "wpływ", "impulse": "impuls", "impulsive": "impulsywny", "inform": "poinformować", "infrastructure": "infrastruktura", "intact": "nienaruszony", "intangible": "niematerialny", "intermediate": "średniozaawansowany", "invest": "inwestować", "investors": "inwestorzy", "issue": "sprawa, problem", "leader": "lider, przywódca", "leverage": "dźwignia finansowa", "lifted": "podniósł, umocnił", "link": "związek, powiązanie", "loss": "strata", "losses": "straty", "lowered": "obniżyli", "negligible": "znikomy", "neglect": "zaniedbywać", "offered": "zaoferowano", "opportunity": "okazja", "outlook": "perspektywy", "partly": "częściowo", "perfectly": "zupełnie, idealnie", "pleaded": "przyznał się / nie przyznał się (plead guilty / not guilty); błagał", "plunge": "załamanie, gwałtowny spadek", "positions": "pozycje (w tradingu)", "prisoners": "więźniowie", "production": "produkcja", "profit": "zysk", "profits": "zyski", "profitable": "zyskowny", "rates": "stopy (procentowe)", "reached": "dotarli", "regulations": "przepisy", "release": "puścić, uwolnić", "remarks": "uwagi", "rent": "czynsz", "repealed": "uchylona (o ustawie)", "reply": "odpowiedź", "reputation": "reputacja", "responsibilities": "obowiązki", "results": "wyniki, efekty", "returns": "zyski, korzyści (zwroty)", "risk": "ryzyko", "risks": "ryzyka", "risky": "ryzykowny", "rope": "lina", "rosy": "rumiany", "rude": "niegrzeczny", "sales": "sprzedaż", "scandal": "skandal", "settlement": "rozliczenie", "sharp": "gwałtowny, ostry", "sharply": "gwałtownie", "shirt": "koszula", "socialite": "bywalec salonów", "solid": "solidny, mocny", "spared": "oszczędzeni (darowano im)", "sparkling": "gazowana (woda)", "stability": "stabilność", "stakeholders": "interesariusze", "stocked": "zrobiliśmy zapas (stock up)", "stocks": "akcje", "superficial": "powierzchowny", "surprise": "zaskoczenie", "taxes": "podatki", "tenant": "najemca", "tension": "napięcie", "tone": "ton (głosu)", "traditional": "tradycyjny", "unconvincing": "nieprzekonujący", "unfriendly": "nieprzyjazny, oschły", "unwilling": "niechętny", "value": "wartość", "weakened": "osłabił", "wildlife": "dzikie zwierzęta", "withheld": "zataili", "workshop": "warsztat (szkolenie)", "yields": "rentowności (obligacji)", "trade": "transakcja", "trader": "trader (inwestor krótkoterminowy)", "trades": "transakcje", "traders": "traderzy", "trading": "trading (handel na rynku)", "volatility": "zmienność (cen)", "dollar": "dolar", "gold": "złoto", "island": "wyspa", "lake": "jezioro", "mountains": "góry", "ship": "statek", "plane": "samolot", "noise": "hałas", "tickets": "bilety", "speed": "prędkość", "joke": "żart", "comment": "komentarz", "file": "plik", "power": "władza", "police": "policja", "influence": "wpływ", "convincing": "przekonujący", "shrink": "kurczyć się", "pros": "zalety (pros and cons = za i przeciw)", "career": "kariera", "floor": "podłoga", "door": "drzwi", "badly": "źle; bardzo (I want it badly)", "busy": "zajęty", "care": "troska; take care = uważaj na siebie", "deal": "umowa; a big deal = wielka sprawa", "earlier": "wcześniej", "enjoy": "lubić, cieszyć się (czymś)", "expensive": "drogi", "favourite": "ulubiony", "funny": "zabawny", "gonna": "= going to (potocznie)", "hope": "mieć nadzieję", "interested": "zainteresowany", "interesting": "ciekawy", "keys": "klucze", "laugh": "śmiać się", "meeting": "spotkanie", "phew": "uff!", "practice": "praktyka, ćwiczenie", "professional": "zawodowy, profesjonalny", "raining": "pada deszcz", "rule": "zasada", "service": "obsługa", "since": "od (jakiegoś czasu)", "stairs": "schody", "station": "stacja", "stressful": "stresujący", "stuck": "utknął (stuck in traffic = w korku)", "tail": "ogon", "taste": "smak", "toilets": "toalety", "traffic": "ruch uliczny", "wagged": "zamerdał (ogonem)", "wallet": "portfel", "weather": "pogoda", "worries": "zmartwienia; no worries = nie ma sprawy", "worry": "martwić się", "tired": "zmęczony", "evening": "wieczór", "tonight": "dziś wieczorem", "visit": "odwiedzić", "dinner": "obiad, kolacja", "spread": "spread (różnica między ceną kupna a sprzedaży)", "weekend": "weekend"};
+const HINTS={"desk": "biurko", "kitchen": "kuchnia", "sells": "sprzedaje", "help": "pomoc", "travel": "podróżować", "accounts": "konta", "achievements": "osiągnięcia", "actual": "rzeczywisty", "admit": "przyznać się", "analysis": "analiza", "announcement": "ogłoszenie, komunikat", "announcements": "komunikaty", "argument": "argument", "army": "wojsko", "arrogance": "arogancja", "assembled": "złożyliśmy (zmontowaliśmy)", "asset": "aktywo (składnik majątku)", "assets": "aktywa (majątek)", "attitude": "podejście, nastawienie", "aversion": "niechęć", "award": "nagroda", "belatedly": "z opóźnieniem", "bond": "obligacja", "bonus": "premia", "bonuses": "premie", "brand": "marka", "breakthrough": "przełom", "bullish": "wzrostowy (nastawiony na wzrosty)", "cheeks": "policzki", "chord": "akord", "combined": "połączyliśmy", "comforted": "pocieszyły", "comparison": "porównanie", "conflict": "konflikt", "cons": "wady (pros and cons = za i przeciw)", "consequences": "konsekwencje", "contract": "umowa, kontrakt", "costs": "koszty", "crab": "krab", "crash": "krach", "crisis": "kryzys", "decision": "decyzja", "decisions": "decyzje", "denied": "zaprzeczył", "desk": "biurko", "deterrent": "czynnik odstraszający", "disincentive": "coś, co zniechęca", "disobeyed": "nie posłuchał", "disregarded": "pominął, zlekceważył", "drugs": "narkotyki", "economy": "gospodarka", "edged": "lekko (się przesunęło), edged up = lekko wzrosło", "engine": "silnik", "enhanced": "wzmocniła, poprawiła", "equally": "po równo", "escalated": "zaostrzył się", "evaporated": "wyparował", "expectations": "oczekiwania", "exposure": "kontakt (z czymś), ekspozycja", "expression": "wyraz (twarzy)", "fined": "ukarany mandatem", "fines": "kary (grzywny)", "fled": "uciekli", "franc": "frank (waluta)", "gain": "zysk", "gains": "zyski, wzrosty", "government": "rząd", "growth": "wzrost", "guilty": "winny", "health": "zdrowie", "hike": "podwyżka", "hinders": "utrudnia", "ignore": "zignorować", "ignored": "zignorował", "impact": "wpływ", "impulse": "impuls", "impulsive": "impulsywny", "inform": "poinformować", "infrastructure": "infrastruktura", "intact": "nienaruszony", "intangible": "niematerialny", "intermediate": "średniozaawansowany", "invest": "inwestować", "investors": "inwestorzy", "issue": "sprawa, problem", "leader": "lider, przywódca", "leverage": "dźwignia finansowa", "lifted": "podniósł, umocnił", "link": "związek, powiązanie", "loss": "strata", "losses": "straty", "lowered": "obniżyli", "negligible": "znikomy", "neglect": "zaniedbywać", "offered": "zaoferowano", "opportunity": "okazja", "outlook": "perspektywy", "partly": "częściowo", "perfectly": "zupełnie, idealnie", "pleaded": "przyznał się / nie przyznał się (plead guilty / not guilty); błagał", "plunge": "załamanie, gwałtowny spadek", "positions": "pozycje (w tradingu)", "prisoners": "więźniowie", "production": "produkcja", "profit": "zysk", "profits": "zyski", "profitable": "zyskowny", "rates": "stopy (procentowe)", "reached": "dotarli", "regulations": "przepisy", "release": "puścić, uwolnić", "remarks": "uwagi", "rent": "czynsz", "repealed": "uchylona (o ustawie)", "reply": "odpowiedź", "reputation": "reputacja", "responsibilities": "obowiązki", "results": "wyniki, efekty", "returns": "zyski, korzyści (zwroty)", "risk": "ryzyko", "risks": "ryzyka", "risky": "ryzykowny", "rope": "lina", "rosy": "rumiany", "rude": "niegrzeczny", "sales": "sprzedaż", "scandal": "skandal", "settlement": "rozliczenie", "sharp": "gwałtowny, ostry", "sharply": "gwałtownie", "shirt": "koszula", "socialite": "bywalec salonów", "solid": "solidny, mocny", "spared": "oszczędzeni (darowano im)", "sparkling": "gazowana (woda)", "stability": "stabilność", "stakeholders": "interesariusze", "stocked": "zrobiliśmy zapas (stock up)", "stocks": "akcje", "superficial": "powierzchowny", "surprise": "zaskoczenie", "taxes": "podatki", "tenant": "najemca", "tension": "napięcie", "tone": "ton (głosu)", "traditional": "tradycyjny", "unconvincing": "nieprzekonujący", "unfriendly": "nieprzyjazny, oschły", "unwilling": "niechętny", "value": "wartość", "weakened": "osłabił", "wildlife": "dzikie zwierzęta", "withheld": "zataili", "workshop": "warsztat (szkolenie)", "yields": "rentowności (obligacji)", "trade": "transakcja", "trader": "trader (inwestor krótkoterminowy)", "trades": "transakcje", "traders": "traderzy", "trading": "trading (handel na rynku)", "volatility": "zmienność (cen)", "dollar": "dolar", "gold": "złoto", "island": "wyspa", "lake": "jezioro", "mountains": "góry", "ship": "statek", "plane": "samolot", "noise": "hałas", "tickets": "bilety", "speed": "prędkość", "joke": "żart", "comment": "komentarz", "file": "plik", "power": "władza", "police": "policja", "influence": "wpływ", "convincing": "przekonujący", "shrink": "kurczyć się", "pros": "zalety (pros and cons = za i przeciw)", "career": "kariera", "floor": "podłoga", "door": "drzwi", "badly": "źle; bardzo (I want it badly)", "busy": "zajęty", "care": "troska; take care = uważaj na siebie", "deal": "umowa; a big deal = wielka sprawa", "earlier": "wcześniej", "enjoy": "lubić, cieszyć się (czymś)", "expensive": "drogi", "favourite": "ulubiony", "funny": "zabawny", "gonna": "= going to (potocznie)", "hope": "mieć nadzieję", "interested": "zainteresowany", "interesting": "ciekawy", "keys": "klucze", "laugh": "śmiać się", "meeting": "spotkanie", "phew": "uff!", "practice": "praktyka, ćwiczenie", "professional": "zawodowy, profesjonalny", "raining": "pada deszcz", "rule": "zasada", "service": "obsługa", "since": "od (jakiegoś czasu)", "stairs": "schody", "station": "stacja", "stressful": "stresujący", "stuck": "utknął (stuck in traffic = w korku)", "tail": "ogon", "taste": "smak", "toilets": "toalety", "traffic": "ruch uliczny", "wagged": "zamerdał (ogonem)", "wallet": "portfel", "weather": "pogoda", "worries": "zmartwienia; no worries = nie ma sprawy", "worry": "martwić się", "tired": "zmęczony", "evening": "wieczór", "tonight": "dziś wieczorem", "visit": "odwiedzić", "dinner": "obiad, kolacja", "spread": "spread (różnica między ceną kupna a sprzedaży)", "weekend": "weekend"};
 function hintify(root){const keys=Object.keys(HINTS).sort((a,b)=>b.length-a.length);if(!keys.length)return;const re=new RegExp('\\b('+keys.join('|')+')\\b','gi');const skip=n=>n.closest('textarea,button,script,.opts,.pl,.hint,.saved,label.eyebrow')||(n.closest('#s-test')&&!document.querySelector('.score'));const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT);const nodes=[];while(w.nextNode()){const n=w.currentNode;if(n.parentElement&&!skip(n.parentElement)&&re.test(n.nodeValue))nodes.push(n);re.lastIndex=0;}nodes.forEach(n=>{const f=document.createDocumentFragment();let last=0;n.nodeValue.replace(re,(m,_,i)=>{f.append(n.nodeValue.slice(last,i));const s=document.createElement('span');s.className='hint';s.textContent=m;const pl=HINTS[m.toLowerCase()];s.dataset.pl=pl;s.title=pl;f.append(s);last=i+m.length;});f.append(n.nodeValue.slice(last));n.replaceWith(f);});}
 document.addEventListener('click',e=>{const h=e.target.closest('.hint');if(h){e.preventDefault();h.classList.toggle('open');}});
 /* ===== render ===== */
@@ -628,7 +838,7 @@ function render(){
    <ol style="margin:0;padding-left:1.3em;display:flex;flex-direction:column;gap:4px">
     <li>Skopiuj prompt poniżej (przycisk „Kopiuj prompt”).</li>
     <li>Otwórz <b>nową</b> rozmowę w ChatGPT lub Gemini, wklej prompt jako zwykłą wiadomość i wyślij.</li>
-    <li>W <b>tej samej</b> rozmowie włącz tryb głosowy (ikona mikrofonu lub fal dźwiękowych) i rozmawiaj około 10 minut.</li>
+    <li>W <b>tej samej</b> rozmowie włącz tryb głosowy (ikona mikrofonu lub fal dźwiękowych) i rozmawiaj około 7 minut.</li>
     <li>Powiedz „koniec”. AI napisze raport z Twoimi błędami.</li>
     <li>Skopiuj raport i wklej go Claude w czacie kursu. Trafi na początek następnej lekcji.</li>
    </ol>
@@ -643,7 +853,7 @@ function render(){
    L.test.map((q,i)=>qBlock("t"+(i+1),i+1,q[1],q[2],s.test["t"+(i+1)],s.attempt+"t"+i,true)).join("")+
    `<p class="err" id="terr" role="alert"></p><div class="btns"><button class="b primary" id="tsubmit">Sprawdź test</button></div>`}
  else{const R=score(L);const wrongQs=L.test.map((q,i)=>[q,i]).filter(([q,i])=>s.test["t"+(i+1)]!==q[2][0]);
-   h+=`<div class="score"><div class="big">${R.ok}/${R.total}</div><div><b>${R.pct}% poprawnych</b><br>${R.pct>=90?"Bardzo dobrze — temat opanowany.":R.pct>=70?"Dobrze. Błędy poniżej powtórzymy na starcie lekcji 2.":"Te tematy potrzebują jeszcze pracy — lekcja 2 zacznie się od nich."}</div></div>
+   h+=`<div class="score"><div class="big">${R.ok}/${R.total}</div><div><b>${R.pct}% poprawnych</b><br>${R.pct>=90?"Bardzo dobrze — temat opanowany.":R.pct>=70?"Dobrze. Błędy poniżej powtórzymy na starcie następnej lekcji.":"Te tematy potrzebują jeszcze pracy — następna lekcja zacznie się od nich."}</div></div>
    ${Object.keys(R.wrongTopics).length?`<div>${Object.entries(R.wrongTopics).map(([t,n])=>`<span class="chip">${esc(t)} · ${n}</span>`).join("")}</div>`:""}
    ${wrongQs.length?`<h3>Twoje błędy</h3><div class="stack" style="gap:8px">${wrongQs.map(([q,i])=>{const v=s.test["t"+(i+1)];return `<div class="rev"><small>${esc(q[0])}</small><br>${fmtQ(q[1])}<br>Twoja odpowiedź: <span class="bad">${v==="?"?"Nie wiem":esc(v)}</span> · Poprawna: <span class="good">${esc(q[2][0])}</span><br><small>${esc(q[3])}</small></div>`}).join("")}</div>`:"<p>Bez błędów!</p>"}
    <div class="next"><b>Co dalej</b><p>${esc(L.nextNote)}</p></div>
